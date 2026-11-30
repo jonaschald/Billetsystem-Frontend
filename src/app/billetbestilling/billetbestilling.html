@@ -1,0 +1,236 @@
+
+<div class="billetbestilling-page">
+
+  <main class="billetbestilling-panel">
+
+    <!-- Sidehoved -->
+    <header class="booking-header">
+      <h1>Valgt forestilling</h1>
+
+      <img
+        src="/theater-logo.png"
+        alt="Det Kongelige Lille Teater"
+        class="theater-logo"
+      >
+    </header>
+
+    <!-- Information om forestillingen -->
+    <section class="booking-performance">
+      <div class="performance-date">Dato</div>
+      <div class="performance-time">Tidspunkt</div>
+      <div class="available-tickets">
+        Antal ledige<br>
+        billetter tilbage
+      </div>
+    </section>
+
+    <!-- Priskategorier og sædestatus -->
+    <section class="seat-legend">
+
+      <strong>Priskategorier og sædestatus:</strong>
+
+      <div class="legend-item">
+        <span class="seat-symbol category-a">A</span>
+        <span>Kategori A:<br>Rød 320 kr.</span>
+      </div>
+
+      <div class="legend-item">
+        <span class="seat-symbol category-b">B</span>
+        <span>Kategori B:<br>Gul 240 kr.</span>
+      </div>
+
+      <div class="legend-item">
+        <span class="seat-symbol category-c">C</span>
+        <span>Kategori C:<br>Grøn 150 kr.</span>
+      </div>
+
+      <div class="legend-item">
+        <span class="seat-symbol sold-seat"></span>
+        <span>Solgte:<br>Grå</span>
+      </div>
+
+    </section>
+
+    <!-- Billetbestilling -->
+    <section class="booking-content">
+
+      <!-- Venstre side -->
+      <div class="booking-sidebar">
+
+        <!-- Valg af antal billetter -->
+        <div class="ticket-counter">
+
+          <h3>Vælg antal billetter:</h3>
+
+          <!-- Voksenbilletter -->
+          <div class="ticket-row">
+            <div>
+              <span>Voksen</span>
+            </div>
+
+            <button
+              type="button"
+              (click)="increaseAdultTickets()"
+            >
+              +
+            </button>
+
+            <strong>{{ adultTickets }}</strong>
+
+            <button
+              type="button"
+              (click)="decreaseAdultTickets()"
+            >
+              -
+            </button>
+          </div>
+
+          <!-- Børnebilletter -->
+          <div class="ticket-row">
+            <div>
+              <span>Børn under 12 år</span>
+              <small>150 kr.</small>
+            </div>
+
+            <button
+              type="button"
+              (click)="increaseChildTickets()"
+            >
+              +
+            </button>
+
+            <strong>{{ childTickets }}</strong>
+
+            <button
+              type="button"
+              (click)="decreaseChildTickets()"
+            >
+              -
+            </button>
+          </div>
+
+          <!-- Samlet antal billetter -->
+          <p class="total-tickets">
+            Antal billetter i alt: {{ totalTickets }}
+          </p>
+
+        </div>
+
+        <!-- Reservationens nedtælling -->
+        <div
+          class="reservation-timer"
+          [class.timer-expired]="reservationExpired"
+        >
+
+          @if (!reservationExpired) {
+            Reservation udløber om: {{ reservationTime }}
+          } @else {
+            Reservationen er udløbet
+          }
+
+        </div>
+
+        <!-- Valgte pladser -->
+        <div class="selected-seats">
+
+          <h3>Valgte pladser: {{ selectedSeats.length }}</h3>
+
+          @if (selectedSeats.length === 0) {
+            <p>Ingen pladser valgt</p>
+          }
+
+          @for (seat of selectedSeats; track seat.row + '-' + seat.number) {
+            <p>
+              Række {{ seat.row }}, plads {{ seat.number }}
+            </p>
+          }
+
+        </div>
+
+        <!-- Samlet pris -->
+        <div class="total-price">
+
+          <h3>Samlet pris:</h3>
+
+          <strong>{{ totalPrice }} kr.</strong>
+
+        </div>
+
+      </div>
+
+      <!-- Højre side: Teatersalens pladser -->
+      <div class="theater-seating">
+
+        <h3>Store Sal (420 pladser)</h3>
+
+        <div class="stage">SCENE</div>
+
+        <!-- Oversigt over siddepladser -->
+        <div class="seating-map">
+
+          @for (row of [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]; track row) {
+
+            <div class="seat-row">
+
+              <span class="row-number">{{ row }}</span>
+
+              @for (seat of seats; track seat.row + '-' + seat.number) {
+
+                @if (seat.row === row) {
+
+                  <button
+                    type="button"
+                    class="seat"
+                    [class.category-a]="seat.category === 'A'"
+                    [class.category-b]="seat.category === 'B'"
+                    [class.category-c]="seat.category === 'C'"
+                    [class.sold-seat]="seat.sold"
+                    [class.selected-seat]="seat.selected"
+                    [disabled]="seat.sold || reservationExpired"
+                    (click)="toggleSeat(seat)"
+                    [title]="'Række ' + seat.row + ', plads ' + seat.number"
+                  >
+                    {{ seat.number }}
+                  </button>
+
+                }
+
+              }
+
+            </div>
+
+          }
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- Knapper nederst på siden -->
+    <footer class="booking-actions">
+
+      <!-- Annullerer bestillingen og går tilbage -->
+      <button
+        type="button"
+        class="cancel-button"
+        routerLink="/forestilling-detaljer"
+      >
+        Annuller
+      </button>
+
+      <!-- Gemmer bestillingen og fortsætter til opsummeringssiden -->
+      <button
+        type="button"
+        class="continue-button"
+        [disabled]="reservationExpired || selectedSeats.length !== totalTickets || totalTickets === 0"
+        (click)="continueToSummary()"
+      >
+        Videre
+      </button>
+
+    </footer>
+
+  </main>
+
+</div>
