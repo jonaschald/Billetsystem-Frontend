@@ -8,15 +8,17 @@
 
       <div class="form-group">
         <label for="username">Username or e-mail</label>
-        <input id="username" type="text" placeholder="Enter username or e-mail" />
+        <input id="username" type="text" placeholder="Enter username or e-mail" [(ngModel)]="username"/>
       </div>
 
       <div class="form-group">
         <label for="password">Password</label>
-        <input id="password" type="password" placeholder="Enter password" />
+        <input id="password" type="password" placeholder="Enter password" [(ngModel)]="password"/>
       </div>
 
-      <button class="login-button" type="button">Login</button>
+      <h3 [hidden]="!failedLogin()">Brugernavn/email eller kodeord var forkert</h3>
+
+      <button class="login-button" type="button" (click)="login()">Login</button>
 
       <div class="role-buttons">
         <button type="button">Admin</button>
