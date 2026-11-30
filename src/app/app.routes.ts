@@ -21,7 +21,7 @@ export const routes: Routes = [
     component: Forestillinger,
   },
   {
-    path: 'forestilling-detaljer',
+    path: 'forestilling-detaljer/:id',
     component: ForestillingDetaljer,
   },
   {

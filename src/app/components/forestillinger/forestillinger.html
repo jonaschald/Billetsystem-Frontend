@@ -29,7 +29,7 @@
                [alt]="forestilling.titel">
           <h3>{{ forestilling.titel }}</h3>
           <p>{{ forestilling.kortBeskrivelse }}</p>
-          <button class="booking-button">Bestil billetter</button>
+          <button class="booking-button" [routerLink]="['/forestilling-detaljer', forestilling.id]">Bestil billetter</button>
         </article>
       }
 
