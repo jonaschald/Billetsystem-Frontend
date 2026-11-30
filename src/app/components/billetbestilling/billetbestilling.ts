@@ -1,6 +1,6 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { BookingService } from '../services/booking';
+import { BookingService } from '../../services/booking';
 
 // Interface der beskriver en plads i teatret
 interface Seat {

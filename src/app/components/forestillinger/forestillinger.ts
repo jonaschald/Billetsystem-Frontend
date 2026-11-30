@@ -1,6 +1,6 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { ForestillingService } from '../../services/forestilling-service';
+import ForestillingService from '../../services/forestilling-service';
 
 @Component({
   selector: 'app-forestillinger',

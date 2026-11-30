@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
-import { BookingService, BookingData } from '../services/booking';
+import { BookingService, BookingData } from '../../services/booking';
 
 @Component({
   selector: 'app-opsummering',

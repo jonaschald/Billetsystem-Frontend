@@ -1,10 +1,10 @@
 import { Routes } from '@angular/router';
 import { LoginComponent } from './components/login/login';
 import { Forestillinger } from './components/forestillinger/forestillinger';
-import { ForestillingDetaljer } from './forestilling-detaljer/forestilling-detaljer';
-import { Billetbestilling } from './billetbestilling/billetbestilling';
-import { Opsummering } from './opsummering/opsummering';
-import { Ordrebekraeftelse } from './ordrebekraeftelse/ordrebekraeftelse';
+import { ForestillingDetaljer } from './components/forestilling-detaljer/forestilling-detaljer';
+import { Billetbestilling } from './components/billetbestilling/billetbestilling';
+import { Opsummering } from './components/opsummering/opsummering';
+import { Ordrebekraeftelse } from './components/ordrebekraeftelse/ordrebekraeftelse';
 
 export const routes: Routes = [
   {

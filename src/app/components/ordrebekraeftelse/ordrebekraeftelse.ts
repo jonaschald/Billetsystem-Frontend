@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { BookingService, BookingData } from '../services/booking';
+import { BookingService, BookingData } from '../../services/booking';
 
 @Component({
   selector: 'app-ordrebekraeftelse',

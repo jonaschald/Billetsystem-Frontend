@@ -4,14 +4,16 @@ import { environment } from '../../environments/environment';
 import { Forestilling } from '../models/forestilling.model';
 
 @Service()
-export class ForestillingService
-{
+class ForestillingService {
   private readonly apiUrl = `${environment.apiUrl}/Forestillinger`;
 
   private http = inject(HttpClient);
 
   private readonly forestillinger = signal<Forestilling[]>([]);
   readonly readonlyForestillinger = this.forestillinger.asReadonly();
+
+  private readonly forestillingDetaljer = signal<Forestilling | null>(null);
+  readonly readonlyForestillingDetaljer = this.forestillingDetaljer.asReadonly();
 
   private readonly loading = signal(false);
   readonly readonlyLoading = this.loading.asReadonly();
@@ -36,6 +38,24 @@ export class ForestillingService
     });
   }
 
+  // Henter detaljer og tilhørende opførsler for valgte forestilling
+  loadDetaljer(id: number): void {
+    this.loading.set(true);
+    this.error.set(null);
+    this.forestillingDetaljer.set(null);
+
+    this.http.get<Forestilling>(`${this.apiUrl}/${id}`).subscribe({
+      next: (data) => {
+        this.forestillingDetaljer.set(data);
+        this.loading.set(false);
+    },
+    error: (err: HttpErrorResponse) => {
+      this.error.set(this.toMessage(err));
+      this.loading.set(false);
+    }
+    })
+  }
+
   private toMessage(err: HttpErrorResponse): string {
     if (err.status === 0) {
       return 'Fejl: Kunne ikke forbinde til serveren.';
@@ -52,3 +72,5 @@ export class ForestillingService
     return `Der opstod en ukendt fejl (${err.status}).`;
   }
 }
+
+export default ForestillingService;
