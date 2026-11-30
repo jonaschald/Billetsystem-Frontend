@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
-import { LoginComponent } from './login/login';
-import { Forestillinger } from './forestillinger/forestillinger';
+import { LoginComponent } from './components/login/login';
+import { Forestillinger } from './components/forestillinger/forestillinger';
 import { ForestillingDetaljer } from './forestilling-detaljer/forestilling-detaljer';
 import { Billetbestilling } from './billetbestilling/billetbestilling';
 import { Opsummering } from './opsummering/opsummering';
