@@ -1,0 +1,166 @@
+
+<div class="confirmation-page">
+
+  <main class="confirmation-panel">
+
+    <!-- Sidehoved -->
+    <header class="confirmation-header">
+      <img
+        src="/theater-logo.png"
+        alt="Det Kongelige Lille Teater"
+        class="theater-logo"
+      >
+
+      <h1>Ordrebekræftelse</h1>
+    </header>
+
+    @if (booking) {
+
+      <!-- Bekræftelse af bestillingen -->
+      <section class="confirmation-message">
+        <div class="success-icon">✓</div>
+
+        <h2>Tak for din bestilling!</h2>
+
+        <p>
+          Din bestilling er blevet registreret.
+          Vi glæder os til at byde dig velkommen i teatret.
+        </p>
+      </section>
+
+      <!-- Bestillingsinformation -->
+      <section class="confirmation-section">
+        <h2>Bestillingsinformation</h2>
+
+        <div class="confirmation-grid">
+          <div>
+            <strong>Bookingnummer:</strong>
+            <span>{{ booking.bookingNumber }}</span>
+          </div>
+
+          <div>
+            <strong>Forestilling:</strong>
+            <span>Valgt forestilling</span>
+          </div>
+
+          <div>
+            <strong>Dato:</strong>
+            <span>Valgt dato</span>
+          </div>
+
+          <div>
+            <strong>Tidspunkt:</strong>
+            <span>Valgt tidspunkt</span>
+          </div>
+
+          <div>
+            <strong>Sal:</strong>
+            <span>Store Sal</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Kundeinformation -->
+      <section class="confirmation-section">
+        <h2>Kundeinformation</h2>
+
+        <div class="confirmation-grid">
+          <div>
+            <strong>Navn:</strong>
+            <span>{{ booking.customerName }}</span>
+          </div>
+
+          <div>
+            <strong>E-mail:</strong>
+            <span>{{ booking.customerEmail }}</span>
+          </div>
+
+          <div>
+            <strong>Telefon:</strong>
+            <span>{{ booking.customerPhone }}</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Billetinformation -->
+      <section class="confirmation-section">
+        <h2>Billetinformation</h2>
+
+        <div class="confirmation-grid">
+          <div>
+            <strong>Voksenbilletter:</strong>
+            <span>{{ booking.adultTickets }}</span>
+          </div>
+
+          <div>
+            <strong>Børnebilletter:</strong>
+            <span>{{ booking.childTickets }}</span>
+          </div>
+
+          <div>
+            <strong>Antal billetter i alt:</strong>
+            <span>{{ booking.adultTickets + booking.childTickets }}</span>
+          </div>
+        </div>
+
+        <div class="confirmation-seats">
+          <strong>Valgte pladser:</strong>
+
+          @for (seat of booking.selectedSeats; track seat.row + '-' + seat.number) {
+            <p>
+              Række {{ seat.row }},
+              plads {{ seat.number }},
+              kategori {{ seat.category }}
+            </p>
+          }
+        </div>
+      </section>
+
+      <!-- Samlet pris -->
+      <section class="confirmation-price">
+        <span>Samlet pris:</span>
+        <strong>{{ booking.totalPrice }} kr.</strong>
+      </section>
+
+      <!-- Handlinger -->
+      <footer class="confirmation-actions">
+        <button
+          type="button"
+          class="download-button"
+          (click)="downloadConfirmation()"
+        >
+          Download bekræftelse
+        </button>
+
+        <button
+          type="button"
+          class="home-button"
+          routerLink="/forestillinger"
+        >
+          Tilbage til forsiden
+        </button>
+      </footer>
+
+    } @else {
+
+      <section class="confirmation-message">
+        <h2>Ingen bestilling fundet</h2>
+
+        <p>
+          Der blev ikke fundet nogen bestilling.
+        </p>
+
+        <button
+          type="button"
+          class="home-button"
+          routerLink="/forestillinger"
+        >
+          Tilbage til forsiden
+        </button>
+      </section>
+
+    }
+
+  </main>
+
+</div>

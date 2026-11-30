@@ -1,0 +1,453 @@
+
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Main page */
+
+.billetbestilling-page {
+  min-height: 100vh;
+  width: 100%;
+  padding: 30px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background: url('/theater-background.png') center / cover no-repeat;
+}
+
+/* Main panel */
+
+.billetbestilling-panel {
+  width: 100%;
+  max-width: 1200px;
+  min-height: 680px;
+  margin: 0 auto;
+  padding: 25px;
+  background: rgba(35, 0, 12, 0.94);
+  border: 2px solid #d4ad69;
+  border-radius: 5px;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.4);
+}
+
+/* Header */
+
+.booking-header {
+  min-height: 105px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 15px;
+}
+
+.booking-header h1 {
+  color: #f1cf86;
+  font-size: 30px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.theater-logo {
+  width: 170px;
+  height: 100px;
+  object-fit: contain;
+}
+
+/* Performance information */
+
+.booking-performance {
+  display: grid;
+  grid-template-columns: 17% 57% 26%;
+  min-height: 65px;
+  margin-bottom: 12px;
+  background: #f5e8d0;
+  border: 1px solid #d4ad69;
+}
+
+.booking-performance > div {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 8px;
+  background: #f5e8d0;
+  border-right: 1px solid #d4ad69;
+  color: #23000c;
+  text-align: center;
+  font-size: 14px;
+}
+
+.booking-performance > div:last-child {
+  border-right: none;
+  background: #c69b50;
+}
+
+/* Seat legend */
+
+.seat-legend {
+  min-height: 50px;
+  margin: 10px 0;
+  padding: 8px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  background: #f5e8d0;
+  border: 1px solid #d4ad69;
+  border-radius: 5px;
+}
+
+.seat-legend > strong {
+  font-size: 12px;
+  color: #23000c;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  line-height: 1.2;
+  color: #23000c;
+}
+
+.seat-symbol {
+  width: 17px;
+  height: 17px;
+  min-width: 17px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 9px;
+  font-weight: bold;
+}
+
+/* Seat categories */
+
+.category-a {
+  background: #ff1744;
+}
+
+.category-b {
+  background: #ffbf00;
+  color: #222222;
+}
+
+.category-c {
+  background: #00bd70;
+}
+
+.sold-seat {
+  background: #999999;
+  border: 1px solid #777777;
+}
+
+/* Main booking content */
+
+.booking-content {
+  display: grid;
+  grid-template-columns: 44% 56%;
+  gap: 12px;
+  align-items: start;
+  margin-top: 15px;
+}
+
+/* Sidebar */
+
+.booking-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ticket-counter,
+.selected-seats {
+  background: #f5e8d0;
+  border: 1px solid #d4ad69;
+  padding: 15px;
+}
+
+.ticket-counter {
+  min-height: 110px;
+}
+
+.ticket-counter h3,
+.selected-seats h3 {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 12px;
+  color: #23000c;
+}
+
+.ticket-row {
+  display: grid;
+  grid-template-columns: 1fr 25px 25px 25px;
+  align-items: center;
+  gap: 7px;
+  margin-top: 8px;
+  color: #23000c;
+  font-size: 13px;
+}
+
+.ticket-row small {
+  display: block;
+  font-size: 10px;
+}
+
+.ticket-row strong {
+  text-align: center;
+}
+
+.ticket-row button {
+  width: 25px;
+  height: 25px;
+  border: 1px solid #d4ad69;
+  border-radius: 3px;
+  background: #c69b50;
+  color: #23000c;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.ticket-row button:hover {
+  background: #f1cf86;
+}
+
+/* Reservation timer */
+
+.reservation-timer {
+  min-height: 38px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #c69b50;
+  border: 1px solid #d4ad69;
+  color: #23000c;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Selected seats */
+
+.selected-seats {
+  min-height: 85px;
+}
+
+.selected-seats p {
+  margin: 5px 0;
+  font-size: 13px;
+  color: #23000c;
+}
+
+/* Theater seating */
+
+.theater-seating {
+  text-align: center;
+  min-width: 0;
+  padding: 12px;
+  background: #f5e8d0;
+  border: 1px solid #d4ad69;
+}
+
+.theater-seating h3 {
+  font-size: 15px;
+  margin: 0 0 12px;
+  color: #23000c;
+}
+
+.stage {
+  width: 45%;
+  height: 25px;
+  margin: 0 auto 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #23000c;
+  color: #f1cf86;
+  font-size: 11px;
+  font-weight: bold;
+  border: 1px solid #d4ad69;
+  border-radius: 3px;
+}
+
+/* Seating map */
+
+.seating-map {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-height: 300px;
+  padding: 10px 5px;
+  overflow-x: auto;
+  background: #f5e8d0;
+}
+
+.seat-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  min-width: 480px;
+}
+
+.row-number {
+  width: 20px;
+  font-size: 10px;
+  color: #23000c;
+}
+
+.seat {
+  width: 19px;
+  height: 19px;
+  min-width: 19px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  color: white;
+  font-size: 8px;
+  cursor: pointer;
+}
+
+.seat.category-a {
+  background: #ff1744;
+}
+
+.seat.category-b {
+  background: #ffbf00;
+  color: #222222;
+}
+
+.seat.category-c {
+  background: #00bd70;
+}
+
+.seat.sold-seat {
+  background: #999999;
+  cursor: not-allowed;
+}
+
+.seat.selected-seat {
+  background: #23000c;
+  outline: 2px solid #c69b50;
+}
+
+.seat:disabled {
+  opacity: 1;
+}
+
+/* Footer buttons */
+
+.booking-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.booking-actions button {
+  min-width: 100px;
+  padding: 9px 18px;
+  border: 1px solid #d4ad69;
+  border-radius: 3px;
+  background: #c69b50;
+  color: #23000c;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.booking-actions button:hover {
+  background: #f1cf86;
+}
+
+.booking-actions .cancel-button {
+  background: transparent;
+  color: #f1cf86;
+}
+
+.booking-actions .cancel-button:hover {
+  background: #c69b50;
+  color: #23000c;
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+
+  .billetbestilling-page {
+    padding: 12px;
+  }
+
+  .billetbestilling-panel {
+    padding: 12px;
+  }
+
+  .booking-header h1 {
+    font-size: 22px;
+  }
+
+  .theater-logo {
+    width: 110px;
+    height: 75px;
+  }
+
+  .booking-content {
+    grid-template-columns: 1fr;
+  }
+
+  .seat-legend {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
+  .booking-performance {
+    grid-template-columns: 20% 45% 35%;
+  }
+
+  .booking-performance > div {
+    font-size: 11px;
+  }
+}
+
+/* Samlet pris */
+
+.total-price {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  background: #c69b50;
+  border: 1px solid #d4ad69;
+  color: #23000c;
+}
+
+.total-price h3 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.total-price strong {
+  font-size: 18px;
+}
+
+/* Reservationens udløbne tid */
+
+.reservation-timer.timer-expired {
+  background: #8b0000;
+  color: #ffffff;
+  border: 1px solid #d4ad69;
+  font-weight: bold;
+}
+
+/* Deaktiverede knapper */
+
+.booking-actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

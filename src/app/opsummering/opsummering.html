@@ -1,0 +1,190 @@
+
+<div class="opsummering-page">
+
+  <main class="opsummering-panel">
+
+    <!-- Sidehoved -->
+    <header class="summary-header">
+      <h1>Opsummering af bestilling</h1>
+
+      <img
+        src="/theater-logo.png"
+        alt="Det Kongelige Lille Teater"
+        class="theater-logo"
+      >
+    </header>
+
+    @if (booking) {
+
+      <!-- Information om forestillingen -->
+      <section class="summary-section">
+        <h2>Forestillingsinformation</h2>
+
+        <div class="summary-grid">
+          <div>
+            <strong>Forestilling:</strong>
+            <span>Valgt forestilling</span>
+          </div>
+
+          <div>
+            <strong>Dato:</strong>
+            <span>Valgt dato</span>
+          </div>
+
+          <div>
+            <strong>Tidspunkt:</strong>
+            <span>Valgt tidspunkt</span>
+          </div>
+
+          <div>
+            <strong>Sal:</strong>
+            <span>Store Sal</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Valgte billetter og pladser -->
+      <section class="summary-section">
+        <h2>Billetter og pladser</h2>
+
+        <div class="summary-grid">
+          <div>
+            <strong>Voksenbilletter:</strong>
+            <span>{{ booking.adultTickets }}</span>
+          </div>
+
+          <div>
+            <strong>Børnebilletter:</strong>
+            <span>{{ booking.childTickets }}</span>
+          </div>
+
+          <div>
+            <strong>Antal billetter i alt:</strong>
+            <span>{{ booking.adultTickets + booking.childTickets }}</span>
+          </div>
+        </div>
+
+        <div class="selected-seats-summary">
+          <strong>Valgte pladser:</strong>
+
+          @for (seat of booking.selectedSeats; track seat.row + '-' + seat.number) {
+            <p>
+              Række {{ seat.row }},
+              plads {{ seat.number }},
+              kategori {{ seat.category }}
+            </p>
+          }
+        </div>
+      </section>
+
+      <!-- Prisoversigt -->
+      <section class="summary-section">
+        <h2>Prisoversigt</h2>
+
+        <div class="price-summary">
+          <span>Samlet pris:</span>
+          <strong>{{ booking.totalPrice }} kr.</strong>
+        </div>
+      </section>
+
+      <!-- Kundeoplysninger -->
+      <section class="summary-section">
+        <h2>Kundeoplysninger</h2>
+
+        <div class="customer-fields">
+
+          <label for="customer-name">Fulde navn</label>
+          <input
+            type="text"
+            id="customer-name"
+            name="customerName"
+            [(ngModel)]="customerName"
+            required
+            placeholder="Indtast dit fulde navn"
+          >
+
+          <label for="customer-email">E-mail</label>
+          <input
+            type="email"
+            id="customer-email"
+            name="customerEmail"
+            [(ngModel)]="customerEmail"
+            required
+            email
+            placeholder="Indtast din e-mail"
+          >
+
+          <label for="customer-phone">Telefonnummer</label>
+          <input
+            type="tel"
+            id="customer-phone"
+            name="customerPhone"
+            [(ngModel)]="customerPhone"
+            required
+            placeholder="Indtast dit telefonnummer"
+          >
+
+        </div>
+      </section>
+
+      <!-- Accept af betingelser -->
+      <section class="terms-section">
+        <label>
+          <input
+            type="checkbox"
+            name="acceptedTerms"
+            [(ngModel)]="acceptedTerms"
+          >
+          Jeg accepterer handelsbetingelserne.
+        </label>
+      </section>
+
+      <!-- Knapper -->
+      <footer class="summary-actions">
+
+        <button
+          type="button"
+          class="cancel-button"
+          routerLink="/billetbestilling"
+        >
+          Annuller
+        </button>
+
+        <!-- Bekræfter bestillingen -->
+        <button
+          type="button"
+          class="order-button"
+          [disabled]="
+            !customerName.trim() ||
+            !customerEmail.trim() ||
+            !customerPhone.trim() ||
+            !acceptedTerms
+          "
+          (click)="confirmOrder()"
+        >
+          Bestil
+        </button>
+
+      </footer>
+
+    } @else {
+
+      <!-- Hvis der ikke findes en bestilling -->
+      <section class="summary-section">
+        <h2>Ingen bestilling fundet</h2>
+        <p>Du skal først vælge billetter og pladser.</p>
+
+        <button
+          type="button"
+          class="order-button"
+          routerLink="/billetbestilling"
+        >
+          Gå til billetbestilling
+        </button>
+      </section>
+
+    }
+
+  </main>
+
+</div>

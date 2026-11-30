@@ -2,6 +2,9 @@ import { Routes } from '@angular/router';
 import { LoginComponent } from './login/login';
 import { Forestillinger } from './forestillinger/forestillinger';
 import { ForestillingDetaljer } from './forestilling-detaljer/forestilling-detaljer';
+import { Billetbestilling } from './billetbestilling/billetbestilling';
+import { Opsummering } from './opsummering/opsummering';
+import { Ordrebekraeftelse } from './ordrebekraeftelse/ordrebekraeftelse';
 
 export const routes: Routes = [
   {
@@ -20,6 +23,18 @@ export const routes: Routes = [
   {
     path: 'forestilling-detaljer',
     component: ForestillingDetaljer,
+  },
+  {
+    path: 'billetbestilling',
+    component: Billetbestilling,
+  },
+  {
+    path: 'opsummering',
+    component: Opsummering,
+  },
+  {
+    path: 'ordrebekraeftelse',
+    component: Ordrebekraeftelse,
   },
   {
     path: '**',

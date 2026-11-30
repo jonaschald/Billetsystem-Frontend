@@ -1,0 +1,230 @@
+
+/* Sidens baggrund */
+.opsummering-page {
+  min-height: 100vh;
+  padding: 40px 20px;
+  background: url('/theater-background.png') center / cover no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  box-sizing: border-box;
+}
+
+/* Hovedpanel */
+.opsummering-panel {
+  width: 100%;
+  max-width: 950px;
+  padding: 35px;
+  background: rgba(35, 0, 12, 0.94);
+  border: 2px solid #d4ad69;
+  border-radius: 14px;
+  color: #f5e8d0;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+  box-sizing: border-box;
+}
+
+/* Sidehoved */
+.summary-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 35px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #d4ad69;
+}
+
+.summary-header h1 {
+  color: #f1cf86;
+  font-size: 30px;
+  margin: 0;
+}
+
+.theater-logo {
+  width: 110px;
+  max-height: 90px;
+  object-fit: contain;
+}
+
+/* Sektioner */
+.summary-section {
+  margin-bottom: 28px;
+  padding: 22px;
+  border: 1px solid rgba(212, 173, 105, 0.45);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.summary-section h2 {
+  color: #f1cf86;
+  font-size: 21px;
+  margin: 0 0 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(212, 173, 105, 0.35);
+}
+
+/* Informationsoversigt */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.summary-grid > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.summary-grid strong {
+  color: #f1cf86;
+  font-size: 14px;
+}
+
+.summary-grid span {
+  color: #f5e8d0;
+  font-size: 16px;
+}
+
+/* Prisoversigt */
+.price-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  font-size: 19px;
+}
+
+.price-summary strong {
+  color: #f1cf86;
+  font-size: 25px;
+}
+
+/* Kundeoplysninger */
+.customer-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.customer-fields label {
+  color: #f1cf86;
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+.customer-fields input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #d4ad69;
+  border-radius: 6px;
+  background: #fffaf2;
+  color: #23000c;
+  font-size: 15px;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.customer-fields input:focus {
+  border-color: #f1cf86;
+  box-shadow: 0 0 0 2px rgba(241, 207, 134, 0.2);
+}
+
+/* Handelsbetingelser */
+.terms-section {
+  margin: 25px 0;
+}
+
+.terms-section label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #f5e8d0;
+  cursor: pointer;
+}
+
+.terms-section input {
+  width: 17px;
+  height: 17px;
+  accent-color: #c69b50;
+  cursor: pointer;
+}
+
+/* Knapper */
+.summary-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 30px;
+  padding-top: 22px;
+  border-top: 1px solid #d4ad69;
+}
+
+.cancel-button,
+.order-button {
+  min-width: 160px;
+  padding: 13px 25px;
+  border: none;
+  border-radius: 7px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.cancel-button {
+  background: transparent;
+  border: 1px solid #d4ad69;
+  color: #f1cf86;
+}
+
+.cancel-button:hover {
+  background: rgba(212, 173, 105, 0.15);
+}
+
+.order-button {
+  background: #c69b50;
+  color: #23000c;
+}
+
+.order-button:hover {
+  background: #e0bb76;
+  transform: translateY(-2px);
+}
+
+/* Responsivt design */
+@media (max-width: 650px) {
+  .opsummering-page {
+    padding: 15px 10px;
+  }
+
+  .opsummering-panel {
+    padding: 20px 15px;
+  }
+
+  .summary-header {
+    flex-direction: column-reverse;
+    text-align: center;
+  }
+
+  .summary-header h1 {
+    font-size: 24px;
+  }
+
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-section {
+    padding: 16px;
+  }
+
+  .summary-actions {
+    flex-direction: column-reverse;
+  }
+
+  .cancel-button,
+  .order-button {
+    width: 100%;
+  }
+}
