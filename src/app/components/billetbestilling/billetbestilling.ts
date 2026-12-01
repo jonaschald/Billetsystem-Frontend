@@ -1,6 +1,8 @@
 import { Component, inject, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { BookingService } from '../../services/booking';
+import { BilletbestillingService } from '../../services/billetbestilling-service';
+import { DatePipe } from '@angular/common';
 
 // Beskriver en plads i teatersalen
 interface Seat {
@@ -15,15 +17,20 @@ interface Seat {
 @Component({
   selector: 'app-billetbestilling',
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink, DatePipe],
   templateUrl: './billetbestilling.html',
   styleUrl: './billetbestilling.css',
 })
-export class Billetbestilling implements OnInit, OnDestroy
-{
+export class Billetbestilling implements OnInit, OnDestroy {
   // Rute til localhost:4200/billetbestilling/opførelsesId
   private route = inject(ActivatedRoute);
   opforelseId = Number(this.route.snapshot.paramMap.get('id'));
+
+  private billetbestillingService = inject(BilletbestillingService);
+
+  billetbestilling = this.billetbestillingService.readonlyBilletbestilling;
+  loading = this.billetbestillingService.readonlyLoading;
+  error = this.billetbestillingService.readonlyError;
 
   // Pladser i Store Sal
   seats: Seat[] = [];
@@ -48,6 +55,9 @@ export class Billetbestilling implements OnInit, OnDestroy
 
   ngOnInit() {
     this.startReservationTimer();
+
+    // Henter oplysninger om den valgte opførelse
+    this.billetbestillingService.loadBilletbestilling(this.opforelseId);
   }
 
   ngOnDestroy() {

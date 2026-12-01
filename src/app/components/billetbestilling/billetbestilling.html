@@ -5,7 +5,7 @@
 
     <!-- Sidehoved -->
     <header class="booking-header">
-      <h1>Valgt forestilling</h1>
+      <h1>{{ billetbestilling()?.titel }}</h1>
 
       <img
         src="/theater-logo.png"
@@ -16,11 +16,11 @@
 
     <!-- Information om forestillingen -->
     <section class="booking-performance">
-      <div class="performance-date">Dato</div>
-      <div class="performance-time">Tidspunkt</div>
+      <div class="performance-date">Dato: {{billetbestilling()?.dato | date:'dd/MM/yyyy'}}</div>
+      <div class="performance-time">Tidspunkt: {{billetbestilling()?.tid?.slice(0,5)}}</div>
       <div class="available-tickets">
-        Antal ledige<br>
-        billetter tilbage
+        Antal ledige billetter tilbage:<br>
+        {{ billetbestilling()?.antalLedigePladser }}
       </div>
     </section>
 
@@ -163,7 +163,10 @@
       <div class="theater-seating">
 
         <!-- Store Sal -->
-        <h3>Store Sal (420 pladser)</h3>
+        <h3>
+          {{ billetbestilling()?.teatersal }}
+          ({{ billetbestilling()?.kapacitet }} pladser)
+        </h3>
 
         <div class="stage">SCENE</div>
 

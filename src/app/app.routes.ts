@@ -7,7 +7,7 @@ import { ForestillingDetaljer } from './components/forestilling-detaljer/foresti
 import { Billetbestilling } from './components/billetbestilling/billetbestilling';
 import { Opsummering } from './components/opsummering/opsummering';
 import { Ordrebekraeftelse } from './components/ordrebekraeftelse/ordrebekraeftelse';
-import { OpretForestilling } from './components/opret-forestilling/opret-forestilling';
+// import { OpretForestilling } from './components/opret-forestilling/opret-forestilling';
 
 export const routes: Routes = [
   {
@@ -39,10 +39,10 @@ export const routes: Routes = [
     path: 'ordrebekraeftelse',
     component: Ordrebekraeftelse,
   },
-  {
-    path: 'admin',
-    component: OpretForestilling,
-  },
+  //{
+    //path: 'admin',
+    //component: OpretForestilling,
+  //},
   {
     path: '**',
     redirectTo: 'forestillinger',
