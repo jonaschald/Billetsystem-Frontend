@@ -25,8 +25,6 @@ export class Billetbestilling implements OnInit, OnDestroy
   private route = inject(ActivatedRoute);
   opforelseId = Number(this.route.snapshot.paramMap.get('id'));
 
-  // Liste over alle pladser i teatret
-export class Billetbestilling implements OnInit, OnDestroy {
   // Pladser i Store Sal
   seats: Seat[] = [];
 
