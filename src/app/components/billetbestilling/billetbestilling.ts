@@ -1,5 +1,5 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { Component, inject, OnDestroy, OnInit } from '@angular/core';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { BookingService } from '../../services/booking';
 
 // Interface der beskriver en plads i teatret
@@ -18,7 +18,12 @@ interface Seat {
   templateUrl: './billetbestilling.html',
   styleUrl: './billetbestilling.css',
 })
-export class Billetbestilling implements OnInit, OnDestroy {
+export class Billetbestilling implements OnInit, OnDestroy
+{
+  // Rute til localhost:4200/billetbestilling/opførelsesId
+  private route = inject(ActivatedRoute);
+  opforelseId = Number(this.route.snapshot.paramMap.get('id'));
+
   // Liste over alle pladser i teatret
   seats: Seat[] = [];
 

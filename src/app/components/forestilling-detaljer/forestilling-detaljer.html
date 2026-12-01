@@ -65,7 +65,7 @@
             <td> {{ opfoerelse.dato | date:'dd/MM/yyy' }} </td>
             <td> {{ opfoerelse.tid.slice(0, 5) }} </td>
             <td>
-              <button type="button" routerLink="/billetbestilling">
+              <button type="button" [routerLink]="['/billetbestilling', opfoerelse.id]">
                 Bestil billetter
               </button>
             </td>

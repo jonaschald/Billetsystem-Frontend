@@ -25,7 +25,7 @@ export const routes: Routes = [
     component: ForestillingDetaljer,
   },
   {
-    path: 'billetbestilling',
+    path: 'billetbestilling/:id',
     component: Billetbestilling,
   },
   {
