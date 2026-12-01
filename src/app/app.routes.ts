@@ -1,10 +1,13 @@
+
 import { Routes } from '@angular/router';
+
 import { LoginComponent } from './components/login/login';
 import { Forestillinger } from './components/forestillinger/forestillinger';
 import { ForestillingDetaljer } from './components/forestilling-detaljer/forestilling-detaljer';
 import { Billetbestilling } from './components/billetbestilling/billetbestilling';
 import { Opsummering } from './components/opsummering/opsummering';
 import { Ordrebekraeftelse } from './components/ordrebekraeftelse/ordrebekraeftelse';
+import { OpretForestilling } from './components/opret-forestilling/opret-forestilling';
 
 export const routes: Routes = [
   {
@@ -35,6 +38,10 @@ export const routes: Routes = [
   {
     path: 'ordrebekraeftelse',
     component: Ordrebekraeftelse,
+  },
+  {
+    path: 'admin',
+    component: OpretForestilling,
   },
   {
     path: '**',

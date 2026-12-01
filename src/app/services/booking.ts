@@ -5,6 +5,7 @@ export interface BookingSeat {
   row: number;
   number: number;
   category: 'A' | 'B' | 'C';
+  area: 'store-sal' | 'balkon';
 }
 
 // Indeholder oplysninger om bestillingen
