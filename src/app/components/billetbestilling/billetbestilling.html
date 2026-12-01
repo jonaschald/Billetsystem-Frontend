@@ -139,9 +139,10 @@
             <p>Ingen pladser valgt</p>
           }
 
-          @for (seat of selectedSeats; track seat.row + '-' + seat.number) {
+          @for (seat of selectedSeats; track seat.area + '-' + seat.row + '-' + seat.number) {
             <p>
-              Række {{ seat.row }}, plads {{ seat.number }}
+              {{ seat.area === 'store-sal' ? 'Store Sal' : 'Balkon' }},
+              række {{ seat.row }}, plads {{ seat.number }}
             </p>
           }
 
@@ -161,11 +162,11 @@
       <!-- Højre side: Teatersalens pladser -->
       <div class="theater-seating">
 
+        <!-- Store Sal -->
         <h3>Store Sal (420 pladser)</h3>
 
         <div class="stage">SCENE</div>
 
-        <!-- Oversigt over siddepladser -->
         <div class="seating-map">
 
           @for (row of [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]; track row) {
@@ -188,7 +189,47 @@
                     [class.selected-seat]="seat.selected"
                     [disabled]="seat.sold || reservationExpired"
                     (click)="toggleSeat(seat)"
-                    [title]="'Række ' + seat.row + ', plads ' + seat.number"
+                    [title]="'Store Sal - Række ' + seat.row + ', plads ' + seat.number"
+                  >
+                    {{ seat.number }}
+                  </button>
+
+                }
+
+              }
+
+            </div>
+
+          }
+
+        </div>
+
+        <!-- Balkon -->
+        <h3 class="balcony-heading">Balkon (88 pladser)</h3>
+
+        <div class="seating-map balcony-seating-map">
+
+          @for (row of [1,2,3,4,5,6,7,8]; track row) {
+
+            <div class="seat-row">
+
+              <span class="row-number">{{ row }}</span>
+
+              @for (seat of balconySeats; track seat.row + '-' + seat.number) {
+
+                @if (seat.row === row) {
+
+                  <button
+                    type="button"
+                    class="seat"
+                    [class.category-a]="seat.category === 'A'"
+                    [class.category-b]="seat.category === 'B'"
+                    [class.category-c]="seat.category === 'C'"
+                    [class.sold-seat]="seat.sold"
+                    [class.selected-seat]="seat.selected"
+                    [disabled]="seat.sold || reservationExpired"
+                    (click)="toggleSeat(seat)"
+                    [title]="'Balkon - Række ' + seat.row + ', plads ' + seat.number"
                   >
                     {{ seat.number }}
                   </button>
@@ -210,7 +251,6 @@
     <!-- Knapper nederst på siden -->
     <footer class="booking-actions">
 
-      <!-- Annullerer bestillingen og går tilbage -->
       <button
         type="button"
         class="cancel-button"
@@ -219,7 +259,6 @@
         Annuller
       </button>
 
-      <!-- Gemmer bestillingen og fortsætter til opsummeringssiden -->
       <button
         type="button"
         class="continue-button"

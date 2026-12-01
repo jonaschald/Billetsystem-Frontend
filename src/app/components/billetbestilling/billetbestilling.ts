@@ -2,13 +2,14 @@ import { Component, inject, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { BookingService } from '../../services/booking';
 
-// Interface der beskriver en plads i teatret
+// Beskriver en plads i teatersalen
 interface Seat {
   row: number;
   number: number;
   category: 'A' | 'B' | 'C';
   sold: boolean;
   selected: boolean;
+  area: 'store-sal' | 'balkon';
 }
 
 @Component({
@@ -25,19 +26,19 @@ export class Billetbestilling implements OnInit, OnDestroy
   opforelseId = Number(this.route.snapshot.paramMap.get('id'));
 
   // Liste over alle pladser i teatret
+export class Billetbestilling implements OnInit, OnDestroy {
+  // Pladser i Store Sal
   seats: Seat[] = [];
 
-  // Standard antal billetter
+  // Pladser på balkonen
+  balconySeats: Seat[] = [];
+
   adultTickets = 2;
   childTickets = 0;
 
-  // Reservationens tid i sekunder (10 minutter)
   reservationTimeLeft = 600;
-
-  // Kontrollerer om reservationen er udløbet
   reservationExpired = false;
 
-  // Gemmer intervallet for nedtællingen
   private timerInterval?: ReturnType<typeof setInterval>;
 
   constructor(
@@ -47,49 +48,61 @@ export class Billetbestilling implements OnInit, OnDestroy
     this.createSeats();
   }
 
-  // Starter reservationens nedtælling
   ngOnInit() {
     this.startReservationTimer();
   }
 
-  // Stopper nedtællingen, når komponenten forlades
   ngOnDestroy() {
     this.stopReservationTimer();
   }
 
-  // Opretter alle pladser i teatersalen
+  // Opretter pladser i Store Sal og på balkonen
   createSeats() {
+    // Store Sal: 20 rækker med 21 pladser
     for (let row = 1; row <= 20; row++) {
       for (let number = 1; number <= 21; number++) {
         let category: 'A' | 'B' | 'C';
 
-        // Bestemmer pladsens priskategori
         if (row <= 12) {
           category = number >= 7 && number <= 15 ? 'A' : 'B';
         } else {
           category = 'C';
         }
 
-        // Tilføjer pladsen til listen
         this.seats.push({
           row,
           number,
           category,
           sold: false,
           selected: false,
+          area: 'store-sal',
+        });
+      }
+    }
+
+    // Balkon: 8 rækker med 11 pladser
+    for (let row = 1; row <= 8; row++) {
+      for (let number = 1; number <= 11; number++) {
+        const category: 'B' | 'C' = row === 1 ? 'B' : 'C';
+
+        this.balconySeats.push({
+          row,
+          number,
+          category,
+          sold: false,
+          selected: false,
+          area: 'balkon',
         });
       }
     }
   }
 
-  // Starter reservationens nedtælling
   startReservationTimer() {
     this.timerInterval = setInterval(() => {
       if (this.reservationTimeLeft > 0) {
         this.reservationTimeLeft--;
       }
 
-      // Kontrollerer om reservationen er udløbet
       if (this.reservationTimeLeft === 0) {
         this.reservationExpired = true;
         this.stopReservationTimer();
@@ -97,7 +110,6 @@ export class Billetbestilling implements OnInit, OnDestroy
     }, 1000);
   }
 
-  // Stopper nedtællingen
   stopReservationTimer() {
     if (this.timerInterval) {
       clearInterval(this.timerInterval);
@@ -105,7 +117,6 @@ export class Billetbestilling implements OnInit, OnDestroy
     }
   }
 
-  // Formaterer tiden som minutter og sekunder
   get reservationTime(): string {
     const minutes = Math.floor(this.reservationTimeLeft / 60);
     const seconds = this.reservationTimeLeft % 60;
@@ -113,12 +124,10 @@ export class Billetbestilling implements OnInit, OnDestroy
     return `${minutes}:${seconds.toString().padStart(2, '0')}`;
   }
 
-  // Øger antallet af voksenbilletter
   increaseAdultTickets() {
     this.adultTickets++;
   }
 
-  // Reducerer antallet af voksenbilletter
   decreaseAdultTickets() {
     if (this.adultTickets > 0) {
       this.adultTickets--;
@@ -126,12 +135,10 @@ export class Billetbestilling implements OnInit, OnDestroy
     }
   }
 
-  // Øger antallet af børnebilletter
   increaseChildTickets() {
     this.childTickets++;
   }
 
-  // Reducerer antallet af børnebilletter
   decreaseChildTickets() {
     if (this.childTickets > 0) {
       this.childTickets--;
@@ -139,9 +146,13 @@ export class Billetbestilling implements OnInit, OnDestroy
     }
   }
 
-  // Beregner det samlede antal billetter
   get totalTickets(): number {
     return this.adultTickets + this.childTickets;
+  }
+
+  // Samler valgte pladser fra begge områder
+  get selectedSeats(): Seat[] {
+    return [...this.seats, ...this.balconySeats].filter((seat) => seat.selected);
   }
 
   // Fjerner ekstra valgte pladser
@@ -159,7 +170,7 @@ export class Billetbestilling implements OnInit, OnDestroy
 
   // Vælger eller fravælger en plads
   toggleSeat(seat: Seat) {
-    if (seat.sold) return;
+    if (seat.sold || this.reservationExpired) return;
 
     if (seat.selected) {
       seat.selected = false;
@@ -173,12 +184,7 @@ export class Billetbestilling implements OnInit, OnDestroy
     seat.selected = true;
   }
 
-  // Henter alle valgte pladser
-  get selectedSeats(): Seat[] {
-    return this.seats.filter((seat) => seat.selected);
-  }
-
-  // Beregner den samlede pris
+  // Beregner den samlede pris for begge områder
   get totalPrice(): number {
     return this.selectedSeats.reduce((total, seat) => {
       switch (seat.category) {
@@ -204,7 +210,6 @@ export class Billetbestilling implements OnInit, OnDestroy
       return;
     }
 
-    // Gemmer bestillingsoplysningerne
     this.bookingService.saveBooking({
       adultTickets: this.adultTickets,
       childTickets: this.childTickets,
@@ -212,11 +217,11 @@ export class Billetbestilling implements OnInit, OnDestroy
         row: seat.row,
         number: seat.number,
         category: seat.category,
+        area: seat.area,
       })),
       totalPrice: this.totalPrice,
     });
 
-    // Navigerer til opsummeringssiden
     this.router.navigate(['/opsummering']);
   }
 }
