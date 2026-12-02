@@ -1,5 +1,8 @@
+
 <div class="forestillinger-page">
   <main class="forestillinger-panel">
+
+    <!-- Sidehoved med logo, sidetitel og admin-link -->
     <header class="page-header">
 
       <div class="theater-logo">
@@ -12,24 +15,42 @@
 
     </header>
 
+    <!-- Oversigt over forestillinger -->
     <section class="forestilling-list">
 
+      <!-- Viser en besked, mens forestillingerne hentes -->
       @if (loading()) {
         <p>Henter forestillinger...</p>
       }
 
+      <!-- Viser en fejlbesked, hvis forestillingerne ikke kan hentes -->
       @if (error()) {
         <p>{{ error() }}</p>
       }
 
+      <!-- Viser alle tilgængelige forestillinger -->
       @for (forestilling of forestillinger(); track forestilling.id) {
         <article class="forestilling-card">
-          <img class="forestilling-billede"
-               [src]="forestilling.billedeUrl"
-               [alt]="forestilling.titel">
+
+          <!-- Viser forestillingens billede -->
+          <img
+            class="forestilling-billede"
+            [src]="forestilling.billedeUrl"
+            [alt]="forestilling.titel"
+          >
+
+          <!-- Viser forestillingens titel og korte beskrivelse -->
           <h3>{{ forestilling.titel }}</h3>
           <p>{{ forestilling.kortBeskrivelse }}</p>
-          <button class="booking-button" [routerLink]="['/forestilling-detaljer', forestilling.id]">Bestil billetter</button>
+
+          <!-- Navigerer til forestillingens detaljeside -->
+          <button
+            class="booking-button"
+            [routerLink]="['/forestilling-detaljer', forestilling.id]"
+          >
+            Bestil billetter
+          </button>
+
         </article>
       }
 

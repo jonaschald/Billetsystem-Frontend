@@ -3,7 +3,7 @@
 
   <main class="opsummering-panel">
 
-    <!-- Sidehoved -->
+    <!-- Sidehoved med sidens titel og teatrets logo -->
     <header class="summary-header">
       <h1>Opsummering af bestilling</h1>
 
@@ -14,12 +14,14 @@
       >
     </header>
 
+    <!-- Viser bestillingsoplysninger, hvis der findes en booking -->
     @if (booking) {
 
-      <!-- Information om forestillingen -->
+      <!-- Information om den valgte forestilling -->
       <section class="summary-section">
         <h2>Forestillingsinformation</h2>
 
+        <!-- Viser oplysninger om forestillingen -->
         <div class="summary-grid">
           <div>
             <strong>Forestilling:</strong>
@@ -38,15 +40,16 @@
 
           <div>
             <strong>Sal:</strong>
-            <span>Store Sal</span>
+            <span>Store Sal og Balkon</span>
           </div>
         </div>
       </section>
 
-      <!-- Valgte billetter og pladser -->
+      <!-- Oversigt over valgte billetter og pladser -->
       <section class="summary-section">
         <h2>Billetter og pladser</h2>
 
+        <!-- Viser antal voksen- og børnebilletter -->
         <div class="summary-grid">
           <div>
             <strong>Voksenbilletter:</strong>
@@ -64,11 +67,13 @@
           </div>
         </div>
 
+        <!-- Viser de valgte pladser med sal, række, plads og kategori -->
         <div class="selected-seats-summary">
           <strong>Valgte pladser:</strong>
 
-          @for (seat of booking.selectedSeats; track seat.row + '-' + seat.number) {
+          @for (seat of booking.selectedSeats; track seat.area + '-' + seat.row + '-' + seat.number) {
             <p>
+              {{ seat.area === 'balkon' ? 'Balkon' : 'Store Sal' }} –
               Række {{ seat.row }},
               plads {{ seat.number }},
               kategori {{ seat.category }}
@@ -77,7 +82,7 @@
         </div>
       </section>
 
-      <!-- Prisoversigt -->
+      <!-- Oversigt over den samlede pris -->
       <section class="summary-section">
         <h2>Prisoversigt</h2>
 
@@ -87,12 +92,13 @@
         </div>
       </section>
 
-      <!-- Kundeoplysninger -->
+      <!-- Formular til kundens kontaktoplysninger -->
       <section class="summary-section">
         <h2>Kundeoplysninger</h2>
 
         <div class="customer-fields">
 
+          <!-- Inputfelt til kundens fulde navn -->
           <label for="customer-name">Fulde navn</label>
           <input
             type="text"
@@ -103,6 +109,7 @@
             placeholder="Indtast dit fulde navn"
           >
 
+          <!-- Inputfelt til kundens e-mailadresse -->
           <label for="customer-email">E-mail</label>
           <input
             type="email"
@@ -114,6 +121,7 @@
             placeholder="Indtast din e-mail"
           >
 
+          <!-- Inputfelt til kundens telefonnummer -->
           <label for="customer-phone">Telefonnummer</label>
           <input
             type="tel"
@@ -127,7 +135,7 @@
         </div>
       </section>
 
-      <!-- Accept af betingelser -->
+      <!-- Sektion til accept af handelsbetingelser -->
       <section class="terms-section">
         <label>
           <input
@@ -139,9 +147,10 @@
         </label>
       </section>
 
-      <!-- Knapper -->
+      <!-- Knapper til annullering eller bekræftelse af bestillingen -->
       <footer class="summary-actions">
 
+        <!-- Navigerer tilbage til billetbestillingen -->
         <button
           type="button"
           class="cancel-button"
@@ -150,7 +159,7 @@
           Annuller
         </button>
 
-        <!-- Bekræfter bestillingen -->
+        <!-- Bekræfter bestillingen, når alle obligatoriske felter er udfyldt -->
         <button
           type="button"
           class="order-button"
@@ -169,11 +178,12 @@
 
     } @else {
 
-      <!-- Hvis der ikke findes en bestilling -->
+      <!-- Vises, hvis der ikke findes en bestilling -->
       <section class="summary-section">
         <h2>Ingen bestilling fundet</h2>
         <p>Du skal først vælge billetter og pladser.</p>
 
+        <!-- Navigerer til siden, hvor kunden kan vælge billetter -->
         <button
           type="button"
           class="order-button"

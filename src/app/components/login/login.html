@@ -2,9 +2,13 @@
 <div class="login-page">
   <div class="login-panel">
 
+    <!-- Loginformular -->
     <div class="login-form">
+
+      <!-- Sidens overskrift -->
       <h1>Login</h1>
 
+      <!-- Inputfelt til brugernavn eller e-mail -->
       <div class="form-group">
         <label for="username">Username or e-mail</label>
         <input
@@ -14,6 +18,7 @@
         />
       </div>
 
+      <!-- Inputfelt til adgangskode -->
       <div class="form-group">
         <label for="password">Password</label>
         <input
@@ -23,18 +28,24 @@
         />
       </div>
 
+      <!-- Knap til at logge ind -->
       <button class="login-button" type="button">
         Login
       </button>
 
+      <!-- Knapper til valg af brugerrolle -->
       <div class="role-buttons">
+
+        <!-- Navigerer til administratorsiden -->
         <button type="button" (click)="goToAdmin()">
           Admin
         </button>
 
+        <!-- Knap til billetkontrollør -->
         <button type="button">
           Billetkontrollør
         </button>
+
       </div>
     </div>
 

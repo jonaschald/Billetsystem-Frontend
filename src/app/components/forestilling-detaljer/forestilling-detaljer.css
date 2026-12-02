@@ -4,7 +4,7 @@
   min-height: 100vh;
 }
 
-/* Main page */
+/* Hovedside med teatrets baggrund */
 
 .detaljer-page {
   min-height: 100vh;
@@ -16,7 +16,7 @@
   background: url('/theater-background.png') center / cover no-repeat;
 }
 
-/* Main panel */
+/* Hovedpanel med ramme og baggrundsfarve */
 
 .detaljer-panel {
   width: 100%;
@@ -30,7 +30,7 @@
   box-shadow: 0 5px 25px rgba(0, 0, 0, 0.4);
 }
 
-/* Header */
+/* Sidehoved med tilbage-link og teatrets logo */
 
 .detaljer-header {
   display: flex;
@@ -39,6 +39,8 @@
   min-height: 45px;
 }
 
+/* Link til den forrige side */
+
 .back-link {
   color: #f1cf86;
   text-decoration: none;
@@ -46,9 +48,13 @@
   font-weight: 500;
 }
 
+/* Ændrer linkets farve, når musen holdes over det */
+
 .back-link:hover {
   color: #ffffff;
 }
+
+/* Teatrets logo i sidehovedet */
 
 .theater-logo {
   width: 170px;
@@ -58,7 +64,7 @@
   margin-bottom: 15px;
 }
 
-/* Title */
+/* Forestillingens titel */
 
 .forestilling-title {
   color: #f1cf86;
@@ -67,7 +73,7 @@
   margin: -70px 190px 30px 0;
 }
 
-/* Forestilling information */
+/* Information om forestillingen med billede og beskrivelse */
 
 .forestilling-info {
   display: grid;
@@ -76,6 +82,8 @@
   margin-top: 25px;
   margin-bottom: 30px;
 }
+
+/* Billede af forestillingen */
 
 .forestilling-image img {
   width: 200px;
@@ -90,6 +98,8 @@
   overflow: hidden;
 }
 
+/* Felt med forestillingens beskrivelse */
+
 .forestilling-description {
   min-height: 140px;
   padding: 15px;
@@ -99,18 +109,22 @@
   color: #23000c;
 }
 
+/* Tekst i forestillingens beskrivelse */
+
 .forestilling-description p {
   font-size: 20px;
   font-weight: 500;
   margin: 0;
 }
 
-/* Performances table */
+/* Sektion med oversigt over forestillingens opførelser */
 
 .opfoerelser-section {
   width: 100%;
   overflow-x: auto;
 }
+
+/* Tabel med datoer, tidspunkter og bookingmuligheder */
 
 .opfoerelser-table {
   width: 100%;
@@ -118,6 +132,8 @@
   background: #f5e8d0;
   color: #23000c;
 }
+
+/* Tabeloverskrifter */
 
 .opfoerelser-table th {
   background: #c69b50;
@@ -129,11 +145,15 @@
   border: 1px solid #d4ad69;
 }
 
+/* Celler med oplysninger om opførelserne */
+
 .opfoerelser-table td {
   height: 48px;
   padding: 5px 12px;
   border: 1px solid #d4ad69;
 }
+
+/* Bredde og tekststørrelse for første tabelkolonne */
 
 .opfoerelser-table th:first-child,
 .opfoerelser-table td:first-child {
@@ -141,11 +161,15 @@
   font-size: 20px;
 }
 
+/* Bredde og tekststørrelse for anden tabelkolonne */
+
 .opfoerelser-table th:nth-child(2),
 .opfoerelser-table td:nth-child(2) {
   width: 35%;
   font-size: 20px;
 }
+
+/* Bredde og justering af sidste tabelkolonne */
 
 .opfoerelser-table th:last-child,
 .opfoerelser-table td:last-child {
@@ -153,7 +177,7 @@
   text-align: center;
 }
 
-/* Booking button */
+/* Knap til at vælge en opførelse og fortsætte med booking */
 
 .opfoerelser-table button {
   background: #c69b50;
@@ -165,44 +189,8 @@
   transition: 0.2s;
 }
 
+/* Ændrer knappens baggrundsfarve ved mouseover */
+
 .opfoerelser-table button:hover {
   background: #f1cf86;
-}
-
-/* Responsive */
-
-@media (max-width: 700px) {
-
-  .detaljer-page {
-    padding: 12px;
-    align-items: flex-start;
-  }
-
-  .detaljer-panel {
-    padding: 12px;
-    min-height: auto;
-  }
-
-  .detaljer-header {
-    align-items: center;
-  }
-
-  .theater-logo {
-    width: 110px;
-    height: auto;
-  }
-
-  .forestilling-title {
-    margin: 20px 0;
-    font-size: 25px;
-  }
-
-  .forestilling-info {
-    grid-template-columns: 1fr;
-    gap: 15px;
-  }
-
-  .opfoerelser-table {
-    min-width: 550px;
-  }
 }

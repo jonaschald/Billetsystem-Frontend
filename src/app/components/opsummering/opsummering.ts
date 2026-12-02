@@ -1,8 +1,10 @@
+
 import { Component } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { BookingService, BookingData } from '../../services/booking';
 
+// Definerer komponenten til opsummering af bestillingen
 @Component({
   selector: 'app-opsummering',
   standalone: true,
@@ -11,20 +13,31 @@ import { BookingService, BookingData } from '../../services/booking';
   styleUrl: './opsummering.css',
 })
 export class Opsummering {
+
+  // Gemmer oplysninger om den aktuelle bestilling
   booking: BookingData | null;
+
+  // Variabler til kundens kontaktoplysninger
   customerName = '';
   customerEmail = '';
   customerPhone = '';
+
+  // Kontrollerer, om kunden har accepteret handelsbetingelserne
   acceptedTerms = false;
 
+  // Henter bestillingsservice og router
   constructor(
     private bookingService: BookingService,
     private router: Router,
   ) {
+    // Henter den aktuelle bestilling fra servicen
     this.booking = this.bookingService.getBooking();
   }
 
+  // Validerer kundeoplysningerne og bekræfter bestillingen
   confirmOrder() {
+
+    // Kontrollerer, at alle obligatoriske oplysninger er udfyldt korrekt
     if (
       !this.booking ||
       !this.customerName.trim() ||

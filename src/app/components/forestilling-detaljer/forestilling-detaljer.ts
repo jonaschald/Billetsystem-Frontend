@@ -1,3 +1,4 @@
+
 import { Component, inject, OnInit } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { DatePipe } from '@angular/common';
@@ -14,16 +15,16 @@ export class ForestillingDetaljer implements OnInit {
   private forestillingService = inject(ForestillingService);
   private route = inject(ActivatedRoute);
 
-  // Henter readonly signals fra Service
+  // Henter skrivebeskyttede signals fra servicen
   forestilling = this.forestillingService.readonlyForestillingDetaljer;
   loading = this.forestillingService.readonlyLoading;
   error = this.forestillingService.readonlyError;
 
   ngOnInit(): void {
-    // Henter den valgte forestillings ID
+    // Henter ID'et på den valgte forestilling
     const id = Number(this.route.snapshot.paramMap.get('id'));
 
-    // Henter detalje og tilhørende opførsler
+    // Henter forestillingens detaljer og tilhørende opførelser
     this.forestillingService.loadDetaljer(id);
   }
 }

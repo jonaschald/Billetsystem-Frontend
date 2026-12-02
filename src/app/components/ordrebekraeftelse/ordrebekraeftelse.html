@@ -3,7 +3,7 @@
 
   <main class="confirmation-panel">
 
-    <!-- Sidehoved -->
+    <!-- Sidehoved med teatrets logo og sidens titel -->
     <header class="confirmation-header">
       <img
         src="/theater-logo.png"
@@ -14,9 +14,10 @@
       <h1>Ordrebekræftelse</h1>
     </header>
 
+    <!-- Kontrollerer, om der findes en bestilling -->
     @if (booking) {
 
-      <!-- Bekræftelse af bestillingen -->
+      <!-- Viser en besked om, at bestillingen er gennemført -->
       <section class="confirmation-message">
         <div class="success-icon">✓</div>
 
@@ -28,7 +29,7 @@
         </p>
       </section>
 
-      <!-- Bestillingsinformation -->
+      <!-- Viser oplysninger om bestillingen -->
       <section class="confirmation-section">
         <h2>Bestillingsinformation</h2>
 
@@ -55,12 +56,12 @@
 
           <div>
             <strong>Sal:</strong>
-            <span>Store Sal</span>
+            <span>Se valgte pladser nedenfor</span>
           </div>
         </div>
       </section>
 
-      <!-- Kundeinformation -->
+      <!-- Viser kundens kontaktoplysninger -->
       <section class="confirmation-section">
         <h2>Kundeinformation</h2>
 
@@ -82,7 +83,7 @@
         </div>
       </section>
 
-      <!-- Billetinformation -->
+      <!-- Viser oplysninger om billetterne -->
       <section class="confirmation-section">
         <h2>Billetinformation</h2>
 
@@ -103,11 +104,13 @@
           </div>
         </div>
 
+        <!-- Viser de valgte pladser med sal, række, plads og kategori -->
         <div class="confirmation-seats">
           <strong>Valgte pladser:</strong>
 
-          @for (seat of booking.selectedSeats; track seat.row + '-' + seat.number) {
+          @for (seat of booking.selectedSeats; track seat.area + '-' + seat.row + '-' + seat.number) {
             <p>
+              {{ seat.area === 'balkon' ? 'Balkon' : 'Store Sal' }} –
               Række {{ seat.row }},
               plads {{ seat.number }},
               kategori {{ seat.category }}
@@ -116,14 +119,16 @@
         </div>
       </section>
 
-      <!-- Samlet pris -->
+      <!-- Viser den samlede pris for bestillingen -->
       <section class="confirmation-price">
         <span>Samlet pris:</span>
         <strong>{{ booking.totalPrice }} kr.</strong>
       </section>
 
-      <!-- Handlinger -->
+      <!-- Knapper til download af bekræftelsen og navigation -->
       <footer class="confirmation-actions">
+
+        <!-- Downloader bestillingsbekræftelsen -->
         <button
           type="button"
           class="download-button"
@@ -132,6 +137,7 @@
           Download bekræftelse
         </button>
 
+        <!-- Navigerer tilbage til oversigten over forestillinger -->
         <button
           type="button"
           class="home-button"
@@ -143,6 +149,7 @@
 
     } @else {
 
+      <!-- Vises, hvis der ikke findes nogen bestilling -->
       <section class="confirmation-message">
         <h2>Ingen bestilling fundet</h2>
 
@@ -150,6 +157,7 @@
           Der blev ikke fundet nogen bestilling.
         </p>
 
+        <!-- Navigerer tilbage til oversigten over forestillinger -->
         <button
           type="button"
           class="home-button"

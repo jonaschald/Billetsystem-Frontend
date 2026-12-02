@@ -3,7 +3,7 @@
 
   <main class="detaljer-panel">
 
-    <!-- Header -->
+    <!-- Sidehoved med tilbage-link og teatrets logo -->
     <header class="detaljer-header">
 
       <a routerLink="/forestillinger" class="back-link">
@@ -18,68 +18,96 @@
 
     </header>
 
+    <!-- Viser indlæsningsbesked, mens forestillingen hentes -->
     @if (loading()) {
       <p>Henter forestilling...</p>
     }
-    @if (error()){
+
+    <!-- Viser en fejlbesked, hvis forestillingen ikke kan hentes -->
+    @if (error()) {
       <p>{{ error() }}</p>
     }
 
-    @if (forestilling(); as forestilling)
-    {
-    <!-- Forestilling title -->
-    <h1 class="forestilling-title">
-      {{ forestilling.titel }}
-    </h1>
+    <!-- Viser forestillingens oplysninger, når data er tilgængelige -->
+    @if (forestilling(); as forestilling) {
 
-    <!-- Forestilling information -->
-    <section class="forestilling-info">
+      <!-- Forestillingens titel -->
+      <h1 class="forestilling-title">
+        {{ forestilling.titel }}
+      </h1>
 
-      <div class="forestilling-image">
-        <img [src]="forestilling.billedeUrl"
-             [alt]="forestilling.titel">
-      </div>
+      <!-- Information om forestillingen med billede og beskrivelse -->
+      <section class="forestilling-info">
 
-      <div class="forestilling-description">
-        <p>{{ forestilling.beskrivelse }}</p>
-      </div>
+        <!-- Viser forestillingens billede -->
+        <div class="forestilling-image">
+          <img
+            [src]="forestilling.billedeUrl"
+            [alt]="forestilling.titel"
+          >
+        </div>
 
-    </section>
+        <!-- Viser forestillingens beskrivelse -->
+        <div class="forestilling-description">
+          <p>{{ forestilling.beskrivelse }}</p>
+        </div>
 
-    <!-- Performances table -->
-    <section class="opfoerelser-section">
+      </section>
 
-      <table class="opfoerelser-table">
+      <!-- Tabel med datoer, tidspunkter og bookingmuligheder -->
+      <section class="opfoerelser-section">
 
-        <thead>
-        <tr>
-          <th>Dato</th>
-          <th>Tidspunkt</th>
-          <th>Billetter</th>
-        </tr>
-        </thead>
+        <table class="opfoerelser-table">
 
-        <tbody>
-        @for (opfoerelse of forestilling.opfoerelser ?? []; track opfoerelse.id) {
+          <!-- Tabeloverskrifter -->
+          <thead>
           <tr>
-            <td> {{ opfoerelse.dato | date:'dd/MM/yyy' }} </td>
-            <td> {{ opfoerelse.tid.slice(0, 5) }} </td>
-            <td>
-              <button type="button" [routerLink]="['/billetbestilling', opfoerelse.id]">
-                Bestil billetter
-              </button>
-            </td>
+            <th>Dato</th>
+            <th>Tidspunkt</th>
+            <th>Billetter</th>
           </tr>
-        } @empty {
-          <tr>
-            <td colspan="3"> Ingen opførsler tilgængelige. </td>
-          </tr>
-        }
-        </tbody>
+          </thead>
 
-      </table>
+          <!-- Viser alle tilgængelige opførelser -->
+          <tbody>
+            @for (opfoerelse of forestilling.opfoerelser ?? []; track opfoerelse.id) {
+              <tr>
+                <!-- Viser datoen for opførelsen -->
+                <td>
+                  {{ opfoerelse.dato | date:'dd/MM/yyy' }}
+                </td>
 
-    </section>
+                <!-- Viser tidspunktet for opførelsen -->
+                <td>
+                  {{ opfoerelse.tid.slice(0, 5) }}
+                </td>
+
+                <!-- Navigerer til billetbestillingen for den valgte opførelse -->
+                <td>
+                  <button
+                    type="button"
+                    [routerLink]="['/billetbestilling', opfoerelse.id]"
+                  >
+                    Bestil billetter
+                  </button>
+                </td>
+              </tr>
+            } @empty {
+
+              <!-- Vises, hvis der ikke findes nogen opførelser -->
+              <tr>
+                <td colspan="3">
+                  Ingen opførsler tilgængelige.
+                </td>
+              </tr>
+
+            }
+          </tbody>
+
+        </table>
+
+      </section>
+
     }
 
   </main>

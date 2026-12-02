@@ -33,7 +33,7 @@
   box-shadow: 0 15px 45px rgba(0, 0, 0, 0.45);
 }
 
-/* Header */
+/* Sidehoved */
 
 .page-header {
   display: grid;
@@ -78,7 +78,7 @@
   color: #f1cf86;
 }
 
-/* Forestilling list */
+/* Oversigt over forestillinger */
 
 .forestilling-list {
   display: grid;
@@ -101,7 +101,7 @@
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
 }
 
-/* Image */
+/* Billede */
 
 .image-placeholder {
   height: 120px;
@@ -115,7 +115,7 @@
   font-size: 17px;
 }
 
-/* Description */
+/* Beskrivelse */
 
 .forestilling-card h3 {
   min-height: 45px;
@@ -125,7 +125,7 @@
   font-weight: 600;
 }
 
-/* Booking button */
+/* Bestillingsknap */
 
 .forestilling-card .booking-button,
 .forestilling-card a.booking-button {
@@ -153,40 +153,4 @@
   background: #e1bd78;
   color: #26000c;
   text-decoration: none;
-}
-
-/* Responsive */
-
-@media (max-width: 750px) {
-  .forestilling-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .page-header {
-    grid-template-columns: 85px 1fr 55px;
-    gap: 10px;
-  }
-
-  .theater-logo {
-    width: 85px;
-    height: 70px;
-  }
-
-  .page-header h1 {
-    font-size: 27px;
-  }
-}
-
-@media (max-width: 500px) {
-  .forestilling-list {
-    grid-template-columns: 1fr;
-  }
-
-  .forestillinger-panel {
-    padding: 15px;
-  }
-
-  .page-header h1 {
-    font-size: 22px;
-  }
 }
