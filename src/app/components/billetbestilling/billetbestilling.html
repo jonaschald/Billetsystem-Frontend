@@ -70,16 +70,16 @@
 
             <button
               type="button"
-              (click)="increaseAdultTickets()"
+              (click)="tilfoejVoksenBillet()"
             >
               +
             </button>
 
-            <strong>{{ adultTickets }}</strong>
+            <strong>{{ voksenBilletter }}</strong>
 
             <button
               type="button"
-              (click)="decreaseAdultTickets()"
+              (click)="fjernVoksenBillet()"
             >
               -
             </button>
@@ -94,16 +94,16 @@
 
             <button
               type="button"
-              (click)="increaseChildTickets()"
+              (click)="tilfoejBoerneBillet()"
             >
               +
             </button>
 
-            <strong>{{ childTickets }}</strong>
+            <strong>{{ boerneBilletter }}</strong>
 
             <button
               type="button"
-              (click)="decreaseChildTickets()"
+              (click)="fjernBoerneBillet()"
             >
               -
             </button>
@@ -111,7 +111,7 @@
 
           <!-- Samlet antal billetter -->
           <p class="total-tickets">
-            Antal billetter i alt: {{ totalTickets }}
+            Antal billetter i alt: {{ antalBilletter }}
           </p>
 
         </div>
@@ -119,11 +119,11 @@
         <!-- Reservationens nedtælling -->
         <div
           class="reservation-timer"
-          [class.timer-expired]="reservationExpired"
+          [class.timer-expired]="reservationUdloebet"
         >
 
-          @if (!reservationExpired) {
-            Reservation udløber om: {{ reservationTime }}
+          @if (!reservationUdloebet) {
+            Reservation udløber om: {{ reservationsTid }}
           } @else {
             Reservationen er udløbet
           }
@@ -133,16 +133,16 @@
         <!-- Valgte pladser -->
         <div class="selected-seats">
 
-          <h3>Valgte pladser: {{ selectedSeats.length }}</h3>
+          <h3>Valgte pladser: {{ valgtePladser.length }}</h3>
 
-          @if (selectedSeats.length === 0) {
+          @if (valgtePladser.length === 0) {
             <p>Ingen pladser valgt</p>
           }
 
-          @for (seat of selectedSeats; track seat.area + '-' + seat.row + '-' + seat.number) {
+          @for (plads of valgtePladser; track plads.id) {
             <p>
-              {{ seat.area === 'store-sal' ? 'Store Sal' : 'Balkon' }},
-              række {{ seat.row }}, plads {{ seat.number }}
+              {{ plads.omraade }},
+              raekke {{ plads.raekke }}, plads {{ plads.pladsNummer }}
             </p>
           }
 
@@ -153,7 +153,7 @@
 
           <h3>Samlet pris:</h3>
 
-          <strong>{{ totalPrice }} kr.</strong>
+          <strong>{{ samletPris }} kr.</strong>
 
         </div>
 
@@ -162,7 +162,7 @@
       <!-- Højre side: Teatersalens pladser -->
       <div class="theater-seating">
 
-        <!-- Store Sal -->
+        <!-- Den valgte teatersal -->
         <h3>
           {{ billetbestilling()?.teatersal }}
           ({{ billetbestilling()?.kapacitet }} pladser)
@@ -170,31 +170,32 @@
 
         <div class="stage">SCENE</div>
 
+        <!-- Parket -->
         <div class="seating-map">
 
-          @for (row of [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]; track row) {
+          @for (raekke of parketRaekker; track raekke ) {
 
             <div class="seat-row">
 
-              <span class="row-number">{{ row }}</span>
+              <span class="row-number">{{ raekke }}</span>
 
-              @for (seat of seats; track seat.row + '-' + seat.number) {
+              @for (plads of parketPladser; track plads.id) {
 
-                @if (seat.row === row) {
+                @if (plads.raekke === raekke) {
 
                   <button
                     type="button"
                     class="seat"
-                    [class.category-a]="seat.category === 'A'"
-                    [class.category-b]="seat.category === 'B'"
-                    [class.category-c]="seat.category === 'C'"
-                    [class.sold-seat]="seat.sold"
-                    [class.selected-seat]="seat.selected"
-                    [disabled]="seat.sold || reservationExpired"
-                    (click)="toggleSeat(seat)"
-                    [title]="'Store Sal - Række ' + seat.row + ', plads ' + seat.number"
+                    [class.category-a]="plads.kategori === 'A'"
+                    [class.category-b]="plads.kategori === 'B'"
+                    [class.category-c]="plads.kategori === 'C'"
+                    [class.sold-seat]="plads.solgt"
+                    [class.selected-seat]="plads.erValgt"
+                    [disabled]="plads.solgt || reservationUdloebet"
+                    (click)="pladsValg(plads)"
+                    [title]="'Parket - Række R' + plads.raekke + ', plads ' + plads.pladsNummer"
                   >
-                    {{ seat.number }}
+                    {{ plads.pladsNummer }}
                   </button>
 
                 }
@@ -207,34 +208,36 @@
 
         </div>
 
-        <!-- Balkon -->
-        <h3 class="balcony-heading">Balkon (88 pladser)</h3>
+        <!-- Balkon vises kun hvis teatersalen har balkon pladser -->
+        @if(balkonPladser.length > 0) {
+
+        <h3 class="balcony-heading">Balkon ({{ balkonPladser.length }} pladser)</h3>
 
         <div class="seating-map balcony-seating-map">
 
-          @for (row of [1,2,3,4,5,6,7,8]; track row) {
+          @for (raekke of balkonRaekker; track raekke) {
 
             <div class="seat-row">
 
-              <span class="row-number">{{ row }}</span>
+              <span class="row-number">{{ raekke }}</span>
 
-              @for (seat of balconySeats; track seat.row + '-' + seat.number) {
+              @for (plads of balkonPladser; track plads.id) {
 
-                @if (seat.row === row) {
+                @if (plads.raekke === raekke) {
 
                   <button
                     type="button"
                     class="seat"
-                    [class.category-a]="seat.category === 'A'"
-                    [class.category-b]="seat.category === 'B'"
-                    [class.category-c]="seat.category === 'C'"
-                    [class.sold-seat]="seat.sold"
-                    [class.selected-seat]="seat.selected"
-                    [disabled]="seat.sold || reservationExpired"
-                    (click)="toggleSeat(seat)"
-                    [title]="'Balkon - Række ' + seat.row + ', plads ' + seat.number"
+                    [class.category-a]="plads.kategori === 'A'"
+                    [class.category-b]="plads.kategori === 'B'"
+                    [class.category-c]="plads.kategori === 'C'"
+                    [class.sold-seat]="plads.solgt"
+                      [class.selected-seat]="plads.erValgt"
+                    [disabled]="plads.solgt || reservationUdloebet"
+                    (click)="pladsValg(plads)"
+                    [title]="'Balkon - Række ' + plads.raekke + ', plads ' + plads.pladsNummer"
                   >
-                    {{ seat.number }}
+                    {{ plads.pladsNummer }}
                   </button>
 
                 }
@@ -242,10 +245,10 @@
               }
 
             </div>
-
           }
 
         </div>
+        }
 
       </div>
 
@@ -265,8 +268,8 @@
       <button
         type="button"
         class="continue-button"
-        [disabled]="reservationExpired || selectedSeats.length !== totalTickets || totalTickets === 0"
-        (click)="continueToSummary()"
+        [disabled]="reservationUdloebet || valgtePladser.length !== antalBilletter || antalBilletter === 0"
+        (click)="gaaTilOpsumering()"
       >
         Videre
       </button>

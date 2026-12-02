@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { BookingService, BookingData } from '../../services/booking';
+import { BestillingsService, BestillingsData } from '../../services/bestilling';
 
 @Component({
   selector: 'app-ordrebekraeftelse',
@@ -10,10 +10,10 @@ import { BookingService, BookingData } from '../../services/booking';
   styleUrl: './ordrebekraeftelse.css',
 })
 export class Ordrebekraeftelse {
-  booking: BookingData | null;
+  bestilling: BestillingsData | null;
 
-  constructor(private bookingService: BookingService) {
-    this.booking = this.bookingService.getBooking();
+  constructor(private bookingService: BestillingsService) {
+    this.bestilling = this.bookingService.hentBestilling();
   }
 
   // Beskytter tekst mod HTML-kode
@@ -33,9 +33,9 @@ export class Ordrebekraeftelse {
 
   // Opretter en PDF-venlig bekræftelse via browserens printfunktion
   downloadConfirmation() {
-    if (!this.booking) return;
+    if (!this.bestilling) return;
 
-    const booking = this.booking;
+    const booking = this.bestilling;
     const printWindow = window.open('', '_blank');
 
     if (!printWindow) {
@@ -43,22 +43,22 @@ export class Ordrebekraeftelse {
       return;
     }
 
-    const seats = booking.selectedSeats
+    const seats = booking.valgtePladser
       .map(
         (seat) => `
       <tr>
-        <td>${seat.row}</td>
-        <td>${seat.number}</td>
-        <td>${seat.category}</td>
+        <td>${seat.raekke}</td>
+        <td>${seat.pladsNummer}</td>
+        <td>${seat.kategori}</td>
       </tr>
     `,
       )
       .join('');
 
-    const customerName = this.escapeHtml(booking.customerName || '');
-    const customerEmail = this.escapeHtml(booking.customerEmail || '');
-    const customerPhone = this.escapeHtml(booking.customerPhone || '');
-    const bookingNumber = this.escapeHtml(booking.bookingNumber || '');
+    const customerName = this.escapeHtml(booking.kundeNavn || '');
+    const customerEmail = this.escapeHtml(booking.kundeEmail || '');
+    const customerPhone = this.escapeHtml(booking.kundeTelefon || '');
+    const bookingNumber = this.escapeHtml(booking.bestillingsNummer || '');
 
     printWindow.document.write(`
       <!DOCTYPE html>
@@ -165,9 +165,9 @@ export class Ordrebekraeftelse {
 
         <section>
           <h2>Billetinformation</h2>
-          <p><strong>Voksenbilletter:</strong> ${booking.adultTickets}</p>
-          <p><strong>Børnebilletter:</strong> ${booking.childTickets}</p>
-          <p><strong>Antal billetter:</strong> ${booking.adultTickets + booking.childTickets}</p>
+          <p><strong>Voksenbilletter:</strong> ${booking.voksenBilleter}</p>
+          <p><strong>Børnebilletter:</strong> ${booking.boerneBilletter}</p>
+          <p><strong>Antal billetter:</strong> ${booking.voksenBilleter + booking.boerneBilletter}</p>
 
           <h3>Valgte pladser</h3>
 
@@ -186,7 +186,7 @@ export class Ordrebekraeftelse {
         </section>
 
         <div class="total">
-          Samlet pris: ${booking.totalPrice} kr.
+          Samlet pris: ${booking.samletPris} kr.
         </div>
 
         <footer class="footer">

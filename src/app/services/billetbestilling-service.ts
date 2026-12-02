@@ -20,7 +20,7 @@ export class BilletbestillingService {
 
   // Metode der henter oplysninger om den valgte opførelse
   // samt de tilhørende pladser i teatersalen
-  loadBilletbestilling(id: number): void {
+  hentBilletbestilling(id: number): void {
     this.loading.set(true);
     this.error.set(null);
     this.billetbestilling.set(null);

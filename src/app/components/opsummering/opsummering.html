@@ -14,7 +14,7 @@
       >
     </header>
 
-    @if (booking) {
+    @if (bestilling) {
 
       <!-- Information om forestillingen -->
       <section class="summary-section">
@@ -50,28 +50,28 @@
         <div class="summary-grid">
           <div>
             <strong>Voksenbilletter:</strong>
-            <span>{{ booking.adultTickets }}</span>
+            <span>{{ bestilling.voksenBilleter }}</span>
           </div>
 
           <div>
             <strong>Børnebilletter:</strong>
-            <span>{{ booking.childTickets }}</span>
+            <span>{{ bestilling.boerneBilletter }}</span>
           </div>
 
           <div>
             <strong>Antal billetter i alt:</strong>
-            <span>{{ booking.adultTickets + booking.childTickets }}</span>
+            <span>{{ bestilling.voksenBilleter + bestilling.boerneBilletter }}</span>
           </div>
         </div>
 
         <div class="selected-seats-summary">
           <strong>Valgte pladser:</strong>
 
-          @for (seat of booking.selectedSeats; track seat.row + '-' + seat.number) {
+          @for (seat of bestilling.valgtePladser; track seat.raekke + '-' + seat.pladsNummer) {
             <p>
-              Række {{ seat.row }},
-              plads {{ seat.number }},
-              kategori {{ seat.category }}
+              Række {{ seat.raekke }},
+              plads {{ seat.pladsNummer }},
+              kategori {{ seat.kategori }}
             </p>
           }
         </div>
@@ -83,7 +83,7 @@
 
         <div class="price-summary">
           <span>Samlet pris:</span>
-          <strong>{{ booking.totalPrice }} kr.</strong>
+          <strong>{{ bestilling.samletPris }} kr.</strong>
         </div>
       </section>
 

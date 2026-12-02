@@ -14,7 +14,7 @@
       <h1>Ordrebekræftelse</h1>
     </header>
 
-    @if (booking) {
+    @if (bestilling) {
 
       <!-- Bekræftelse af bestillingen -->
       <section class="confirmation-message">
@@ -35,7 +35,7 @@
         <div class="confirmation-grid">
           <div>
             <strong>Bookingnummer:</strong>
-            <span>{{ booking.bookingNumber }}</span>
+            <span>{{ bestilling.bestillingsNummer }}</span>
           </div>
 
           <div>
@@ -67,17 +67,17 @@
         <div class="confirmation-grid">
           <div>
             <strong>Navn:</strong>
-            <span>{{ booking.customerName }}</span>
+            <span>{{ bestilling.kundeNavn }}</span>
           </div>
 
           <div>
             <strong>E-mail:</strong>
-            <span>{{ booking.customerEmail }}</span>
+            <span>{{ bestilling.kundeEmail }}</span>
           </div>
 
           <div>
             <strong>Telefon:</strong>
-            <span>{{ booking.customerPhone }}</span>
+            <span>{{ bestilling.kundeTelefon }}</span>
           </div>
         </div>
       </section>
@@ -89,28 +89,28 @@
         <div class="confirmation-grid">
           <div>
             <strong>Voksenbilletter:</strong>
-            <span>{{ booking.adultTickets }}</span>
+            <span>{{ bestilling.voksenBilleter }}</span>
           </div>
 
           <div>
             <strong>Børnebilletter:</strong>
-            <span>{{ booking.childTickets }}</span>
+            <span>{{ bestilling.boerneBilletter }}</span>
           </div>
 
           <div>
             <strong>Antal billetter i alt:</strong>
-            <span>{{ booking.adultTickets + booking.childTickets }}</span>
+            <span>{{ bestilling.voksenBilleter + bestilling.boerneBilletter }}</span>
           </div>
         </div>
 
         <div class="confirmation-seats">
           <strong>Valgte pladser:</strong>
 
-          @for (seat of booking.selectedSeats; track seat.row + '-' + seat.number) {
+          @for (seat of bestilling.valgtePladser; track seat.raekke + '-' + seat.pladsNummer) {
             <p>
-              Række {{ seat.row }},
-              plads {{ seat.number }},
-              kategori {{ seat.category }}
+              Række {{ seat.raekke }},
+              plads {{ seat.pladsNummer }},
+              kategori {{ seat.kategori }}
             </p>
           }
         </div>
@@ -119,7 +119,7 @@
       <!-- Samlet pris -->
       <section class="confirmation-price">
         <span>Samlet pris:</span>
-        <strong>{{ booking.totalPrice }} kr.</strong>
+        <strong>{{ bestilling.samletPris }} kr.</strong>
       </section>
 
       <!-- Handlinger -->

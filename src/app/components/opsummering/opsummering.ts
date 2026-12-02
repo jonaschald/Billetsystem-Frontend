@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
-import { BookingService, BookingData } from '../../services/booking';
+import { BestillingsService, BestillingsData } from '../../services/bestilling';
 
 @Component({
   selector: 'app-opsummering',
@@ -11,22 +11,22 @@ import { BookingService, BookingData } from '../../services/booking';
   styleUrl: './opsummering.css',
 })
 export class Opsummering {
-  booking: BookingData | null;
+  bestilling: BestillingsData | null;
   customerName = '';
   customerEmail = '';
   customerPhone = '';
   acceptedTerms = false;
 
   constructor(
-    private bookingService: BookingService,
+    private bookingService: BestillingsService,
     private router: Router,
   ) {
-    this.booking = this.bookingService.getBooking();
+    this.bestilling = this.bookingService.hentBestilling();
   }
 
   confirmOrder() {
     if (
-      !this.booking ||
+      !this.bestilling ||
       !this.customerName.trim() ||
       !this.customerEmail.trim() ||
       !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.customerEmail) ||
@@ -40,12 +40,12 @@ export class Opsummering {
     const bookingNumber = 'DKT-' + Date.now();
 
     // Gemmer kundens oplysninger sammen med bestillingen
-    this.bookingService.saveBooking({
-      ...this.booking,
-      customerName: this.customerName.trim(),
-      customerEmail: this.customerEmail.trim(),
-      customerPhone: this.customerPhone.trim(),
-      bookingNumber: bookingNumber,
+    this.bookingService.gemBestilling({
+      ...this.bestilling,
+      kundeNavn: this.customerName.trim(),
+      kundeEmail: this.customerEmail.trim(),
+      kundeTelefon: this.customerPhone.trim(),
+      bestillingsNummer: bookingNumber,
     });
 
     // Navigerer til bekræftelsessiden
