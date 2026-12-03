@@ -10,6 +10,7 @@ export interface BestiltPlads {
 
 // Indeholder oplysninger om bestillingen
 export interface BestillingsData {
+  opfoerelseId: number;
   voksenBilleter: number;
   boerneBilletter: number;
   valgtePladser: BestiltPlads[];

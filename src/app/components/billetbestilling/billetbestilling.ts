@@ -26,13 +26,13 @@ interface IPlads {
   templateUrl: './billetbestilling.html',
   styleUrl: './billetbestilling.css',
 })
+
 export class Billetbestilling implements OnInit, OnDestroy {
   // Rute til localhost:4200/billetbestilling/opførelsesId
   private rute = inject(ActivatedRoute);
-  opforelseId = Number(this.rute.snapshot.paramMap.get('id'));
+  opfoerelseId = Number(this.rute.snapshot.paramMap.get('id'));
 
   private billetbestillingService = inject(BilletbestillingService);
-
   billetbestilling = this.billetbestillingService.readonlyBilletbestilling;
   loading = this.billetbestillingService.readonlyLoading;
   error = this.billetbestillingService.readonlyError;
@@ -68,7 +68,7 @@ export class Billetbestilling implements OnInit, OnDestroy {
     this.startReservationTimer();
 
     // Henter oplysninger om den valgte opførelse
-    this.billetbestillingService.hentBilletbestilling(this.opforelseId);
+    this.billetbestillingService.hentBilletbestilling(this.opfoerelseId);
   }
 
   ngOnDestroy() {
@@ -221,15 +221,11 @@ export class Billetbestilling implements OnInit, OnDestroy {
 
   // Gemmer bestillingen og fortsætter til opsummeringssiden
   gaaTilOpsumering() {
-    if (
-      this.reservationUdloebet ||
-      this.antalBilletter === 0 ||
-      this.valgtePladser.length !== this.antalBilletter
-    ) {
-      return;
-    }
+    if (this.reservationUdloebet || this.antalBilletter === 0 || this.valgtePladser.length !== this.antalBilletter)
+    { return;}
 
     this.bestillingsService.gemBestilling({
+      opfoerelseId: this.opfoerelseId,
       voksenBilleter: this.voksenBilletter,
       boerneBilletter: this.boerneBilletter,
       valgtePladser: this.valgtePladser.map((plads) => ({
@@ -241,6 +237,6 @@ export class Billetbestilling implements OnInit, OnDestroy {
       samletPris: this.samletPris,
     });
 
-    this.router.navigate(['/opsummering']);
+    this.router.navigate(['/opsummering', this.opfoerelseId]);
   }
 }

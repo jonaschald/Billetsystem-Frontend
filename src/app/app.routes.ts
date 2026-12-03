@@ -32,11 +32,11 @@ export const routes: Routes = [
     component: Billetbestilling,
   },
   {
-    path: 'opsummering',
+    path: 'opsummering/:id',
     component: Opsummering,
   },
   {
-    path: 'ordrebekraeftelse',
+    path: 'ordrebekraeftelse/:id',
     component: Ordrebekraeftelse,
   },
   //{

@@ -70,6 +70,10 @@
   gap: 18px;
 }
 
+.ticket-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 .summary-grid > div {
   display: flex;
   flex-direction: column;
@@ -84,6 +88,16 @@
 .summary-grid span {
   color: #f5e8d0;
   font-size: 16px;
+}
+
+.selected-seats-summary{
+  color: #f5e8d0;
+  margin-top: 18px;
+}
+
+.selected-seats-summary strong {
+  color: #f1cf86;
+  font-size: 14px;
 }
 
 /* Prisoversigt */

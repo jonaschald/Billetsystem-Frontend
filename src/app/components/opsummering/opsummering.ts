@@ -1,16 +1,27 @@
-import { Component } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { Component, inject, OnInit } from '@angular/core';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { BestillingsService, BestillingsData } from '../../services/bestilling';
+import { DatePipe } from '@angular/common';
+import { OpsummeringService } from '../../services/opsummering-service';
 
 @Component({
   selector: 'app-opsummering',
   standalone: true,
-  imports: [RouterLink, FormsModule],
+  imports: [RouterLink, FormsModule, DatePipe],
   templateUrl: './opsummering.html',
   styleUrl: './opsummering.css',
 })
-export class Opsummering {
+export class Opsummering implements OnInit {
+  // Rute til localhost:4200/billetbestilling/opførelsesId
+  private rute = inject(ActivatedRoute);
+  opfoerelseId = Number(this.rute.snapshot.paramMap.get('id'));
+
+  private opsummeringService = inject(OpsummeringService);
+  opsummering = this.opsummeringService.readonlyOpsummering;
+  loading = this.opsummeringService.readonlyLoading;
+  error = this.opsummeringService.readonlyError;
+
   bestilling: BestillingsData | null;
   customerName = '';
   customerEmail = '';
@@ -22,6 +33,9 @@ export class Opsummering {
     private router: Router,
   ) {
     this.bestilling = this.bookingService.hentBestilling();
+  }
+  ngOnInit() {
+    this.opsummeringService.loadOpsummering(this.opfoerelseId);
   }
 
   confirmOrder() {

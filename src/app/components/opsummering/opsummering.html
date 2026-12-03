@@ -23,23 +23,25 @@
         <div class="summary-grid">
           <div>
             <strong>Forestilling:</strong>
-            <span>Valgt forestilling</span>
-          </div>
-
-          <div>
-            <strong>Dato:</strong>
-            <span>Valgt dato</span>
-          </div>
-
-          <div>
-            <strong>Tidspunkt:</strong>
-            <span>Valgt tidspunkt</span>
+            <span>{{ opsummering()?.titel }}</span>
           </div>
 
           <div>
             <strong>Sal:</strong>
-            <span>Store Sal</span>
+            <span>{{ opsummering()?.teatersal }}</span>
           </div>
+
+          <div>
+            <strong>Dato:</strong>
+            <span>{{ opsummering()?.dato | date:'dd/MM/yyyy' }}</span>
+          </div>
+
+          <div>
+            <strong>Tidspunkt:</strong>
+            <span>{{ opsummering()?.tid?.slice(0,5) }}</span>
+          </div>
+
+
         </div>
       </section>
 
@@ -47,7 +49,7 @@
       <section class="summary-section">
         <h2>Billetter og pladser</h2>
 
-        <div class="summary-grid">
+        <div class="summary-grid ticket-grid">
           <div>
             <strong>Voksenbilletter:</strong>
             <span>{{ bestilling.voksenBilleter }}</span>
@@ -93,7 +95,7 @@
 
         <div class="customer-fields">
 
-          <label for="customer-name">Fulde navn</label>
+          <label for="customer-name">Fulde navn *</label>
           <input
             type="text"
             id="customer-name"
@@ -103,7 +105,7 @@
             placeholder="Indtast dit fulde navn"
           >
 
-          <label for="customer-email">E-mail</label>
+          <label for="customer-email">E-mail * </label>
           <input
             type="email"
             id="customer-email"
@@ -120,9 +122,10 @@
             id="customer-phone"
             name="customerPhone"
             [(ngModel)]="customerPhone"
-            required
+
             placeholder="Indtast dit telefonnummer"
           >
+          <p> Ved aflysing af teaterforestillingen får du direkte besked via mail eller telefon </p>
 
         </div>
       </section>
@@ -135,7 +138,7 @@
             name="acceptedTerms"
             [(ngModel)]="acceptedTerms"
           >
-          Jeg accepterer handelsbetingelserne.
+          Jeg godkender bestillingen som bindende.
         </label>
       </section>
 
@@ -157,7 +160,7 @@
           [disabled]="
             !customerName.trim() ||
             !customerEmail.trim() ||
-            !customerPhone.trim() ||
+
             !acceptedTerms
           "
           (click)="confirmOrder()"
