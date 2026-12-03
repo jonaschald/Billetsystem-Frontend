@@ -33,30 +33,31 @@
         <h2>Bestillingsinformation</h2>
 
         <div class="confirmation-grid">
-          <div>
-            <strong>Bookingnummer:</strong>
+          <div class="bestillingsnummer">
+            <strong>Bestillingsnummer:</strong>
             <span>{{ bestilling.bestillingsNummer }}</span>
           </div>
 
           <div>
             <strong>Forestilling:</strong>
-            <span>Valgt forestilling</span>
-          </div>
-
-          <div>
-            <strong>Dato:</strong>
-            <span>Valgt dato</span>
-          </div>
-
-          <div>
-            <strong>Tidspunkt:</strong>
-            <span>Valgt tidspunkt</span>
+            <span>{{ opsummering()?.titel }}</span>
           </div>
 
           <div>
             <strong>Sal:</strong>
-            <span>Store Sal</span>
+            <span>{{ opsummering()?.teatersal }}</span>
           </div>
+
+          <div>
+            <strong>Dato:</strong>
+            <span>{{ opsummering()?.dato | date:'dd/MM/yyyy' }}</span>
+          </div>
+
+          <div>
+            <strong>Tidspunkt:</strong>
+            <span>{{ opsummering()?.tid?.slice(0,5) }}</span>
+          </div>
+
         </div>
       </section>
 

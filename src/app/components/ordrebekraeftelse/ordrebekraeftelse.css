@@ -99,6 +99,11 @@
   gap: 18px;
 }
 
+/* Bestillingsnummer fylder hele rækken */
+.bestillingsnummer{
+  grid-column: 1 /-1;
+}
+
 .confirmation-grid > div {
   display: flex;
   flex-direction: column;

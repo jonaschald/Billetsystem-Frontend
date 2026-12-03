@@ -13,7 +13,7 @@ import { OpsummeringService } from '../../services/opsummering-service';
   styleUrl: './opsummering.css',
 })
 export class Opsummering implements OnInit {
-  // Rute til localhost:4200/billetbestilling/opførelsesId
+  // Rute til localhost:4200/opsumering/opførelsesId
   private rute = inject(ActivatedRoute);
   opfoerelseId = Number(this.rute.snapshot.paramMap.get('id'));
 
@@ -44,7 +44,6 @@ export class Opsummering implements OnInit {
       !this.customerName.trim() ||
       !this.customerEmail.trim() ||
       !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.customerEmail) ||
-      !this.customerPhone.trim() ||
       !this.acceptedTerms
     ) {
       return;
@@ -63,6 +62,6 @@ export class Opsummering implements OnInit {
     });
 
     // Navigerer til bekræftelsessiden
-    this.router.navigate(['/ordrebekraeftelse']);
+    this.router.navigate(['/ordrebekraeftelse', this.opfoerelseId]);
   }
 }

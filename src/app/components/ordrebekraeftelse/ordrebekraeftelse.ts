@@ -1,16 +1,32 @@
-import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Component, inject, OnInit } from '@angular/core';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { BestillingsService, BestillingsData } from '../../services/bestilling';
+import { DatePipe } from '@angular/common';
+import { OpsummeringService } from '../../services/opsummering-service';
 
 @Component({
   selector: 'app-ordrebekraeftelse',
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink, DatePipe],
   templateUrl: './ordrebekraeftelse.html',
   styleUrl: './ordrebekraeftelse.css',
 })
-export class Ordrebekraeftelse {
+export class Ordrebekraeftelse implements OnInit {
+  // Rute til localhost:4200/ordrebekraeftelse/opførelsesId
+  private rute = inject(ActivatedRoute);
+  opfoerelseId = Number(this.rute.snapshot.paramMap.get('id'));
+
+  private opsummeringService = inject(OpsummeringService);
+  opsummering = this.opsummeringService.readonlyOpsummering;
+  loading = this.opsummeringService.readonlyLoading;
+  error = this.opsummeringService.readonlyError;
+
   bestilling: BestillingsData | null;
+
+  // Henter oplysninger om den valgte opførsel
+  ngOnInit() {
+    this.opsummeringService.loadOpsummering(this.opfoerelseId)
+  }
 
   constructor(private bookingService: BestillingsService) {
     this.bestilling = this.bookingService.hentBestilling();
@@ -60,6 +76,7 @@ export class Ordrebekraeftelse {
     const customerPhone = this.escapeHtml(booking.kundeTelefon || '');
     const bookingNumber = this.escapeHtml(booking.bestillingsNummer || '');
 
+    // html til download af ordrebekræftelses dokumentet
     printWindow.document.write(`
       <!DOCTYPE html>
       <html lang="da">
