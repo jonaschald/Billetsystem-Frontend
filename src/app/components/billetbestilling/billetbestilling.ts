@@ -1,6 +1,6 @@
 import { Component, effect, inject, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { BestillingsService } from '../../services/bestilling';
+import { BestillingsService } from '../../services/bestilling-service';
 import { BilletbestillingService } from '../../services/billetbestilling-service';
 import { DatePipe } from '@angular/common';
 import { Plads } from '../../models/plads.model';
@@ -222,13 +222,14 @@ export class Billetbestilling implements OnInit, OnDestroy {
   // Gemmer bestillingen og fortsætter til opsummeringssiden
   gaaTilOpsumering() {
     if (this.reservationUdloebet || this.antalBilletter === 0 || this.valgtePladser.length !== this.antalBilletter)
-    { return;}
+    { return; }
 
     this.bestillingsService.gemBestilling({
       opfoerelseId: this.opfoerelseId,
       voksenBilleter: this.voksenBilletter,
       boerneBilletter: this.boerneBilletter,
       valgtePladser: this.valgtePladser.map((plads) => ({
+        id: plads.id,
         raekke: plads.raekke,
         pladsNummer: plads.pladsNummer,
         kategori: plads.kategori,

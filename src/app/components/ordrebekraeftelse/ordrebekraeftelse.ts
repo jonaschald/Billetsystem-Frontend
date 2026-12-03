@@ -1,6 +1,6 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { BestillingsService, BestillingsData } from '../../services/bestilling';
+import { BestillingsService, BestillingsData } from '../../services/bestilling-service';
 import { DatePipe } from '@angular/common';
 import { OpsummeringService } from '../../services/opsummering-service';
 
@@ -12,9 +12,9 @@ import { OpsummeringService } from '../../services/opsummering-service';
   styleUrl: './ordrebekraeftelse.css',
 })
 export class Ordrebekraeftelse implements OnInit {
-  // Rute til localhost:4200/ordrebekraeftelse/opførelsesId
+  // Rute til localhost:4200/ordrebekraeftelse/bestillingsId
   private rute = inject(ActivatedRoute);
-  opfoerelseId = Number(this.rute.snapshot.paramMap.get('id'));
+  bestillingsId = Number(this.rute.snapshot.paramMap.get('id'));
 
   private opsummeringService = inject(OpsummeringService);
   opsummering = this.opsummeringService.readonlyOpsummering;
@@ -25,7 +25,12 @@ export class Ordrebekraeftelse implements OnInit {
 
   // Henter oplysninger om den valgte opførsel
   ngOnInit() {
-    this.opsummeringService.loadOpsummering(this.opfoerelseId)
+    if (this.bestilling && this.bestilling.bestillingsId === this.bestillingsId)
+    {
+      this.opsummeringService.loadOpsummering(this.bestilling.opfoerelseId);
+    } else {
+      this.bestilling = null;
+    }
   }
 
   constructor(private bookingService: BestillingsService) {

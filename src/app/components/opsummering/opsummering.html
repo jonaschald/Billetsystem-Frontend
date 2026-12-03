@@ -142,13 +142,21 @@
         </label>
       </section>
 
+      <!-- Fejl besked ved oprettelse af bestilling -->
+        @if (bestillingError()) {
+      <p class="bestilling-error">
+        {{ bestillingError() }}
+      </p>
+    }
+
       <!-- Knapper -->
       <footer class="summary-actions">
 
         <button
           type="button"
           class="cancel-button"
-          routerLink="/billetbestilling"
+          [routerLink]="['/billetbestilling', opfoerelseId]"
+          [disabled]="bestillingLoading()"
         >
           Annuller
         </button>
@@ -160,12 +168,12 @@
           [disabled]="
             !customerName.trim() ||
             !customerEmail.trim() ||
-
-            !acceptedTerms
+            !acceptedTerms ||
+            bestillingLoading()
           "
           (click)="confirmOrder()"
         >
-          Bestil
+          {{ bestillingLoading() ? 'Bestiller...' : 'Bestil'}}
         </button>
 
       </footer>
