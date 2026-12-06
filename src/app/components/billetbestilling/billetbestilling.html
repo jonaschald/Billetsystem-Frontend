@@ -67,22 +67,9 @@
             <div>
               <span>Voksen</span>
             </div>
-
-            <button
-              type="button"
-              (click)="tilfoejVoksenBillet()"
-            >
-              +
-            </button>
-
+            <button type="button" (click)="fjernVoksenBillet()">-</button>
             <strong>{{ voksenBilletter }}</strong>
-
-            <button
-              type="button"
-              (click)="fjernVoksenBillet()"
-            >
-              -
-            </button>
+            <button type="button" (click)="tilfoejVoksenBillet()">+</button>
           </div>
 
           <!-- Børnebilletter -->
@@ -91,22 +78,9 @@
               <span>Børn under 12 år</span>
               <small>150 kr.</small>
             </div>
-
-            <button
-              type="button"
-              (click)="tilfoejBoerneBillet()"
-            >
-              +
-            </button>
-
+            <button type="button" (click)="fjernBoerneBillet()">-</button>
             <strong>{{ boerneBilletter }}</strong>
-
-            <button
-              type="button"
-              (click)="fjernBoerneBillet()"
-            >
-              -
-            </button>
+            <button type="button" (click)="tilfoejBoerneBillet()">+</button>
           </div>
 
           <!-- Samlet antal billetter -->

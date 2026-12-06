@@ -187,9 +187,9 @@ export class Ordrebekraeftelse implements OnInit {
 
         <section>
           <h2>Billetinformation</h2>
-          <p><strong>Voksenbilletter:</strong> ${booking.voksenBilleter}</p>
+          <p><strong>Voksenbilletter:</strong> ${booking.voksenBilletter}</p>
           <p><strong>Børnebilletter:</strong> ${booking.boerneBilletter}</p>
-          <p><strong>Antal billetter:</strong> ${booking.voksenBilleter + booking.boerneBilletter}</p>
+          <p><strong>Antal billetter:</strong> ${booking.voksenBilletter + booking.boerneBilletter}</p>
 
           <h3>Valgte pladser</h3>
 

@@ -14,7 +14,7 @@ export interface BestiltPlads {
 // Indeholder oplysninger om bestillingen
 export interface BestillingsData {
   opfoerelseId: number;
-  voksenBilleter: number;
+  voksenBilletter: number;
   boerneBilletter: number;
   valgtePladser: BestiltPlads[];
   samletPris: number;
@@ -35,7 +35,7 @@ export interface OpretBestilling{
   kundeNavn: string;
   kundeEmail: string;
   kundeTelefon: string | null;
-  voksenBilleter: number;
+  voksenBilletter: number;
   boerneBilletter: number;
   pladsIds: number[];
 }

@@ -226,7 +226,7 @@ export class Billetbestilling implements OnInit, OnDestroy {
 
     this.bestillingsService.gemBestilling({
       opfoerelseId: this.opfoerelseId,
-      voksenBilleter: this.voksenBilletter,
+      voksenBilletter: this.voksenBilletter,
       boerneBilletter: this.boerneBilletter,
       valgtePladser: this.valgtePladser.map((plads) => ({
         id: plads.id,

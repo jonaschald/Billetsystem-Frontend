@@ -68,7 +68,7 @@ export class Opsummering implements OnInit {
       kundeNavn: this.customerName.trim(),
       kundeEmail: this.customerEmail.trim(),
       kundeTelefon: this.customerPhone.trim() || null,
-      voksenBilleter: this.bestilling.voksenBilleter,
+      voksenBilletter: this.bestilling.voksenBilletter,
       boerneBilletter: this.bestilling.boerneBilletter,
       pladsIds: this.bestilling.valgtePladser.map(plads => plads.id)
     };
