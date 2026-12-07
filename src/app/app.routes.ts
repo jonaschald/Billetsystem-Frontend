@@ -7,7 +7,7 @@ import { ForestillingDetaljer } from './components/forestilling-detaljer/foresti
 import { Billetbestilling } from './components/billetbestilling/billetbestilling';
 import { Opsummering } from './components/opsummering/opsummering';
 import { Ordrebekraeftelse } from './components/ordrebekraeftelse/ordrebekraeftelse';
-import { OpretForestilling } from './components/opret-forestilling/opret-forestilling';
+//import { OpretForestilling } from './components/opret-forestilling/opret-forestilling';
 
 // Definerer alle navigationsruter i applikationen
 export const routes: Routes = [

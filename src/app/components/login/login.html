@@ -15,6 +15,7 @@
           id="username"
           type="text"
           placeholder="Enter username or e-mail"
+          [(ngModel)]="username"
         />
       </div>
 
@@ -25,11 +26,14 @@
           id="password"
           type="password"
           placeholder="Enter password"
+          [(ngModel)]="password"
         />
       </div>
 
+      <h3 [hidden]="!failedLogin()">Brugernavn/email eller kodeord var forkert</h3>
+
       <!-- Knap til at logge ind -->
-      <button class="login-button" type="button">
+      <button class="login-button" type="button" (click)="login()">
         Login
       </button>
 
