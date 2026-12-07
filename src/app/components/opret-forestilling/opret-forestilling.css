@@ -1,0 +1,360 @@
+
+/* Admin-side */
+.admin-page {
+  min-height: 100vh;
+  padding-bottom: 50px;
+  background: url('/theater-background.png') center center / cover fixed no-repeat;
+  color: #f5e8d0;
+  font-family: Georgia, serif;
+}
+
+/* Navigation */
+.admin-nav {
+  min-height: 65px;
+  display: flex;
+  align-items: center;
+  gap: 35px;
+  padding: 0 5%;
+  background: rgba(35, 0, 12, 0.97);
+  border-bottom: 2px solid #c69b50;
+}
+
+.admin-nav a {
+  color: #f5e8d0;
+  text-decoration: none;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.admin-nav a.active {
+  color: #f1cf86;
+  font-weight: bold;
+}
+
+.admin-nav button {
+  margin-left: auto;
+  padding: 10px 25px;
+  background: transparent;
+  border: 1px solid #c69b50;
+  border-radius: 25px;
+  color: #f5e8d0;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.admin-nav button:hover {
+  background: #c69b50;
+  color: #31000f;
+}
+
+/* Main content */
+.admin-content {
+  width: min(1050px, 92%);
+  margin: 35px auto;
+}
+
+/* Sections */
+.form-section,
+.seat-map-section {
+  background: rgba(35, 0, 12, 0.94);
+  border: 1px solid #c69b50;
+  border-radius: 12px;
+  padding: 30px;
+  margin-bottom: 25px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+}
+
+h1,
+h2,
+h3 {
+  color: #f1cf86;
+}
+
+h1 {
+  font-size: 29px;
+  margin: 0 0 25px;
+}
+
+h2 {
+  font-size: 23px;
+  margin: 0 0 22px;
+}
+
+h3 {
+  font-size: 17px;
+  text-align: center;
+  margin: 20px 0;
+}
+
+/* Form layout */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-group label {
+  color: #f5e8d0;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* Inputs */
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  background: #f5e8d0;
+  color: #31000f;
+  border: 1px solid #c69b50;
+  border-radius: 6px;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #887b70;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: 2px solid #d4ad69;
+  border-color: #d4ad69;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+/* Seat map section */
+.theater-seat-map {
+  width: min(100%, 620px);
+  margin: 20px auto;
+  padding: 20px 12px;
+  box-sizing: border-box;
+  background: rgba(35, 0, 12, 0.96);
+  border: 1px solid #c69b50;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Stage */
+.stage {
+  width: 40%;
+  padding: 6px;
+  background: #c69b50;
+  color: #31000f;
+  text-align: center;
+  font-size: 10px;
+  font-weight: bold;
+  border-radius: 3px;
+  margin-bottom: 8px;
+}
+
+/* Seat rows */
+.seat-area {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.seat-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 18px;
+}
+
+.row-label {
+  width: 25px;
+  margin-left: 5px;
+  color: #f1cf86;
+  font-size: 9px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+/* Individual seats */
+.seat {
+  width: 17px;
+  height: 17px;
+  min-width: 17px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid rgba(241, 207, 134, 0.5);
+  font-size: 9px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.seat:hover:not(:disabled) {
+  transform: scale(1.2);
+}
+
+/* Seat categories */
+.seat.category-a {
+  background: #e94b52;
+  color: white;
+}
+
+.seat.category-b {
+  background: #c69b50;
+  color: #31000f;
+}
+
+.seat.category-c {
+  background: #21b985;
+  color: white;
+}
+
+/* Selected seats */
+.seat.selected {
+  background: #6421e8 !important;
+  color: white !important;
+  border: 2px solid #f1cf86;
+}
+
+/* Removed seats */
+.seat.removed {
+  background: #888888 !important;
+  color: white !important;
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+/* Balcony */
+.balcony-label {
+  width: 100%;
+  padding: 10px 0;
+  margin-top: 5px;
+  border-top: 1px dashed #c69b50;
+  color: #f1cf86;
+  text-align: center;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.balcony-area {
+  padding-bottom: 5px;
+}
+
+/* Selected seats count */
+.selected-count {
+  color: #f1cf86;
+  text-align: center;
+  font-weight: bold;
+  margin-top: 15px;
+}
+
+/* Remove seats button */
+.remove-seats-button {
+  display: block;
+  margin: 18px auto 0;
+  padding: 10px 25px;
+  background: transparent;
+  color: #f5e8d0;
+  border: 1px solid #c69b50;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.remove-seats-button:hover {
+  background: #c69b50;
+  color: #31000f;
+}
+
+/* Create button */
+.create-action {
+  display: flex;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+.create-button {
+  min-width: 190px;
+  padding: 14px 30px;
+  background: #c69b50;
+  color: #31000f;
+  border: 1px solid #f1cf86;
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.create-button:hover {
+  background: #f1cf86;
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+  .admin-nav {
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 15px;
+  }
+
+  .admin-content {
+    width: 94%;
+  }
+
+  .form-section,
+  .seat-map-section {
+    padding: 20px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-group.full-width {
+    grid-column: auto;
+  }
+
+  .theater-seat-map {
+    padding: 12px 5px;
+  }
+
+  .seat-row {
+    gap: 2px;
+  }
+
+  .seat {
+    width: 13px;
+    height: 13px;
+    min-width: 13px;
+    font-size: 7px;
+  }
+
+  .row-label {
+    width: 20px;
+    font-size: 8px;
+  }
+}
