@@ -46,7 +46,7 @@
 
 .booking-header h1 {
   color: #f1cf86;
-  font-size: 30px;
+  font-size: 50px;
   font-weight: 600;
   margin: 0;
 }
@@ -55,6 +55,8 @@
   width: 170px;
   height: 100px;
   object-fit: contain;
+  margin-top: -15px;
+  margin-bottom: 15px;
 }
 
 /* Performance information */
@@ -77,7 +79,7 @@
   border-right: 1px solid #d4ad69;
   color: #23000c;
   text-align: center;
-  font-size: 14px;
+  font-size: 20px;
 }
 
 .booking-performance > div:last-child {
@@ -101,7 +103,7 @@
 }
 
 .seat-legend > strong {
-  font-size: 12px;
+  font-size: 20px;
   color: #23000c;
 }
 
@@ -109,21 +111,22 @@
   display: flex;
   align-items: center;
   gap: 5px;
-  font-size: 11px;
+  font-size: 15px;
   line-height: 1.2;
   color: #23000c;
 }
 
 .seat-symbol {
-  width: 17px;
-  height: 17px;
-  min-width: 17px;
+  width: 20px;
+  height: 20px;
+  min-height: 20px;
+  min-width: 20px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   color: white;
-  font-size: 9px;
+  font-size: 15px;
   font-weight: bold;
 }
 
@@ -172,13 +175,13 @@
   padding: 15px;
 }
 
-.ticket-counter {
-  min-height: 110px;
+.ticket-counter p {
+  font-size: 20px;
 }
 
 .ticket-counter h3,
 .selected-seats h3 {
-  font-size: 15px;
+  font-size: 20px;
   font-weight: 600;
   margin: 0 0 12px;
   color: #23000c;
@@ -191,12 +194,12 @@
   gap: 7px;
   margin-top: 8px;
   color: #23000c;
-  font-size: 13px;
+  font-size: 18px;
 }
 
 .ticket-row small {
   display: block;
-  font-size: 10px;
+  font-size: 15px;
 }
 
 .ticket-row strong {
@@ -228,7 +231,7 @@
   background: #c69b50;
   border: 1px solid #d4ad69;
   color: #23000c;
-  font-size: 13px;
+  font-size: 20px;
   font-weight: 600;
 }
 
@@ -240,7 +243,7 @@
 
 .selected-seats p {
   margin: 5px 0;
-  font-size: 13px;
+  font-size: 18px;
   color: #23000c;
 }
 
@@ -255,7 +258,7 @@
 }
 
 .theater-seating h3 {
-  font-size: 15px;
+  font-size: 20px;
   margin: 0 0 12px;
   color: #23000c;
 }
@@ -269,7 +272,7 @@
   align-items: center;
   background: #23000c;
   color: #f1cf86;
-  font-size: 11px;
+  font-size: 15px;
   font-weight: bold;
   border: 1px solid #d4ad69;
   border-radius: 3px;
@@ -297,19 +300,20 @@
 
 .row-number {
   width: 20px;
-  font-size: 10px;
+  font-size: 15px;
   color: #23000c;
 }
 
 .seat {
-  width: 19px;
-  height: 19px;
-  min-width: 19px;
+  width: 25px;
+  height: 25px;
+  min-width: 20px;
+  min-height: 20px;
   padding: 0;
   border: none;
   border-radius: 50%;
   color: white;
-  font-size: 8px;
+  font-size: 15px;
   cursor: pointer;
 }
 
@@ -366,10 +370,11 @@
 }
 
 .balcony-seating-map .seat {
-  width: 22px;
-  height: 22px;
-  min-width: 22px;
-  font-size: 9px;
+  width: 25px;
+  height: 25px;
+  min-width: 20px;
+  min-height: 20px;
+  font-size: 15px;
 }
 
 /* Footer buttons */
@@ -388,7 +393,7 @@
   border-radius: 3px;
   background: #c69b50;
   color: #23000c;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   cursor: pointer;
   transition: 0.2s;
@@ -422,11 +427,11 @@
 
 .total-price h3 {
   margin: 0;
-  font-size: 15px;
+  font-size: 20px;
 }
 
 .total-price strong {
-  font-size: 18px;
+  font-size: 20px;
 }
 
 /* Reservationens udløbne tid */
