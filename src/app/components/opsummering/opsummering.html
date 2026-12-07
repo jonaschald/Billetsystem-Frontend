@@ -14,8 +14,7 @@
       >
     </header>
 
-    <!-- Viser bestillingsoplysninger, hvis der findes en booking -->
-    @if (booking) {
+    @if (bestilling) {
 
       <!-- Information om den valgte forestilling -->
       <section class="summary-section">
@@ -25,23 +24,25 @@
         <div class="summary-grid">
           <div>
             <strong>Forestilling:</strong>
-            <span>Valgt forestilling</span>
-          </div>
-
-          <div>
-            <strong>Dato:</strong>
-            <span>Valgt dato</span>
-          </div>
-
-          <div>
-            <strong>Tidspunkt:</strong>
-            <span>Valgt tidspunkt</span>
+            <span>{{ opsummering()?.titel }}</span>
           </div>
 
           <div>
             <strong>Sal:</strong>
-            <span>Store Sal og Balkon</span>
+            <span>{{ opsummering()?.teatersal }}</span>
           </div>
+
+          <div>
+            <strong>Dato:</strong>
+            <span>{{ opsummering()?.dato | date:'dd/MM/yyyy' }}</span>
+          </div>
+
+          <div>
+            <strong>Tidspunkt:</strong>
+            <span>{{ opsummering()?.tid?.slice(0,5) }}</span>
+          </div>
+
+
         </div>
       </section>
 
@@ -49,21 +50,20 @@
       <section class="summary-section">
         <h2>Billetter og pladser</h2>
 
-        <!-- Viser antal voksen- og børnebilletter -->
-        <div class="summary-grid">
+        <div class="summary-grid ticket-grid">
           <div>
             <strong>Voksenbilletter:</strong>
-            <span>{{ booking.adultTickets }}</span>
+            <span>{{ bestilling.voksenBilletter }}</span>
           </div>
 
           <div>
             <strong>Børnebilletter:</strong>
-            <span>{{ booking.childTickets }}</span>
+            <span>{{ bestilling.boerneBilletter }}</span>
           </div>
 
           <div>
             <strong>Antal billetter i alt:</strong>
-            <span>{{ booking.adultTickets + booking.childTickets }}</span>
+            <span>{{ bestilling.voksenBilletter + bestilling.boerneBilletter }}</span>
           </div>
         </div>
 
@@ -71,12 +71,11 @@
         <div class="selected-seats-summary">
           <strong>Valgte pladser:</strong>
 
-          @for (seat of booking.selectedSeats; track seat.area + '-' + seat.row + '-' + seat.number) {
+          @for (seat of bestilling.valgtePladser; track seat.raekke + '-' + seat.pladsNummer) {
             <p>
-              {{ seat.area === 'balkon' ? 'Balkon' : 'Store Sal' }} –
-              Række {{ seat.row }},
-              plads {{ seat.number }},
-              kategori {{ seat.category }}
+              Række {{ seat.raekke }},
+              plads {{ seat.pladsNummer }},
+              kategori {{ seat.kategori }}
             </p>
           }
         </div>
@@ -88,7 +87,7 @@
 
         <div class="price-summary">
           <span>Samlet pris:</span>
-          <strong>{{ booking.totalPrice }} kr.</strong>
+          <strong>{{ bestilling.samletPris }} kr.</strong>
         </div>
       </section>
 
@@ -98,8 +97,7 @@
 
         <div class="customer-fields">
 
-          <!-- Inputfelt til kundens fulde navn -->
-          <label for="customer-name">Fulde navn</label>
+          <label for="customer-name">Fulde navn *</label>
           <input
             type="text"
             id="customer-name"
@@ -109,8 +107,7 @@
             placeholder="Indtast dit fulde navn"
           >
 
-          <!-- Inputfelt til kundens e-mailadresse -->
-          <label for="customer-email">E-mail</label>
+          <label for="customer-email">E-mail * </label>
           <input
             type="email"
             id="customer-email"
@@ -128,9 +125,10 @@
             id="customer-phone"
             name="customerPhone"
             [(ngModel)]="customerPhone"
-            required
+
             placeholder="Indtast dit telefonnummer"
           >
+          <p> Ved aflysing af teaterforestillingen får du direkte besked via mail eller telefon </p>
 
         </div>
       </section>
@@ -143,18 +141,26 @@
             name="acceptedTerms"
             [(ngModel)]="acceptedTerms"
           >
-          Jeg accepterer handelsbetingelserne.
+          Jeg godkender bestillingen som bindende.
         </label>
       </section>
 
-      <!-- Knapper til annullering eller bekræftelse af bestillingen -->
+      <!-- Fejl besked ved oprettelse af bestilling -->
+        @if (bestillingError()) {
+      <p class="bestilling-error">
+        {{ bestillingError() }}
+      </p>
+    }
+
+      <!-- Knapper -->
       <footer class="summary-actions">
 
         <!-- Navigerer tilbage til billetbestillingen -->
         <button
           type="button"
           class="cancel-button"
-          routerLink="/billetbestilling"
+          [routerLink]="['/billetbestilling', opfoerelseId]"
+          [disabled]="bestillingLoading()"
         >
           Annuller
         </button>
@@ -166,12 +172,12 @@
           [disabled]="
             !customerName.trim() ||
             !customerEmail.trim() ||
-            !customerPhone.trim() ||
-            !acceptedTerms
+            !acceptedTerms ||
+            bestillingLoading()
           "
           (click)="confirmOrder()"
         >
-          Bestil
+          {{ bestillingLoading() ? 'Bestiller...' : 'Bestil'}}
         </button>
 
       </footer>

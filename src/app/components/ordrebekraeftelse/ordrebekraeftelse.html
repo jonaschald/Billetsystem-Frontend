@@ -14,8 +14,7 @@
       <h1>Ordrebekræftelse</h1>
     </header>
 
-    <!-- Kontrollerer, om der findes en bestilling -->
-    @if (booking) {
+    @if (bestilling) {
 
       <!-- Viser en besked om, at bestillingen er gennemført -->
       <section class="confirmation-message">
@@ -34,30 +33,31 @@
         <h2>Bestillingsinformation</h2>
 
         <div class="confirmation-grid">
-          <div>
-            <strong>Bookingnummer:</strong>
-            <span>{{ booking.bookingNumber }}</span>
+          <div class="bestillingsnummer">
+            <strong>Bestillingsnummer:</strong>
+            <span>{{ bestilling.bestillingsNummer }}</span>
           </div>
 
           <div>
             <strong>Forestilling:</strong>
-            <span>Valgt forestilling</span>
-          </div>
-
-          <div>
-            <strong>Dato:</strong>
-            <span>Valgt dato</span>
-          </div>
-
-          <div>
-            <strong>Tidspunkt:</strong>
-            <span>Valgt tidspunkt</span>
+            <span>{{ opsummering()?.titel }}</span>
           </div>
 
           <div>
             <strong>Sal:</strong>
-            <span>Se valgte pladser nedenfor</span>
+            <span>{{ opsummering()?.teatersal }}</span>
           </div>
+
+          <div>
+            <strong>Dato:</strong>
+            <span>{{ opsummering()?.dato | date:'dd/MM/yyyy' }}</span>
+          </div>
+
+          <div>
+            <strong>Tidspunkt:</strong>
+            <span>{{ opsummering()?.tid?.slice(0,5) }}</span>
+          </div>
+
         </div>
       </section>
 
@@ -68,17 +68,17 @@
         <div class="confirmation-grid">
           <div>
             <strong>Navn:</strong>
-            <span>{{ booking.customerName }}</span>
+            <span>{{ bestilling.kundeNavn }}</span>
           </div>
 
           <div>
             <strong>E-mail:</strong>
-            <span>{{ booking.customerEmail }}</span>
+            <span>{{ bestilling.kundeEmail }}</span>
           </div>
 
           <div>
             <strong>Telefon:</strong>
-            <span>{{ booking.customerPhone }}</span>
+            <span>{{ bestilling.kundeTelefon }}</span>
           </div>
         </div>
       </section>
@@ -90,17 +90,17 @@
         <div class="confirmation-grid">
           <div>
             <strong>Voksenbilletter:</strong>
-            <span>{{ booking.adultTickets }}</span>
+            <span>{{ bestilling.voksenBilletter }}</span>
           </div>
 
           <div>
             <strong>Børnebilletter:</strong>
-            <span>{{ booking.childTickets }}</span>
+            <span>{{ bestilling.boerneBilletter }}</span>
           </div>
 
           <div>
             <strong>Antal billetter i alt:</strong>
-            <span>{{ booking.adultTickets + booking.childTickets }}</span>
+            <span>{{ bestilling.voksenBilletter + bestilling.boerneBilletter }}</span>
           </div>
         </div>
 
@@ -108,12 +108,11 @@
         <div class="confirmation-seats">
           <strong>Valgte pladser:</strong>
 
-          @for (seat of booking.selectedSeats; track seat.area + '-' + seat.row + '-' + seat.number) {
+          @for (seat of bestilling.valgtePladser; track seat.raekke + '-' + seat.pladsNummer) {
             <p>
-              {{ seat.area === 'balkon' ? 'Balkon' : 'Store Sal' }} –
-              Række {{ seat.row }},
-              plads {{ seat.number }},
-              kategori {{ seat.category }}
+              Række {{ seat.raekke }},
+              plads {{ seat.pladsNummer }},
+              kategori {{ seat.kategori }}
             </p>
           }
         </div>
@@ -122,7 +121,7 @@
       <!-- Viser den samlede pris for bestillingen -->
       <section class="confirmation-price">
         <span>Samlet pris:</span>
-        <strong>{{ booking.totalPrice }} kr.</strong>
+        <strong>{{ bestilling.samletPris }} kr.</strong>
       </section>
 
       <!-- Knapper til download af bekræftelsen og navigation -->
