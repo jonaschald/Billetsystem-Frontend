@@ -1,3 +1,4 @@
+
 import { Routes } from '@angular/router';
 
 import { LoginComponent } from './components/login/login';
@@ -43,23 +44,19 @@ export const routes: Routes = [
 
   // Viser opsummeringen af kundens bestilling
   {
-    path: 'opsummering',
+    path: 'opsummering/:id',
     component: Opsummering,
   },
 
   // Viser bekræftelsen af den gennemførte bestilling
   {
-    path: 'ordrebekraeftelse',
+    path: 'ordrebekraeftelse/:id',
     component: Ordrebekraeftelse,
   },
-
-  // Viser administrationssiden til oprettelse af forestillinger
-  {
-    path: 'admin',
-    component: OpretForestilling,
-  },
-
-  // Omdirigerer ukendte adresser til oversigten over forestillinger
+  //{
+    //path: 'admin',
+    //component: OpretForestilling,
+  //},
   {
     path: '**',
     redirectTo: 'forestillinger',

@@ -1,225 +1,243 @@
-import { Component, inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, effect, inject, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { BookingService } from '../../services/booking';
+import { BestillingsService } from '../../services/bestilling-service';
+import { BilletbestillingService } from '../../services/billetbestilling-service';
+import { DatePipe } from '@angular/common';
+import { Plads } from '../../models/plads.model';
 
 // Beskriver en plads i teatersalen
-interface Seat {
-  row: number;
-  number: number;
-  category: 'A' | 'B' | 'C';
-  sold: boolean;
-  selected: boolean;
-  area: 'store-sal' | 'balkon';
+interface IPlads {
+  id: number;
+  raekke: number;
+  pladsNummer: number;
+  kategori: 'A' | 'B' | 'C';
+  solgt: boolean;
+  erValgt: boolean;
+  omraade: 'Parket' | 'Balkon';
+  pris: number;
+  farve: string;
+  begraensetUdsigt: boolean;
 }
 
 @Component({
   selector: 'app-billetbestilling',
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink, DatePipe],
   templateUrl: './billetbestilling.html',
   styleUrl: './billetbestilling.css',
 })
-export class Billetbestilling implements OnInit, OnDestroy
-{
-  // Rute til localhost:4200/billetbestilling/opførelsesId
-  private route = inject(ActivatedRoute);
-  opforelseId = Number(this.route.snapshot.paramMap.get('id'));
 
-  // Pladser i Store Sal
-  seats: Seat[] = [];
+export class Billetbestilling implements OnInit, OnDestroy {
+  // Rute til localhost:4200/billetbestilling/opførelsesId
+  private rute = inject(ActivatedRoute);
+  opfoerelseId = Number(this.rute.snapshot.paramMap.get('id'));
+
+  private billetbestillingService = inject(BilletbestillingService);
+  billetbestilling = this.billetbestillingService.readonlyBilletbestilling;
+  loading = this.billetbestillingService.readonlyLoading;
+  error = this.billetbestillingService.readonlyError;
+
+  // Pladser i Parket
+  parketPladser: IPlads[] = [];
 
   // Pladser på balkonen
-  balconySeats: Seat[] = [];
+  balkonPladser: IPlads[] = [];
 
-  adultTickets = 2;
-  childTickets = 0;
+  voksenBilletter = 2;
+  boerneBilletter = 0;
 
-  reservationTimeLeft = 600;
-  reservationExpired = false;
+  reservationTidTilbage = 600;
+  reservationUdloebet = false;
 
-  private timerInterval?: ReturnType<typeof setInterval>;
+  private tidsInterval?: ReturnType<typeof setInterval>;
 
   constructor(
-    private bookingService: BookingService,
+    private bestillingsService: BestillingsService,
     private router: Router,
   ) {
-    this.createSeats();
+    effect(() => {
+      const data = this.billetbestilling();
+
+      if (data) {
+        this.hentPladser(data.pladser);
+      }
+    });
   }
 
   ngOnInit() {
     this.startReservationTimer();
+
+    // Henter oplysninger om den valgte opførelse
+    this.billetbestillingService.hentBilletbestilling(this.opfoerelseId);
   }
 
   ngOnDestroy() {
     this.stopReservationTimer();
   }
 
-  // Opretter pladser i Store Sal og på balkonen
-  createSeats() {
-    // Store Sal: 20 rækker med 21 pladser
-    for (let row = 1; row <= 20; row++) {
-      for (let number = 1; number <= 21; number++) {
-        let category: 'A' | 'B' | 'C';
+  // Henter pladser fra databasen og pådeler dem i parket og balkon
+  hentPladser(pladser: Plads[]): void {
+    this.parketPladser = [];
+    this.balkonPladser = [];
 
-        if (row <= 12) {
-          category = number >= 7 && number <= 15 ? 'A' : 'B';
-        } else {
-          category = 'C';
-        }
+    for (const plads of pladser) {
+      const cPlads: IPlads = {
+        id: plads.id,
+        raekke: Number(plads.raekke.replace(/[RB]/g, '')),
+        pladsNummer: plads.pladsNummer,
+        kategori: plads.kategori as 'A' | 'B' | 'C',
+        solgt: plads.erSolgt,
+        erValgt: false,
+        omraade: plads.omraade as 'Parket' | 'Balkon',
+        pris: plads.pris,
+        farve: plads.farve,
+        begraensetUdsigt: plads.begraensetUdsigt,
+      };
 
-        this.seats.push({
-          row,
-          number,
-          category,
-          sold: false,
-          selected: false,
-          area: 'store-sal',
-        });
+      if (plads.omraade === 'Parket') {
+        this.parketPladser.push(cPlads);
+      } else if (plads.omraade === 'Balkon') {
+        this.balkonPladser.push(cPlads);
       }
     }
 
-    // Balkon: 8 rækker med 11 pladser
-    for (let row = 1; row <= 8; row++) {
-      for (let number = 1; number <= 11; number++) {
-        const category: 'B' | 'C' = row === 1 ? 'B' : 'C';
+    // Sortere pladser efter række og pladsnummer
+    this.parketPladser.sort((a, b) => a.raekke - b.raekke || a.pladsNummer - b.pladsNummer);
+    this.balkonPladser.sort((a, b) => a.raekke - b.raekke || a.pladsNummer - b.pladsNummer);
+  }
 
-        this.balconySeats.push({
-          row,
-          number,
-          category,
-          sold: false,
-          selected: false,
-          area: 'balkon',
-        });
-      }
-    }
+  get parketRaekker(): number[] {
+    return [...new Set(this.parketPladser.map((plads) => plads.raekke))]
+      .sort((a, b) => a - b);
+  }
+
+  get balkonRaekker(): number[] {
+    return [...new Set(this.balkonPladser.map((plads) => plads.raekke))]
+      .sort((a, b) => a - b);
   }
 
   startReservationTimer() {
-    this.timerInterval = setInterval(() => {
-      if (this.reservationTimeLeft > 0) {
-        this.reservationTimeLeft--;
+    this.tidsInterval = setInterval(() => {
+      if (this.reservationTidTilbage > 0) {
+        this.reservationTidTilbage--;
       }
 
-      if (this.reservationTimeLeft === 0) {
-        this.reservationExpired = true;
+      if (this.reservationTidTilbage === 0) {
+        this.reservationUdloebet = true;
         this.stopReservationTimer();
       }
     }, 1000);
   }
 
   stopReservationTimer() {
-    if (this.timerInterval) {
-      clearInterval(this.timerInterval);
-      this.timerInterval = undefined;
+    if (this.tidsInterval) {
+      clearInterval(this.tidsInterval);
+      this.tidsInterval = undefined;
     }
   }
 
-  get reservationTime(): string {
-    const minutes = Math.floor(this.reservationTimeLeft / 60);
-    const seconds = this.reservationTimeLeft % 60;
+  get reservationsTid(): string {
+    const minutter = Math.floor(this.reservationTidTilbage / 60);
+    const sekunder = this.reservationTidTilbage % 60;
 
-    return `${minutes}:${seconds.toString().padStart(2, '0')}`;
+    return `${minutter}:${sekunder.toString().padStart(2, '0')}`;
   }
 
-  increaseAdultTickets() {
-    this.adultTickets++;
+  tilfoejVoksenBillet() {
+    this.voksenBilletter++;
   }
 
-  decreaseAdultTickets() {
-    if (this.adultTickets > 0) {
-      this.adultTickets--;
-      this.removeExcessSeats();
+  fjernVoksenBillet() {
+    if (this.voksenBilletter > 0) {
+      this.voksenBilletter--;
+      this.fjernOverskydendePladser();
     }
   }
 
-  increaseChildTickets() {
-    this.childTickets++;
+  tilfoejBoerneBillet() {
+    this.boerneBilletter++;
   }
 
-  decreaseChildTickets() {
-    if (this.childTickets > 0) {
-      this.childTickets--;
-      this.removeExcessSeats();
+  fjernBoerneBillet() {
+    if (this.boerneBilletter > 0) {
+      this.boerneBilletter--;
+      this.fjernOverskydendePladser();
     }
   }
 
-  get totalTickets(): number {
-    return this.adultTickets + this.childTickets;
+  get antalBilletter(): number {
+    return this.voksenBilletter + this.boerneBilletter;
   }
 
   // Samler valgte pladser fra begge områder
-  get selectedSeats(): Seat[] {
-    return [...this.seats, ...this.balconySeats].filter((seat) => seat.selected);
+  get valgtePladser(): IPlads[] {
+    return [...this.parketPladser, ...this.balkonPladser].filter((plads) => plads.erValgt);
   }
 
   // Fjerner ekstra valgte pladser
-  removeExcessSeats() {
-    const selected = this.selectedSeats;
+  fjernOverskydendePladser() {
+    const selected = this.valgtePladser;
 
-    while (selected.length > this.totalTickets) {
-      const seat = selected.pop();
+    while (selected.length > this.antalBilletter) {
+      const plads = selected.pop();
 
-      if (seat) {
-        seat.selected = false;
+      if (plads) {
+        plads.erValgt = false;
       }
     }
   }
 
   // Vælger eller fravælger en plads
-  toggleSeat(seat: Seat) {
-    if (seat.sold || this.reservationExpired) return;
+  pladsValg(plads: IPlads) {
+    if (plads.solgt || this.reservationUdloebet) return;
 
-    if (seat.selected) {
-      seat.selected = false;
+    if (plads.erValgt) {
+      plads.erValgt = false;
       return;
     }
 
-    if (this.selectedSeats.length >= this.totalTickets) {
+    if (this.valgtePladser.length >= this.antalBilletter) {
       return;
     }
 
-    seat.selected = true;
+    plads.erValgt = true;
   }
 
   // Beregner den samlede pris for begge områder
-  get totalPrice(): number {
-    return this.selectedSeats.reduce((total, seat) => {
-      switch (seat.category) {
+  get samletPris(): number {
+    return this.valgtePladser.reduce((samlet, plads) => {
+      switch (plads.kategori) {
         case 'A':
-          return total + 320;
+          return samlet + 320;
         case 'B':
-          return total + 240;
+          return samlet + 240;
         case 'C':
-          return total + 150;
+          return samlet + 150;
         default:
-          return total;
+          return samlet;
       }
     }, 0);
   }
 
   // Gemmer bestillingen og fortsætter til opsummeringssiden
-  continueToSummary() {
-    if (
-      this.reservationExpired ||
-      this.totalTickets === 0 ||
-      this.selectedSeats.length !== this.totalTickets
-    ) {
-      return;
-    }
+  gaaTilOpsumering() {
+    if (this.reservationUdloebet || this.antalBilletter === 0 || this.valgtePladser.length !== this.antalBilletter)
+    { return; }
 
-    this.bookingService.saveBooking({
-      adultTickets: this.adultTickets,
-      childTickets: this.childTickets,
-      selectedSeats: this.selectedSeats.map((seat) => ({
-        row: seat.row,
-        number: seat.number,
-        category: seat.category,
-        area: seat.area,
+    this.bestillingsService.gemBestilling({
+      opfoerelseId: this.opfoerelseId,
+      voksenBilletter: this.voksenBilletter,
+      boerneBilletter: this.boerneBilletter,
+      valgtePladser: this.valgtePladser.map((plads) => ({
+        id: plads.id,
+        raekke: plads.raekke,
+        pladsNummer: plads.pladsNummer,
+        kategori: plads.kategori,
+        omraade: plads.omraade,
       })),
-      totalPrice: this.totalPrice,
+      samletPris: this.samletPris,
     });
 
-    this.router.navigate(['/opsummering']);
+    this.router.navigate(['/opsummering', this.opfoerelseId]);
   }
 }

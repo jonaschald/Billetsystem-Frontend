@@ -1,5 +1,5 @@
 
-/* Sidens baggrund og placering */
+/* Sidens baggrund */
 .opsummering-page {
   min-height: 100vh;
   padding: 40px 20px;
@@ -10,7 +10,7 @@
   box-sizing: border-box;
 }
 
-/* Hovedpanel med baggrund, ramme og skygge */
+/* Hovedpanel */
 .opsummering-panel {
   width: 100%;
   max-width: 950px;
@@ -23,7 +23,7 @@
   box-sizing: border-box;
 }
 
-/* Sidehoved med titel og teatrets logo */
+/* Sidehoved */
 .summary-header {
   display: flex;
   justify-content: space-between;
@@ -34,21 +34,19 @@
   border-bottom: 1px solid #d4ad69;
 }
 
-/* Sidens overskrift */
 .summary-header h1 {
   color: #f1cf86;
   font-size: 30px;
   margin: 0;
 }
 
-/* Teatrets logo */
 .theater-logo {
   width: 110px;
   max-height: 90px;
   object-fit: contain;
 }
 
-/* Sektioner med oplysninger om bestillingen */
+/* Sektioner */
 .summary-section {
   margin-bottom: 28px;
   padding: 22px;
@@ -57,7 +55,6 @@
   background: rgba(255, 255, 255, 0.04);
 }
 
-/* Overskrifter i sektionerne */
 .summary-section h2 {
   color: #f1cf86;
   font-size: 21px;
@@ -66,33 +63,44 @@
   border-bottom: 1px solid rgba(212, 173, 105, 0.35);
 }
 
-/* Gitter til visning af bestillingsoplysninger */
+/* Informationsoversigt */
 .summary-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
 }
 
-/* Gruppering af oplysninger i hvert felt */
+.ticket-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 .summary-grid > div {
   display: flex;
   flex-direction: column;
   gap: 6px;
 }
 
-/* Fremhæver overskrifterne for oplysningerne */
 .summary-grid strong {
   color: #f1cf86;
   font-size: 14px;
 }
 
-/* Styling af oplysningerne */
 .summary-grid span {
   color: #f5e8d0;
   font-size: 16px;
 }
 
-/* Oversigt over den samlede pris */
+.selected-seats-summary{
+  color: #f5e8d0;
+  margin-top: 18px;
+}
+
+.selected-seats-summary strong {
+  color: #f1cf86;
+  font-size: 14px;
+}
+
+/* Prisoversigt */
 .price-summary {
   display: flex;
   justify-content: space-between;
@@ -101,27 +109,24 @@
   font-size: 19px;
 }
 
-/* Fremhæver den samlede pris */
 .price-summary strong {
   color: #f1cf86;
   font-size: 25px;
 }
 
-/* Sektion med kundens kontaktoplysninger */
+/* Kundeoplysninger */
 .customer-fields {
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
-/* Etiketter til kundens oplysninger */
 .customer-fields label {
   color: #f1cf86;
   font-weight: 600;
   margin-top: 8px;
 }
 
-/* Inputfelter til kundens oplysninger */
 .customer-fields input {
   width: 100%;
   padding: 12px 14px;
@@ -134,18 +139,16 @@
   outline: none;
 }
 
-/* Fremhæver inputfeltet, når det er valgt */
 .customer-fields input:focus {
   border-color: #f1cf86;
   box-shadow: 0 0 0 2px rgba(241, 207, 134, 0.2);
 }
 
-/* Sektion med handelsbetingelser */
+/* Handelsbetingelser */
 .terms-section {
   margin: 25px 0;
 }
 
-/* Placering af afkrydsningsfelt og tekst */
 .terms-section label {
   display: flex;
   align-items: center;
@@ -154,7 +157,6 @@
   cursor: pointer;
 }
 
-/* Styling af afkrydsningsfeltet */
 .terms-section input {
   width: 17px;
   height: 17px;
@@ -162,7 +164,7 @@
   cursor: pointer;
 }
 
-/* Sektion med knapper til bestillingen */
+/* Knapper */
 .summary-actions {
   display: flex;
   justify-content: space-between;
@@ -172,7 +174,6 @@
   border-top: 1px solid #d4ad69;
 }
 
-/* Fælles styling for knapperne */
 .cancel-button,
 .order-button {
   min-width: 160px;
@@ -185,26 +186,59 @@
   transition: 0.2s ease;
 }
 
-/* Annulleringsknap */
 .cancel-button {
   background: transparent;
   border: 1px solid #d4ad69;
   color: #f1cf86;
 }
 
-/* Ændrer annulleringsknappens baggrund ved mouseover */
 .cancel-button:hover {
   background: rgba(212, 173, 105, 0.15);
 }
 
-/* Knap til at bekræfte bestillingen */
 .order-button {
   background: #c69b50;
   color: #23000c;
 }
 
-/* Ændrer bestillingsknappens udseende ved mouseover */
 .order-button:hover {
   background: #e0bb76;
   transform: translateY(-2px);
+}
+
+/* Responsivt design */
+@media (max-width: 650px) {
+  .opsummering-page {
+    padding: 15px 10px;
+  }
+
+  .opsummering-panel {
+    padding: 20px 15px;
+  }
+
+  .summary-header {
+    flex-direction: column-reverse;
+    text-align: center;
+  }
+
+  .summary-header h1 {
+    font-size: 24px;
+  }
+
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-section {
+    padding: 16px;
+  }
+
+  .summary-actions {
+    flex-direction: column-reverse;
+  }
+
+  .cancel-button,
+  .order-button {
+    width: 100%;
+  }
 }

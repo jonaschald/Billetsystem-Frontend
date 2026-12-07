@@ -105,6 +105,11 @@
   gap: 18px;
 }
 
+/* Bestillingsnummer fylder hele rækken */
+.bestillingsnummer{
+  grid-column: 1 /-1;
+}
+
 /* Gruppering af oplysninger i hvert felt */
 .confirmation-grid > div {
   display: flex;
@@ -202,4 +207,44 @@
 /* Ændrer hjemknappens baggrund ved mouseover */
 .home-button:hover {
   background: rgba(212, 173, 105, 0.15);
+}
+
+/* Responsivt design */
+@media (max-width: 650px) {
+  .confirmation-page {
+    padding: 15px 10px;
+  }
+
+  .confirmation-panel {
+    padding: 20px 15px;
+  }
+
+  .confirmation-header h1 {
+    font-size: 24px;
+  }
+
+  .confirmation-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .confirmation-section {
+    padding: 16px;
+  }
+
+  .confirmation-actions {
+    flex-direction: column;
+  }
+
+  .download-button,
+  .home-button {
+    width: 100%;
+  }
+
+  .confirmation-price {
+    font-size: 17px;
+  }
+
+  .confirmation-price strong {
+    font-size: 23px;
+  }
 }
