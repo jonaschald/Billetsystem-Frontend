@@ -20,12 +20,12 @@
 
     <!-- Viser indlæsningsbesked, mens forestillingen hentes -->
     @if (loading()) {
-      <p>Henter forestilling...</p>
+      <p class="loading-message"> Henter datoer og tidspunkter... </p>
     }
 
     <!-- Viser en fejlbesked, hvis forestillingen ikke kan hentes -->
     @if (error()) {
-      <p>{{ error() }}</p>
+      <p class="loading-message">{{ error() }}</p>
     }
 
     <!-- Viser forestillingens oplysninger, når data er tilgængelige -->
@@ -62,9 +62,9 @@
           <!-- Tabeloverskrifter -->
           <thead>
           <tr>
-            <th>Dato</th>
-            <th>Tidspunkt</th>
-            <th>Billetter</th>
+            <th> Dato </th>
+            <th> Tidspunkt </th>
+            <th> Billetter </th>
           </tr>
           </thead>
 

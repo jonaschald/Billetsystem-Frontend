@@ -16,8 +16,8 @@
 
     <!-- Information om forestillingen -->
     <section class="booking-performance">
-      <div class="performance-date">Dato: {{billetbestilling()?.dato | date:'dd/MM/yyyy'}}</div>
-      <div class="performance-time">Tidspunkt: {{billetbestilling()?.tid?.slice(0,5)}}</div>
+      <div class="performance-date">Dato: {{ billetbestilling()?.dato | date:'dd/MM/yyyy' }}</div>
+      <div class="performance-time">Tidspunkt: {{ billetbestilling()?.tid?.slice(0,5) }}</div>
       <div class="available-tickets">
         Antal ledige billetter tilbage:<br>
         {{ billetbestilling()?.antalLedigePladser }}
@@ -30,23 +30,23 @@
       <strong>Priskategorier og sædestatus:</strong>
 
       <div class="legend-item">
-        <span class="seat-symbol category-a">A</span>
-        <span>Kategori A:<br>Rød 320 kr.</span>
+        <span class="seat-symbol category-a"> A </span>
+        <span> Kategori A:<br> Rød 320 kr.</span>
       </div>
 
       <div class="legend-item">
-        <span class="seat-symbol category-b">B</span>
-        <span>Kategori B:<br>Gul 240 kr.</span>
+        <span class="seat-symbol category-b"> B </span>
+        <span> Kategori B:<br> Gul 240 kr.</span>
       </div>
 
       <div class="legend-item">
-        <span class="seat-symbol category-c">C</span>
-        <span>Kategori C:<br>Grøn 150 kr.</span>
+        <span class="seat-symbol category-c"> C </span>
+        <span>Kategori C: <br> Grøn 150 kr.</span>
       </div>
 
       <div class="legend-item">
-        <span class="seat-symbol sold-seat"></span>
-        <span>Solgte:<br>Grå</span>
+        <span class="seat-symbol sold-seat"> S </span>
+        <span> Solgte: <br> Grå </span>
       </div>
 
     </section>
@@ -116,7 +116,7 @@
           @for (plads of valgtePladser; track plads.id) {
             <p>
               {{ plads.omraade }},
-              raekke {{ plads.raekke }}, plads {{ plads.pladsNummer }}
+              række {{ plads.raekke }}, plads {{ plads.pladsNummer }}
             </p>
           }
 
@@ -169,7 +169,7 @@
                     (click)="pladsValg(plads)"
                     [title]="'Parket - Række R' + plads.raekke + ', plads ' + plads.pladsNummer"
                   >
-                    {{ plads.pladsNummer }}
+                    {{ plads.solgt ? 'S' : plads.kategori }}
                   </button>
 
                 }
@@ -234,7 +234,7 @@
       <button
         type="button"
         class="cancel-button"
-        routerLink="/forestilling-detaljer"
+        [routerLink]="['/forestilling-detaljer', opfoerelseId]"
       >
         Annuller
       </button>
