@@ -20,12 +20,12 @@
 
       <!-- Viser en besked, mens forestillingerne hentes -->
       @if (loading()) {
-        <p>Henter forestillinger...</p>
+        <p class="loading-message">Henter forestillinger...</p>
       }
 
       <!-- Viser en fejlbesked, hvis forestillingerne ikke kan hentes -->
       @if (error()) {
-        <p>{{ error() }}</p>
+        <p class="loading-message">{{ error() }}</p>
       }
 
       <!-- Viser alle tilgængelige forestillinger -->

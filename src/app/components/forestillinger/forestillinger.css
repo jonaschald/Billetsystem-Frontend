@@ -102,6 +102,12 @@
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
 }
 
+/* Tydelig loading eller erroe besked */
+.loading-message {
+  color: #f5e8d0;
+  font-size: 20px;
+}
+
 /* Billede */
 
 .image-placeholder {
