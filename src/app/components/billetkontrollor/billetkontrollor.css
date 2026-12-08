@@ -1,0 +1,201 @@
+
+/* Sidens overordnede layout */
+.billetkontrollor-page {
+  min-height: 100vh;
+  padding-bottom: 50px;
+  background: url('/theater-background.png') center center / cover fixed no-repeat;
+  color: #f5e8d0;
+  font-family: Georgia, serif;
+}
+
+/* Navigation */
+.admin-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 50px;
+  background: rgba(35, 0, 12, 0.97);
+  border-bottom: 2px solid #c69b50;
+}
+
+.nav-title {
+  color: #f1cf86;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.admin-nav button {
+  padding: 10px 24px;
+  background: #c69b50;
+  color: #23000c;
+  border: none;
+  border-radius: 6px;
+  font-family: Georgia, serif;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.admin-nav button:hover {
+  background: #f1cf86;
+}
+
+/* Sidens indhold */
+.billetkontrollor-content {
+  max-width: 1250px;
+  margin: 45px auto;
+  padding: 35px;
+  background: rgba(35, 0, 12, 0.94);
+  border: 1px solid #c69b50;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+/* Overskrift og udskriftsknap */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 35px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #c69b50;
+}
+
+.page-header h1 {
+  margin: 0;
+  color: #f1cf86;
+  font-size: 34px;
+}
+
+.print-button {
+  padding: 12px 22px;
+  background: #c69b50;
+  color: #23000c;
+  border: none;
+  border-radius: 6px;
+  font-family: Georgia, serif;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.print-button:hover {
+  background: #f1cf86;
+}
+
+/* Oversigt over forestillinger */
+.forestillinger-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+/* Kort til hver forestilling */
+.forestilling-card {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: rgba(49, 0, 15, 0.98);
+  border: 1px solid #c69b50;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.forestilling-image {
+  height: 230px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.3);
+  color: #f1cf86;
+}
+
+.forestilling-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Information om forestillingen */
+.forestilling-info {
+  flex: 1;
+  padding: 20px;
+}
+
+.forestilling-info h2 {
+  margin: 0 0 12px;
+  color: #f1cf86;
+  font-size: 22px;
+}
+
+.forestilling-info p {
+  margin: 0;
+  color: #f5e8d0;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Knap til billetbestilling */
+.ticket-button {
+  margin: 0 20px 20px;
+  padding: 12px;
+  background: #c69b50;
+  color: #23000c;
+  border: none;
+  border-radius: 6px;
+  font-family: Georgia, serif;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.ticket-button:hover {
+  background: #f1cf86;
+}
+
+/* Statusbeskeder */
+.status-message {
+  padding: 20px;
+  color: #f1cf86;
+  text-align: center;
+  font-size: 18px;
+}
+
+/* Udskriftslayout */
+@media print {
+  .admin-nav,
+  .print-button,
+  .ticket-button {
+    display: none;
+  }
+
+  .billetkontrollor-page {
+    background: white;
+    color: black;
+  }
+
+  .billetkontrollor-content {
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    background: white;
+    border: none;
+    box-shadow: none;
+  }
+
+  .page-header h1,
+  .forestilling-info h2,
+  .forestilling-info p {
+    color: black;
+  }
+
+  .forestillinger-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .forestilling-card {
+    break-inside: avoid;
+    border: 1px solid #999;
+  }
+}

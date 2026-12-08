@@ -1,0 +1,83 @@
+
+<div class="billetkontrollor-page">
+
+  <!-- Navigation -->
+  <nav class="admin-nav">
+    <span class="nav-title">Billetkontrollør</span>
+    <button type="button" (click)="logUd()">Log ud</button>
+  </nav>
+
+  <main class="billetkontrollor-content">
+
+    <!-- Sidens overskrift -->
+    <div class="page-header">
+      <h1>Forestillinger</h1>
+
+      <button
+        type="button"
+        class="print-button"
+        (click)="udskrivOversigt()"
+      >
+        Udskriv spilleplansoversigt
+      </button>
+    </div>
+
+    <!-- Indlæsningsstatus -->
+    @if (loading()) {
+      <p class="status-message">Indlæser forestillinger...</p>
+    }
+
+    <!-- Fejlmeddelelse -->
+    @if (error()) {
+      <p class="status-message">{{ error() }}</p>
+    }
+
+    <!-- Liste over forestillinger -->
+    @if (!loading() && !error()) {
+      <div class="forestillinger-grid">
+
+        @for (forestilling of forestillinger(); track forestilling.id) {
+          <article class="forestilling-card">
+
+            <!-- Forestillingens billede -->
+            <div class="forestilling-image">
+              @if (forestilling.billedeUrl) {
+                <img
+                  [src]="forestilling.billedeUrl"
+                  [alt]="forestilling.titel"
+                >
+              } @else {
+                <span>Billede</span>
+              }
+            </div>
+
+            <!-- Forestillingens information -->
+            <div class="forestilling-info">
+              <h2>{{ forestilling.titel }}</h2>
+
+              <p>
+                {{ forestilling.kortBeskrivelse || 'Info om forestillingen' }}
+              </p>
+            </div>
+
+            <!-- Navigerer til den valgte forestillings detaljer -->
+            <button
+              type="button"
+              class="ticket-button"
+              (click)="gaaTilDetaljer(forestilling.id)"
+            >
+              Bestil billetter
+            </button>
+
+          </article>
+        } @empty {
+          <p class="status-message">
+            Ingen forestillinger tilgængelige.
+          </p>
+        }
+
+      </div>
+    }
+
+  </main>
+</div>

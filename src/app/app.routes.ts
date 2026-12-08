@@ -1,4 +1,3 @@
-
 import { Routes } from '@angular/router';
 
 import { LoginComponent } from './components/login/login';
@@ -9,10 +8,12 @@ import { Opsummering } from './components/opsummering/opsummering';
 import { Ordrebekraeftelse } from './components/ordrebekraeftelse/ordrebekraeftelse';
 import { OpretForestilling } from './components/opret-forestilling/opret-forestilling';
 import { OpretOpfoerelser } from './components/opret-opfoerelser/opret-opfoerelser';
+import { Billetkontrollor } from './components/billetkontrollor/billetkontrollor';
+import { BilletkontrollorDetaljer } from './components/billetkontrollor-detaljer/billetkontrollor-detaljer';
+import { BilletkontrollorBestilling } from './components/billetkontrollor-bestilling/billetkontrollor-bestilling';
 
 // Definerer alle navigationsruter i applikationen
 export const routes: Routes = [
-
   // Omdirigerer startsiden til oversigten over forestillinger
   {
     path: '',
@@ -66,6 +67,24 @@ export const routes: Routes = [
   {
     path: 'opret-opfoerelser',
     component: OpretOpfoerelser,
+  },
+
+  // Viser siden til billetkontrolløren
+  {
+    path: 'billetkontrollor',
+    component: Billetkontrollor,
+  },
+
+  // Viser detaljer om forestillingen for billetkontrolløren
+  {
+    path: 'billetkontrollor-detaljer/:id',
+    component: BilletkontrollorDetaljer,
+  },
+
+  // Viser bestillingssiden for billetkontrolløren
+  {
+    path: 'billetkontrollor-bestilling/:forestillingId/:opfoerelseId',
+    component: BilletkontrollorBestilling,
   },
 
   // Omdirigerer ukendte adresser til oversigten over forestillinger

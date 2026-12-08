@@ -1,9 +1,12 @@
-import { inject, Service, signal } from '@angular/core';
+
+import { inject, Injectable, signal } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { environment } from '../../environments/environment';
 import { Forestilling } from '../models/forestilling.model';
 
-@Service()
+@Injectable({
+  providedIn: 'root'
+})
 class ForestillingService {
   private readonly apiUrl = `${environment.apiUrl}/Forestillinger`;
 
@@ -48,12 +51,12 @@ class ForestillingService {
       next: (data) => {
         this.forestillingDetaljer.set(data);
         this.loading.set(false);
-    },
-    error: (err: HttpErrorResponse) => {
-      this.error.set(this.toMessage(err));
-      this.loading.set(false);
-    }
-    })
+      },
+      error: (err: HttpErrorResponse) => {
+        this.error.set(this.toMessage(err));
+        this.loading.set(false);
+      }
+    });
   }
 
   private toMessage(err: HttpErrorResponse): string {

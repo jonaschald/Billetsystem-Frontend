@@ -1,0 +1,464 @@
+
+/* Sidens overordnede layout */
+.billetkontrollor-bestilling-page {
+  min-height: 100vh;
+  padding-bottom: 50px;
+  background: url('/theater-background.png') center center / cover fixed no-repeat;
+  color: #f5e8d0;
+  font-family: Georgia, serif;
+}
+
+/* Navigation */
+.admin-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 50px;
+  background: rgba(35, 0, 12, 0.97);
+  border-bottom: 2px solid #c69b50;
+}
+
+.nav-title {
+  color: #f1cf86;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.admin-nav button {
+  padding: 10px 24px;
+  background: #c69b50;
+  color: #23000c;
+  border: none;
+  border-radius: 6px;
+  font-family: Georgia, serif;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.admin-nav button:hover {
+  background: #f1cf86;
+}
+
+/* Sidens indhold */
+.bestilling-container {
+  max-width: 1400px;
+  margin: 45px auto;
+  padding: 35px;
+  background: rgba(35, 0, 12, 0.94);
+  border: 1px solid #c69b50;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+.status-message {
+  padding: 20px;
+  color: #f1cf86;
+  text-align: center;
+  font-size: 18px;
+}
+
+/* Forestillingens overskrift */
+.bestilling-header {
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #c69b50;
+  text-align: center;
+}
+
+.bestilling-header h1 {
+  margin: 0 0 12px;
+  color: #f1cf86;
+  font-size: 34px;
+}
+
+.bestilling-header p {
+  color: #f5e8d0;
+  font-size: 17px;
+}
+
+/* Valgt opførelse */
+.valgt-opfoerelse-section {
+  margin-bottom: 30px;
+  padding-bottom: 25px;
+  border-bottom: 1px solid #c69b50;
+}
+
+.valgt-opfoerelse-section h2,
+.ticket-selection-panel h2,
+.seat-map-panel h2,
+.order-summary-section h2 {
+  margin-top: 0;
+  margin-bottom: 20px;
+  color: #f1cf86;
+  font-size: 25px;
+}
+
+.opfoerelse-info {
+  display: flex;
+  gap: 60px;
+}
+
+.opfoerelse-info div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.opfoerelse-info span {
+  color: #c69b50;
+  font-size: 14px;
+}
+
+.opfoerelse-info strong {
+  color: #f5e8d0;
+  font-size: 17px;
+}
+
+/* Billetvalg og sædeoversigt */
+.seat-selection-section {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 25px;
+  align-items: start;
+}
+
+/* Billetpanel */
+.ticket-selection-panel,
+.seat-map-panel {
+  min-width: 0;
+  padding: 25px;
+  background: rgba(35, 0, 12, 0.97);
+  border: 1px solid #c69b50;
+  border-radius: 8px;
+}
+
+/* Billetkategorier */
+.ticket-category {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(198, 155, 80, 0.35);
+}
+
+.ticket-category > span:first-child {
+  color: #f5e8d0;
+  font-size: 16px;
+}
+
+.ticket-category > span:last-child {
+  color: #f1cf86;
+  font-size: 14px;
+}
+
+/* Plus- og minusknapper */
+.ticket-counter {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.ticket-counter button {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  background: #c69b50;
+  color: #23000c;
+  border: none;
+  border-radius: 6px;
+  font-family: Georgia, serif;
+  font-size: 23px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.ticket-counter button:hover:not(:disabled) {
+  background: #f1cf86;
+}
+
+.ticket-counter button:disabled {
+  background: #777;
+  color: #ddd;
+  cursor: not-allowed;
+}
+
+.ticket-counter strong {
+  min-width: 25px;
+  color: #f1cf86;
+  font-size: 20px;
+  text-align: center;
+}
+
+/* Samlet antal billetter */
+.total-tickets {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  padding: 15px 0;
+  border-top: 1px solid #c69b50;
+  color: #f5e8d0;
+}
+
+.total-tickets strong {
+  color: #f1cf86;
+  font-size: 22px;
+}
+
+/* Reservationens nedtælling */
+.reservation-info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 16px;
+  background: rgba(198, 155, 80, 0.1);
+  border: 1px solid #c69b50;
+  border-radius: 6px;
+  color: #f1cf86;
+  text-align: center;
+}
+
+.reservation-info strong {
+  font-size: 30px;
+  letter-spacing: 2px;
+}
+
+.reservation-info p {
+  margin: 0;
+  color: #ffb4a9;
+  font-weight: bold;
+}
+
+/* Valgte pladser */
+.selected-seats {
+  margin-top: 25px;
+}
+
+.selected-seats h3 {
+  color: #f1cf86;
+}
+
+.selected-seats ul {
+  padding-left: 20px;
+  color: #f5e8d0;
+}
+
+.selected-seats li {
+  margin-bottom: 8px;
+}
+
+.selected-seats p {
+  color: #f5e8d0;
+}
+
+/* Forklaring af sædekategorier */
+.seat-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.seat-legend span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #f5e8d0;
+  font-size: 13px;
+}
+
+.seat-legend span::before {
+  width: 13px;
+  height: 13px;
+  border-radius: 3px;
+  content: '';
+}
+
+.legend-category-a::before {
+  background: #c69b50;
+}
+
+.legend-category-b::before {
+  background: #557c9b;
+}
+
+.legend-category-c::before {
+  background: #718c70;
+}
+
+.legend-sold::before {
+  background: #777;
+}
+
+/* Scenen */
+.stage {
+  width: 75%;
+  max-width: 650px;
+  margin: 0 auto 30px;
+  padding: 15px;
+  background: linear-gradient(180deg, #6a1729, #31000f);
+  border: 2px solid #c69b50;
+  border-radius: 50% 50% 8px 8px / 100% 100% 8px 8px;
+  color: #f1cf86;
+  text-align: center;
+  letter-spacing: 5px;
+  font-weight: bold;
+}
+
+/* Rækker og pladser */
+.seat-area {
+  padding: 15px 5px 25px;
+  overflow-x: auto;
+}
+
+.seat-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  min-width: max-content;
+  margin-bottom: 9px;
+}
+
+.row-label {
+  width: 30px;
+  margin-right: 8px;
+  color: #f1cf86;
+  font-size: 12px;
+  text-align: right;
+}
+
+.seat {
+  width: 29px;
+  height: 29px;
+  padding: 0;
+  background: #c69b50;
+  color: #23000c;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 6px 6px 3px 3px;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.seat:hover:not(:disabled) {
+  transform: scale(1.15);
+  box-shadow: 0 0 8px rgba(241, 207, 134, 0.8);
+}
+
+.seat.category-a {
+  background: #c69b50;
+  color: #23000c;
+}
+
+.seat.category-b {
+  background: #557c9b;
+  color: white;
+}
+
+.seat.category-c {
+  background: #718c70;
+  color: white;
+}
+
+.seat.selected {
+  outline: 3px solid #f1cf86;
+  outline-offset: 2px;
+  background: #f1cf86;
+  color: #23000c;
+  transform: scale(1.1);
+}
+
+.seat:disabled {
+  background: #777;
+  color: #ddd;
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Balkon */
+.balcony-area {
+  width: 85%;
+  margin: 0 auto;
+  padding-top: 20px;
+  border-top: 2px dashed rgba(198, 155, 80, 0.6);
+}
+
+/* Bestillingsknapper */
+.booking-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 15px;
+  margin: 30px 0;
+}
+
+.booking-actions button,
+.print-order-button {
+  padding: 10px 24px;
+  background: #c69b50;
+  color: #23000c;
+  border: none;
+  border-radius: 6px;
+  font-family: Georgia, serif;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.booking-actions button:hover:not(:disabled),
+.print-order-button:hover:not(:disabled) {
+  background: #f1cf86;
+}
+
+.booking-actions button:disabled,
+.print-order-button:disabled {
+  background: #777;
+  color: #ddd;
+  cursor: not-allowed;
+}
+
+/* Bestillingsoversigt */
+.order-summary-section {
+  margin-top: 30px;
+  padding-top: 25px;
+  border-top: 1px solid #c69b50;
+}
+
+.table-container {
+  overflow: hidden;
+  border: 1px solid #c69b50;
+  border-radius: 8px;
+}
+
+.order-summary-section table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.order-summary-section th {
+  padding: 17px 20px;
+  background: rgba(198, 155, 80, 0.2);
+  color: #f1cf86;
+  border-bottom: 1px solid #c69b50;
+}
+
+.order-summary-section td {
+  padding: 16px 20px;
+  color: #f5e8d0;
+  border-bottom: 1px solid rgba(198, 155, 80, 0.35);
+}
+
+.empty-message {
+  padding: 25px;
+  color: #f1cf86;
+  text-align: center;
+}
+
+.print-order-button {
+  margin-top: 20px;
+}
