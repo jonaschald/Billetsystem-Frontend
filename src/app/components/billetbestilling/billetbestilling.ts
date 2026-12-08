@@ -1,4 +1,4 @@
-import { Component, effect, inject, OnDestroy, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, effect, inject, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { BestillingsService } from '../../services/bestilling-service';
 import { BilletbestillingService } from '../../services/billetbestilling-service';
@@ -26,7 +26,6 @@ interface IPlads {
   templateUrl: './billetbestilling.html',
   styleUrl: './billetbestilling.css',
 })
-
 export class Billetbestilling implements OnInit, OnDestroy {
   // Rute til localhost:4200/billetbestilling/opførelsesId
   private rute = inject(ActivatedRoute);
@@ -50,6 +49,7 @@ export class Billetbestilling implements OnInit, OnDestroy {
   reservationUdloebet = false;
 
   private tidsInterval?: ReturnType<typeof setInterval>;
+  private changeDetector = inject(ChangeDetectorRef);
 
   constructor(
     private bestillingsService: BestillingsService,
@@ -107,13 +107,11 @@ export class Billetbestilling implements OnInit, OnDestroy {
   }
 
   get parketRaekker(): number[] {
-    return [...new Set(this.parketPladser.map((plads) => plads.raekke))]
-      .sort((a, b) => a - b);
+    return [...new Set(this.parketPladser.map((plads) => plads.raekke))].sort((a, b) => a - b);
   }
 
   get balkonRaekker(): number[] {
-    return [...new Set(this.balkonPladser.map((plads) => plads.raekke))]
-      .sort((a, b) => a - b);
+    return [...new Set(this.balkonPladser.map((plads) => plads.raekke))].sort((a, b) => a - b);
   }
 
   startReservationTimer() {
@@ -126,6 +124,9 @@ export class Billetbestilling implements OnInit, OnDestroy {
         this.reservationUdloebet = true;
         this.stopReservationTimer();
       }
+
+      // Opdaterer visningen af timeren hvert sekund
+      this.changeDetector.detectChanges();
     }, 1000);
   }
 
@@ -221,8 +222,13 @@ export class Billetbestilling implements OnInit, OnDestroy {
 
   // Gemmer bestillingen og fortsætter til opsummeringssiden
   gaaTilOpsumering() {
-    if (this.reservationUdloebet || this.antalBilletter === 0 || this.valgtePladser.length !== this.antalBilletter)
-    { return; }
+    if (
+      this.reservationUdloebet ||
+      this.antalBilletter === 0 ||
+      this.valgtePladser.length !== this.antalBilletter
+    ) {
+      return;
+    }
 
     this.bestillingsService.gemBestilling({
       opfoerelseId: this.opfoerelseId,
