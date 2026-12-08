@@ -1,0 +1,163 @@
+
+/* Sidens overordnede layout */
+.admin-container {
+  min-height: 100vh;
+  padding-bottom: 50px;
+  background: url('/theater-background.png') center center / cover fixed no-repeat;
+  color: #f5e8d0;
+  font-family: Georgia, serif;
+  box-sizing: border-box;
+}
+
+/* Navigation */
+.admin-nav {
+  min-height: 65px;
+  display: flex;
+  align-items: center;
+  gap: 35px;
+  padding: 0 5%;
+  background: rgba(35, 0, 12, 0.97);
+  border-bottom: 2px solid #c69b50;
+}
+
+.admin-nav a {
+  color: #f5e8d0;
+  text-decoration: none;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.admin-nav a.active {
+  color: #f1cf86;
+  font-weight: bold;
+}
+
+.admin-nav button {
+  margin-left: auto;
+  padding: 10px 25px;
+  background: transparent;
+  border: 1px solid #c69b50;
+  border-radius: 25px;
+  color: #f5e8d0;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.admin-nav button:hover {
+  background: #c69b50;
+  color: #31000f;
+}
+
+/* Main content */
+.admin-content {
+  width: min(1050px, 92%);
+  margin: 35px auto;
+}
+
+/* Sections */
+.opfoerelse-form,
+.opfoerelse-list {
+  background: rgba(35, 0, 12, 0.94);
+  border: 1px solid #c69b50;
+  border-radius: 12px;
+  padding: 30px;
+  margin-bottom: 25px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Overskrifter */
+.admin-content h1,
+.admin-content h2 {
+  color: #f1cf86;
+}
+
+.admin-content h1 {
+  font-size: 29px;
+  margin: 0 0 25px;
+}
+
+.admin-content h2 {
+  font-size: 23px;
+  margin: 0 0 22px;
+}
+
+/* Formular */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  color: #f5e8d0;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  background: #f5e8d0;
+  color: #31000f;
+  border: 1px solid #c69b50;
+  border-radius: 6px;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: 2px solid #d4ad69;
+  border-color: #d4ad69;
+}
+
+/* Felter på samme række */
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 20px;
+}
+
+/* Opret-knap */
+.create-button {
+  min-width: 190px;
+  padding: 14px 30px;
+  background: #c69b50;
+  color: #31000f;
+  border: 1px solid #f1cf86;
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.create-button:hover {
+  background: #f1cf86;
+}
+
+/* Tabel med opførelser */
+.opfoerelse-list table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.opfoerelse-list th,
+.opfoerelse-list td {
+  padding: 15px;
+  text-align: left;
+  border-bottom: 1px solid #c69b50;
+}
+
+.opfoerelse-list th {
+  color: #f1cf86;
+  background: rgba(35, 0, 12, 0.96);
+}
+
+.opfoerelse-list td {
+  color: #f5e8d0;
+}

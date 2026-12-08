@@ -1,0 +1,93 @@
+
+<div class="admin-container">
+
+  <!-- Navigation -->
+  <nav class="admin-nav">
+    <a routerLink="/admin">Opret forestilling</a>
+    <a class="active">Opret opførelse</a>
+    <button type="button" (click)="logUd()">Log ud</button>
+  </nav>
+
+  <main class="admin-content">
+    <h1>Opret opførelse</h1>
+
+    <!-- Opret ny opførelse -->
+    <section class="opfoerelse-form">
+      <h2>Opret ny opførelse</h2>
+
+      <div class="form-group">
+        <label for="forestilling">Vælg forestilling</label>
+        <select id="forestilling" [(ngModel)]="valgtForestillingId">
+          <option [ngValue]="null">Vælg en forestilling</option>
+
+          @for (forestilling of forestillinger(); track forestilling.id) {
+            <option [ngValue]="forestilling.id">
+              {{ forestilling.titel }}
+            </option>
+          }
+        </select>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="dato">Dato</label>
+          <input type="date" id="dato" [(ngModel)]="dato">
+        </div>
+
+        <div class="form-group">
+          <label for="tid">Tidspunkt</label>
+          <input type="time" id="tid" [(ngModel)]="tid">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="status">Status</label>
+        <select id="status" [(ngModel)]="status">
+          <option value="Planlagt">Planlagt</option>
+          <option value="Aflyst">Aflyst</option>
+          <option value="Gennemført">Gennemført</option>
+        </select>
+      </div>
+
+      <button
+        type="button"
+        class="create-button"
+        (click)="opretOpfoerelse()"
+      >
+        Opret opførelse
+      </button>
+    </section>
+
+    <!-- Eksisterende opførelser -->
+    <section class="opfoerelse-list">
+      <h2>Eksisterende opførelser</h2>
+
+      <table>
+        <thead>
+        <tr>
+          <th>Forestilling</th>
+          <th>Dato</th>
+          <th>Tidspunkt</th>
+          <th>Status</th>
+        </tr>
+        </thead>
+
+        <tbody>
+          @for (opfoerelse of opfoerelser; track $index) {
+            <tr>
+              <td>{{ opfoerelse.forestillingTitel }}</td>
+              <td>{{ opfoerelse.dato }}</td>
+              <td>{{ opfoerelse.tid }}</td>
+              <td>{{ opfoerelse.status }}</td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="4">Ingen opførelser endnu</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+</div>

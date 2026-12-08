@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
 
 // Beskriver en plads i teatersalen
 interface Seat {
@@ -14,16 +15,23 @@ interface Seat {
 @Component({
   selector: 'app-opret-forestilling',
   standalone: true,
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './opret-forestilling.html',
   styleUrl: './opret-forestilling.css',
 })
 export class OpretForestilling {
+  private router = inject(Router);
+
   storeSalSeats: Seat[] = [];
   balconySeats: Seat[] = [];
 
   constructor() {
     this.createSeats();
+  }
+
+  // Logger brugeren ud og navigerer til login-siden
+  logUd(): void {
+    this.router.navigate(['/login']);
   }
 
   // Opretter pladserne i Store Sal og på balkonen
