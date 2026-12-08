@@ -73,7 +73,8 @@
 
           @for (seat of bestilling.valgtePladser; track seat.raekke + '-' + seat.pladsNummer) {
             <p>
-              Række {{ seat.raekke }},
+              {{ seat.omraade }},
+              række {{ seat.raekke }},
               plads {{ seat.pladsNummer }},
               kategori {{ seat.kategori }}
             </p>

@@ -195,3 +195,9 @@
 .opfoerelser-table button:hover {
   background: #f1cf86;
 }
+
+/* Tydelig loading eller erroe besked */
+.loading-message {
+  color: #f5e8d0;
+  font-size: 20px;
+}

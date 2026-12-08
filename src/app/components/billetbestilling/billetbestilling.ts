@@ -206,16 +206,12 @@ export class Billetbestilling implements OnInit, OnDestroy {
 
   // Beregner den samlede pris for begge områder
   get samletPris(): number {
-    return this.valgtePladser.reduce((samlet, plads) => {
-      switch (plads.kategori) {
-        case 'A':
-          return samlet + 320;
-        case 'B':
-          return samlet + 240;
-        case 'C':
-          return samlet + 150;
-        default:
-          return samlet;
+    return this.valgtePladser.reduce((samlet, plads, index) => {
+      if(index < this.voksenBilletter){
+        return samlet + plads.pris;
+      }
+      else {
+        return samlet + 150;
       }
     }, 0);
   }
