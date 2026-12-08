@@ -37,7 +37,7 @@
 /* Sidens overskrift */
 .confirmation-header h1 {
   color: #f1cf86;
-  font-size: 30px;
+  font-size: 50px;
   margin: 0;
   text-align: center;
 }
@@ -71,13 +71,14 @@
 /* Overskrift i bekræftelsesbeskeden */
 .confirmation-message h2 {
   color: #f1cf86;
-  font-size: 25px;
+  font-size: 30px;
 }
 
 /* Tekst i bekræftelsesbeskeden */
 .confirmation-message p {
   color: #f5e8d0;
   line-height: 1.7;
+  font-size: 20px;
 }
 
 /* Sektioner med oplysninger om bestillingen */
@@ -92,7 +93,7 @@
 /* Overskrifter i informationssektionerne */
 .confirmation-section h2 {
   color: #f1cf86;
-  font-size: 21px;
+  font-size: 25px;
   margin: 0 0 20px;
   padding-bottom: 10px;
   border-bottom: 1px solid rgba(212, 173, 105, 0.35);
@@ -121,13 +122,13 @@
 .confirmation-grid strong,
 .confirmation-seats strong {
   color: #f1cf86;
-  font-size: 14px;
+  font-size: 20px;
 }
 
 /* Styling af bestillingsoplysningerne */
 .confirmation-grid span {
   color: #f5e8d0;
-  font-size: 16px;
+  font-size: 18px;
 }
 
 /* Sektion med kundens valgte pladser */
@@ -159,7 +160,7 @@
 /* Fremhæver den samlede pris */
 .confirmation-price strong {
   color: #f1cf86;
-  font-size: 27px;
+  font-size: 25px;
 }
 
 /* Sektion med knapper */
@@ -220,7 +221,7 @@
   }
 
   .confirmation-header h1 {
-    font-size: 24px;
+    font-size: 25px;
   }
 
   .confirmation-grid {
@@ -241,10 +242,10 @@
   }
 
   .confirmation-price {
-    font-size: 17px;
+    font-size: 18px;
   }
 
   .confirmation-price strong {
-    font-size: 23px;
+    font-size: 25px;
   }
 }
