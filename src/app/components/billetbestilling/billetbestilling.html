@@ -169,7 +169,7 @@
                     (click)="pladsValg(plads)"
                     [title]="'Parket - Række R' + plads.raekke + ', plads ' + plads.pladsNummer"
                   >
-                    {{ plads.pladsNummer }}
+                    {{ plads.solgt ? 'S' : plads.kategori }}
                   </button>
 
                 }
