@@ -1,4 +1,3 @@
-
 import { Component, computed, inject, OnDestroy, OnInit } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -32,15 +31,13 @@ export class BilletkontrollorBestilling implements OnInit, OnDestroy {
   readonly forestilling = this.forestillingService.readonlyForestillingDetaljer;
 
   // Henter ID på den valgte opførelse
-  readonly opfoerelseId = Number(
-    this.route.snapshot.paramMap.get('opfoerelseId')
-  );
+  readonly opfoerelseId = Number(this.route.snapshot.paramMap.get('opfoerelseId'));
 
   // Finder den valgte opførelse
-  readonly valgtOpfoerelse = computed(() =>
-    this.forestilling()?.opfoerelser?.find(
-      opfoerelse => opfoerelse.id === this.opfoerelseId
-    ) ?? null
+  readonly valgtOpfoerelse = computed(
+    () =>
+      this.forestilling()?.opfoerelser?.find((opfoerelse) => opfoerelse.id === this.opfoerelseId) ??
+      null,
   );
 
   // Henter indlæsningsstatus
@@ -68,9 +65,7 @@ export class BilletkontrollorBestilling implements OnInit, OnDestroy {
 
   // Henter forestillingen og starter nedtællingen
   ngOnInit(): void {
-    const forestillingId = Number(
-      this.route.snapshot.paramMap.get('forestillingId')
-    );
+    const forestillingId = Number(this.route.snapshot.paramMap.get('forestillingId'));
 
     if (forestillingId > 0) {
       this.forestillingService.loadDetaljer(forestillingId);
@@ -142,6 +137,27 @@ export class BilletkontrollorBestilling implements OnInit, OnDestroy {
     return this.voksenAntal + this.boernAntal;
   }
 
+  // Henter prisen for en sædekategori
+  getSeatPrice(category: 'A' | 'B' | 'C'): number {
+    const prices = {
+      A: 320,
+      B: 240,
+      C: 150,
+    };
+
+    return prices[category];
+  }
+
+  // Henter prisen for en valgt plads
+  getSeatTotalPrice(seat: Seat): number {
+    return this.getSeatPrice(seat.category);
+  }
+
+  // Beregner den samlede pris for alle valgte pladser
+  get samletBeloeb(): number {
+    return this.selectedSeats.reduce((total, seat) => total + this.getSeatPrice(seat.category), 0);
+  }
+
   // Opretter pladserne i Store Sal og på balkonen
   createSeats(): void {
     this.storeSalSeats = [];
@@ -188,12 +204,12 @@ export class BilletkontrollorBestilling implements OnInit, OnDestroy {
 
   // Viser hver række i Store Sal én gang
   get storeSalRows(): string[] {
-    return [...new Set(this.storeSalSeats.map(seat => seat.row))];
+    return [...new Set(this.storeSalSeats.map((seat) => seat.row))];
   }
 
   // Viser hver balkonrække én gang
   get balconyRows(): string[] {
-    return [...new Set(this.balconySeats.map(seat => seat.row))];
+    return [...new Set(this.balconySeats.map((seat) => seat.row))];
   }
 
   // Vælger eller fravælger en plads inden for billetantallet
@@ -212,8 +228,7 @@ export class BilletkontrollorBestilling implements OnInit, OnDestroy {
 
   // Henter alle valgte pladser
   get selectedSeats(): Seat[] {
-    return [...this.storeSalSeats, ...this.balconySeats]
-      .filter(seat => seat.selected);
+    return [...this.storeSalSeats, ...this.balconySeats].filter((seat) => seat.selected);
   }
 
   // Viser antal valgte pladser
@@ -223,15 +238,40 @@ export class BilletkontrollorBestilling implements OnInit, OnDestroy {
 
   // Viser antal aktive pladser
   get availableSeatsCount(): number {
-    return [...this.storeSalSeats, ...this.balconySeats]
-      .filter(seat => !seat.removed).length;
+    return [...this.storeSalSeats, ...this.balconySeats].filter((seat) => !seat.removed).length;
+  }
+
+  // Gemmer bestillingen og navigerer til opsummeringen
+  gaaVidere(): void {
+    if (this.remainingSeconds === 0) return;
+    if (this.samletBilletAntal === 0) return;
+    if (this.selectedSeatsCount !== this.samletBilletAntal) return;
+
+    const bookingData = {
+      seats: this.selectedSeats.map((seat) => ({
+        id: seat.id,
+        row: seat.row,
+        number: seat.number,
+        category: seat.category,
+        price: this.getSeatPrice(seat.category),
+      })),
+      voksenAntal: this.voksenAntal,
+      boernAntal: this.boernAntal,
+      samletBeloeb: this.samletBeloeb,
+    };
+
+    sessionStorage.setItem('billetkontrollorBooking', JSON.stringify(bookingData));
+
+    const forestillingId = Number(this.route.snapshot.paramMap.get('forestillingId'));
+
+    this.stopCountdown();
+
+    this.router.navigate(['/billetkontrollor-opsummering', forestillingId, this.opfoerelseId]);
   }
 
   // Navigerer tilbage til forestillingens detaljer
   tilbageTilDetaljer(): void {
-    const forestillingId = Number(
-      this.route.snapshot.paramMap.get('forestillingId')
-    );
+    const forestillingId = Number(this.route.snapshot.paramMap.get('forestillingId'));
 
     this.router.navigate(['/billetkontrollor-detaljer', forestillingId]);
   }

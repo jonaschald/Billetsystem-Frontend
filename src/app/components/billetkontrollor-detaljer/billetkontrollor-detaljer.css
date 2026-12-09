@@ -18,6 +18,19 @@
   border-bottom: 2px solid #c69b50;
 }
 
+/* Logo og titel */
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.theater-logo {
+  width: 55px;
+  height: 50px;
+  object-fit: contain;
+}
+
 .nav-title {
   color: #f1cf86;
   font-size: 24px;

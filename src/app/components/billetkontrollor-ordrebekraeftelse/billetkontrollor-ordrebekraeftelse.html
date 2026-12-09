@@ -1,0 +1,170 @@
+
+<div class="confirmation-page">
+
+  <main class="confirmation-panel">
+
+    <!-- Sidehoved med teatrets logo og sidens titel -->
+    <header class="confirmation-header">
+      <img
+        src="/theater-logo.png"
+        alt="Det Kongelige Lille Teater"
+        class="theater-logo"
+      >
+
+      <h1>Ordrebekræftelse</h1>
+    </header>
+
+    @if (bestilling) {
+
+      <!-- Viser en besked om, at bestillingen er gennemført -->
+      <section class="confirmation-message">
+        <div class="success-icon">✓</div>
+
+        <h2>Tak for din bestilling!</h2>
+
+        <p>
+          Bestillingen er blevet registreret af billetkontrolløren.
+          Vi glæder os til at byde jer velkommen i teatret.
+        </p>
+      </section>
+
+      <!-- Viser oplysninger om bestillingen -->
+      <section class="confirmation-section">
+        <h2>Bestillingsinformation</h2>
+
+        <div class="confirmation-grid">
+
+          <div class="bestillingsnummer">
+            <strong>Bestillingsnummer:</strong>
+            <span>{{ bestilling.bestillingsNummer }}</span>
+          </div>
+
+          <div>
+            <strong>Forestilling:</strong>
+            <span>{{ forestilling()?.titel }}</span>
+          </div>
+
+          <div>
+            <strong>Dato:</strong>
+            <span>
+              {{ valgtOpfoerelse()?.dato | date:'dd/MM/yyyy' }}
+            </span>
+          </div>
+
+          <div>
+            <strong>Tidspunkt:</strong>
+            <span>{{ valgtOpfoerelse()?.tid }}</span>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Viser kundens kontaktoplysninger -->
+      <section class="confirmation-section">
+        <h2>Kundeinformation</h2>
+
+        <div class="confirmation-grid">
+          <div>
+            <strong>Navn:</strong>
+            <span>{{ bestilling.kundeNavn }}</span>
+          </div>
+
+          <div>
+            <strong>E-mail:</strong>
+            <span>{{ bestilling.kundeEmail }}</span>
+          </div>
+
+          <div>
+            <strong>Telefon:</strong>
+            <span>{{ bestilling.kundeTelefon }}</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Viser oplysninger om billetterne -->
+      <section class="confirmation-section">
+        <h2>Billetinformation</h2>
+
+        <div class="confirmation-grid">
+          <div>
+            <strong>Voksenbilletter:</strong>
+            <span>{{ bestilling.voksenAntal }}</span>
+          </div>
+
+          <div>
+            <strong>Børnebilletter:</strong>
+            <span>{{ bestilling.boernAntal }}</span>
+          </div>
+
+          <div>
+            <strong>Antal billetter i alt:</strong>
+            <span>{{ bestilling.voksenAntal + bestilling.boernAntal }}</span>
+          </div>
+        </div>
+
+        <!-- Viser de valgte pladser -->
+        <div class="confirmation-seats">
+          <strong>Valgte pladser:</strong>
+
+          @for (seat of bestilling.seats; track seat.id) {
+            <p>
+              Række {{ seat.row }},
+              plads {{ seat.number }},
+              kategori {{ seat.category }}
+            </p>
+          }
+        </div>
+      </section>
+
+      <!-- Viser den samlede pris -->
+      <section class="confirmation-price">
+        <span>Samlet pris:</span>
+        <strong>{{ bestilling.samletBeloeb }} kr.</strong>
+      </section>
+
+      <!-- Knapper til download og navigation -->
+      <footer class="confirmation-actions">
+
+        <button
+          type="button"
+          class="download-button"
+          (click)="downloadConfirmation()"
+        >
+          Download bekræftelse
+        </button>
+
+        <button
+          type="button"
+          class="home-button"
+          routerLink="/billetkontrollor"
+        >
+          Tilbage til oversigten
+        </button>
+
+      </footer>
+
+    } @else {
+
+      <!-- Vises, hvis der ikke findes nogen bestilling -->
+      <section class="confirmation-message">
+        <h2>Ingen bestilling fundet</h2>
+
+        <p>
+          Der blev ikke fundet nogen bestilling.
+          Gå tilbage og opret en ny bestilling.
+        </p>
+
+        <button
+          type="button"
+          class="home-button"
+          routerLink="/billetkontrollor"
+        >
+          Tilbage til oversigten
+        </button>
+      </section>
+
+    }
+
+  </main>
+
+</div>

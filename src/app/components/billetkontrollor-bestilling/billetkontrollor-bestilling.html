@@ -3,7 +3,16 @@
 
   <!-- Navigation -->
   <nav class="admin-nav">
-    <span class="nav-title">Billetkontrollør</span>
+
+    <div class="nav-brand">
+      <img
+        src="/theater-logo.png"
+        alt="Det Kongelige Lille Teater"
+        class="theater-logo"
+      >
+
+      <span class="nav-title">Billetkontrollør</span>
+    </div>
 
     <button type="button" (click)="tilbageTilDetaljer()">
       Tilbage til forestillingen
@@ -36,7 +45,7 @@
 
       <!-- Oversigt over den valgte opførelse -->
       <section class="valgt-opfoerelse-section">
-        <h2>Valgt dato og tidspunkt</h2>
+        <h2>Vælg anden dato og tidspunkt</h2>
 
         @if (valgtOpfoerelse(); as opfoerelse) {
           <div class="opfoerelse-info">
@@ -139,7 +148,7 @@
             }
           </div>
 
-          <!-- Valgte pladser -->
+          <!-- Valgte pladser og priser -->
           <div class="selected-seats">
             <h3>Valgte pladser:</h3>
 
@@ -147,8 +156,9 @@
               <ul>
                 @for (seat of selectedSeats; track seat.id) {
                   <li>
-                    {{ seat.row }} - Plads {{ seat.number }}
-                    (Kategori {{ seat.category }})
+                    {{ seat.row }}, plads {{ seat.number }}
+                    - Kategori {{ seat.category }}
+                    - {{ getSeatTotalPrice(seat) }} kr.
                   </li>
                 }
               </ul>
@@ -157,6 +167,12 @@
             }
 
             <p>Antal valgte pladser: {{ selectedSeatsCount }}</p>
+
+            <!-- Samlet pris -->
+            <div class="total-price">
+              <span>Samlet beløb:</span>
+              <strong>{{ samletBeloeb }} kr.</strong>
+            </div>
           </div>
 
         </div>
@@ -164,81 +180,110 @@
         <!-- Teatersalens sædeoversigt -->
         <div class="seat-map-panel">
 
-          <h2>Store Sal (420 pladser)</h2>
-
-          <!-- Forklaring af sædekategorier -->
-          <div class="seat-legend">
-            <span class="legend-category-a">Kategori A</span>
-            <span class="legend-category-b">Kategori B</span>
-            <span class="legend-category-c">Kategori C</span>
-            <span class="legend-sold">Solgte pladser</span>
-          </div>
-
           <!-- Store Sal -->
-          <div class="seat-area">
+          <section class="seat-area-section">
 
-            <div class="stage">
-              <span>SCENE</span>
+            <h2>Store Sal ({{ storeSalSeats.length }} pladser)</h2>
+
+            <!-- Forklaring af sædekategorier og priser -->
+            <div class="seat-legend">
+              <div class="legend-item">
+                <span class="legend-color legend-category-a"></span>
+                <span>Kategori A: 320 kr.</span>
+              </div>
+
+              <div class="legend-item">
+                <span class="legend-color legend-category-b"></span>
+                <span>Kategori B: 240 kr.</span>
+              </div>
+
+              <div class="legend-item">
+                <span class="legend-color legend-category-c"></span>
+                <span>Kategori C: 150 kr.</span>
+              </div>
+
+              <div class="legend-item">
+                <span class="legend-color legend-sold"></span>
+                <span>Solgte pladser</span>
+              </div>
             </div>
 
-            @for (row of storeSalRows; track row) {
-              <div class="seat-row">
-                <span class="row-label">{{ row }}</span>
+            <div class="seat-area store-sal-area">
 
-                @for (seat of storeSalSeats; track seat.id) {
-                  @if (seat.row === row) {
-                    <button
-                      type="button"
-                      class="seat"
-                      [class.category-a]="seat.category === 'A'"
-                      [class.category-b]="seat.category === 'B'"
-                      [class.category-c]="seat.category === 'C'"
-                      [class.selected]="seat.selected"
-                      [disabled]="seat.removed"
-                      [attr.aria-label]="row + ', plads ' + seat.number + ', kategori ' + seat.category"
-                      [attr.aria-pressed]="seat.selected"
-                      (click)="toggleSeat(seat)"
-                    >
-                      {{ seat.number }}
-                    </button>
-                  }
+              <div class="stage">
+                <span>SCENE</span>
+              </div>
+
+              <div class="seat-rows">
+                @for (row of storeSalRows; track row) {
+                  <div class="seat-row store-sal-row">
+                    <span class="row-label">{{ row }}</span>
+
+                    <div class="row-seats">
+                      @for (seat of storeSalSeats; track seat.id) {
+                        @if (seat.row === row) {
+                          <button
+                            type="button"
+                            class="seat"
+                            [class.category-a]="seat.category === 'A'"
+                            [class.category-b]="seat.category === 'B'"
+                            [class.category-c]="seat.category === 'C'"
+                            [class.selected]="seat.selected"
+                            [disabled]="seat.removed"
+                            [attr.aria-label]="row + ', plads ' + seat.number + ', kategori ' + seat.category"
+                            [attr.aria-pressed]="seat.selected"
+                            (click)="toggleSeat(seat)"
+                          >
+                            {{ seat.number }}
+                          </button>
+                        }
+                      }
+                    </div>
+                  </div>
                 }
               </div>
-            }
 
-          </div>
+            </div>
+          </section>
 
           <!-- Balkon -->
-          <h2>Balkon</h2>
+          <section class="seat-area-section balcony-section">
 
-          <div class="seat-area balcony-area">
+            <h2>Balkon ({{ balconySeats.length }} pladser)</h2>
 
-            @for (row of balconyRows; track row) {
-              <div class="seat-row">
-                <span class="row-label">{{ row }}</span>
+            <div class="seat-area balcony-area">
 
-                @for (seat of balconySeats; track seat.id) {
-                  @if (seat.row === row) {
-                    <button
-                      type="button"
-                      class="seat"
-                      [class.category-a]="seat.category === 'A'"
-                      [class.category-b]="seat.category === 'B'"
-                      [class.category-c]="seat.category === 'C'"
-                      [class.selected]="seat.selected"
-                      [disabled]="seat.removed"
-                      [attr.aria-label]="row + ', plads ' + seat.number + ', kategori ' + seat.category"
-                      [attr.aria-pressed]="seat.selected"
-                      (click)="toggleSeat(seat)"
-                    >
-                      {{ seat.number }}
-                    </button>
-                  }
+              <div class="seat-rows">
+                @for (row of balconyRows; track row) {
+                  <div class="seat-row balcony-seat-row">
+                    <span class="row-label">{{ row }}</span>
+
+                    <div class="row-seats">
+                      @for (seat of balconySeats; track seat.id) {
+                        @if (seat.row === row) {
+                          <button
+                            type="button"
+                            class="seat"
+                            [class.category-a]="seat.category === 'A'"
+                            [class.category-b]="seat.category === 'B'"
+                            [class.category-c]="seat.category === 'C'"
+                            [class.selected]="seat.selected"
+                            [disabled]="seat.removed"
+                            [attr.aria-label]="row + ', plads ' + seat.number + ', kategori ' + seat.category"
+                            [attr.aria-pressed]="seat.selected"
+                            (click)="toggleSeat(seat)"
+                          >
+                            {{ seat.number }}
+                          </button>
+                        }
+                      }
+                    </div>
+                  </div>
                 }
               </div>
-            }
 
-          </div>
+            </div>
+          </section>
 
         </div>
 
@@ -246,8 +291,22 @@
 
       <!-- Bestillingsknapper -->
       <div class="booking-actions">
-        <button type="button" disabled>Annuller</button>
-        <button type="button" disabled>Videre</button>
+
+        <button
+          type="button"
+          (click)="tilbageTilDetaljer()"
+        >
+          Annuller
+        </button>
+
+        <button
+          type="button"
+          [disabled]="remainingSeconds === 0 || samletBilletAntal === 0 || selectedSeatsCount !== samletBilletAntal"
+          (click)="gaaVidere()"
+        >
+          Videre
+        </button>
+
       </div>
 
       <!-- Bestillingsoversigt -->
