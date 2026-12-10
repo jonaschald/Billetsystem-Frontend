@@ -1,9 +1,9 @@
 import { ChangeDetectorRef, Component, effect, inject, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { BestillingsService } from '../../services/bestilling-service';
-import { BilletbestillingService } from '../../services/billetbestilling-service';
+import { BestillingsService } from '../../../services/bestilling-service';
+import { BilletbestillingService } from '../../../services/billetbestilling-service';
 import { DatePipe } from '@angular/common';
-import { Plads } from '../../models/plads.model';
+import { Plads } from '../../../models/plads.model';
 
 // Beskriver en plads i teatersalen
 interface IPlads {

@@ -2,7 +2,7 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import ForestillingService from '../../services/forestilling-service';
+import ForestillingService from '../../../services/forestilling-service';
 
 interface OpfoerelseVisning {
   forestillingTitel: string;

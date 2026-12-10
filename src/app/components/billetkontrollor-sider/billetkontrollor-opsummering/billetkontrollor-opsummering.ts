@@ -3,7 +3,7 @@ import { Component, computed, inject, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { DatePipe } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
-import ForestillingService from '../../services/forestilling-service';
+import ForestillingService from '../../../services/forestilling-service';
 
 // Beskriver en valgt plads i bestillingen
 interface BookingSeat {

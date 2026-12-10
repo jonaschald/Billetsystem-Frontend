@@ -5,9 +5,9 @@ import {
   BestillingsService,
   BestillingsData,
   OpretBestilling,
-} from '../../services/bestilling-service';
+} from '../../../services/bestilling-service';
 import { DatePipe } from '@angular/common';
-import { OpsummeringService } from '../../services/opsummering-service';
+import { OpsummeringService } from '../../../services/opsummering-service';
 
 @Component({
   selector: 'app-opsummering',

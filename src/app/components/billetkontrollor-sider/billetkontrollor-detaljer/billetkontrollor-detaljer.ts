@@ -2,7 +2,7 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
-import ForestillingService from '../../services/forestilling-service';
+import ForestillingService from '../../../services/forestilling-service';
 
 // Definerer komponenten til billetkontrollørens forestillingsdetaljer
 @Component({
