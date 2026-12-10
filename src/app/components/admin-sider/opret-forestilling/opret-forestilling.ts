@@ -2,6 +2,7 @@ import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import ForestillingService from '../../../services/forestilling-service';
+import {OpretForestilling as OpretForestillingModel} from '../../../models/opret-forestilling.model';
 
 // Beskriver en plads i teatersalen
 interface Seat {
@@ -22,13 +23,25 @@ interface Seat {
   templateUrl: './opret-forestilling.html',
   styleUrl: './opret-forestilling.css',
 })
+
 export class OpretForestilling {
   private router = inject(Router);
   private forestillingService = inject(ForestillingService);
   private changeDetectorRef = inject(ChangeDetectorRef);
 
+  // Variabler til at indeholde de oplysninger admin indtaster
   teatersalId = 0;
-  storeSalSeats: Seat[] = [];
+  titel = '';
+  salgsType = -1;
+  kortBeskrivelse = '';
+  beskrivelse = '';
+  billedeUrl = '';
+
+  // Boolean til at holde styr på oprettelse af ny forestilling
+  opretter = false;
+
+  // Array lister til at indeholde pladser i salene
+  parketSeats: Seat[] = [];
   balconySeats: Seat[] = [];
 
   // Logger brugeren ud og navigerer til login-siden
@@ -38,7 +51,7 @@ export class OpretForestilling {
 
   // Henter pladserne i den valgte teatersal
   hentPladser(): void {
-    this.storeSalSeats = [];
+    this.parketSeats = [];
     this.balconySeats = [];
 
     if (this.teatersalId === 0) return;
@@ -58,14 +71,14 @@ export class OpretForestilling {
           };
 
           if (plads.omraade === 'Parket') {
-            this.storeSalSeats.push(seat);
+            this.parketSeats.push(seat);
           } else if (plads.omraade === 'Balkon') {
             this.balconySeats.push(seat);
           }
         }
 
         // Sorterer pladserne efter række og pladsnummer
-        this.storeSalSeats.sort(
+        this.parketSeats.sort(
           (a, b) => Number(a.row.slice(1)) - Number(b.row.slice(1)) || a.number - b.number,
         );
 
@@ -84,12 +97,12 @@ export class OpretForestilling {
 
   // Viser det samlede antal pladser i den valgte teatersal
   get antalPladser(): number {
-    return this.storeSalSeats.length + this.balconySeats.length;
+    return this.parketSeats.length + this.balconySeats.length;
   }
 
   // Viser hver række 1 gang
   get storeSalRows(): string[] {
-    return [...new Set(this.storeSalSeats.map((seat) => seat.row))];
+    return [...new Set(this.parketSeats.map((seat) => seat.row))];
   }
 
   // Viser hver balkonrække 1 gang
@@ -106,7 +119,7 @@ export class OpretForestilling {
 
   // Fjerner de valgte pladser fra kortet
   removeSelectedSeats(): void {
-    const allSeats = [...this.storeSalSeats, ...this.balconySeats];
+    const allSeats = [...this.parketSeats, ...this.balconySeats];
 
     allSeats.forEach((seat) => {
       if (seat.selected) {
@@ -118,21 +131,77 @@ export class OpretForestilling {
 
   // Viser antal valgte pladser
   get selectedSeatsCount(): number {
-    return [...this.storeSalSeats, ...this.balconySeats].filter((seat) => seat.selected).length;
+    return [...this.parketSeats, ...this.balconySeats].filter((seat) => seat.selected).length;
   }
 
   // Viser antal aktive pladser
   get availableSeatsCount(): number {
-    return [...this.storeSalSeats, ...this.balconySeats].filter((seat) => !seat.removed).length;
+    return [...this.parketSeats, ...this.balconySeats].filter((seat) => !seat.removed).length;
   }
 
   // Nulstiller pladskortet, så alle pladser igen er aktive
   resetSeats(): void {
-    const allSeats = [...this.storeSalSeats, ...this.balconySeats];
+    const allSeats = [...this.parketSeats, ...this.balconySeats];
 
     allSeats.forEach((seat) => {
       seat.removed = false;
       seat.selected = false;
     });
   }
+
+  // Gemmer billedets filnavn som en billedsti
+  vaelgBillede(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const billede = input.files?.[0];
+
+    if(billede) {
+      this.billedeUrl = '/images/' + billede.name;
+    } else {
+      this.billedeUrl = '';
+    }
+  }
+
+  // Opretter en ny forestilling
+  opretForestilling(): void {
+    // Kontrollere at de obligatoriske felter er udfyldt
+    if(!this.titel.trim() ||
+      this.teatersalId === 0 ||
+      this.salgsType === -1 ||
+      !this.kortBeskrivelse.trim() ||
+      !this.beskrivelse.trim() ||
+      !this.billedeUrl.trim()
+    ) {
+      alert('Udfyld alle obligatoriske felter');
+      return;
+    }
+
+    // Samler oplysningerne om forestillingen
+    const forestilling: OpretForestillingModel = {
+      titel: this.titel,
+      teatersalId: this.teatersalId,
+      kortBeskrivelse: this.kortBeskrivelse,
+      beskrivelse: this.beskrivelse,
+      salgsType: this.salgsType,
+      billedeUrl: this.billedeUrl
+    };
+
+    this.opretter = true;
+
+    // Sender forestilling til backenden
+    this.forestillingService.opretForestilling(forestilling).subscribe({
+      next: (id) => {
+        alert ('Forestillingen er blevet oprettet');
+        this.opretter = false;
+
+        this.changeDetectorRef.detectChanges();
+      },
+      error: (error) => {
+        alert('Forestillingen kunne ikke oprettes');
+        this.opretter = false;
+
+        this.changeDetectorRef.detectChanges();
+      }
+    });
+  }
+
 }

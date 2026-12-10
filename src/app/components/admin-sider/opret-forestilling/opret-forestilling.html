@@ -16,69 +16,54 @@
 
       <div class="form-grid">
 
+        <!-- Titel felt -->
         <div class="form-group full-width">
           <label for="title">Titel: *</label>
-          <input id="title" type="text" placeholder="Titel...">
+          <input id="title" type="text" placeholder="Titel..." [(ngModel)]="titel">
         </div>
 
+        <!-- Valg af teatersal -->
         <div class="form-group">
           <label for="hall">Sal: *</label>
           <select id="hall" [(ngModel)]="teatersalId" (change)="hentPladser()">
-            <option [ngValue]="0">Vælg sal...</option>
+            <option [ngValue]="0" disabled>Vælg sal...</option>
             <option [ngValue]="1">Store Sal</option>
             <option [ngValue]="2">Lille Sal</option>
           </select>
         </div>
 
+        <!-- Valg af salgstype-->
         <div class="form-group">
           <label for="type">Forestillingstype: *</label>
-          <select id="type">
-            <option value="">Vælg type...</option>
-            <option value="Teater">Teater</option>
-            <option value="Musical">Musical</option>
-            <option value="Børneteater">Børneteater</option>
+          <select id="type" [(ngModel)]="salgsType">
+            <option [ngValue]="-1" disabled>Vælg Forestillingstype...</option>
+            <option [ngValue]="0">Offentligt</option>
+            <option [ngValue]="1">Inviteret</option>
           </select>
         </div>
 
-        <div class="form-group">
+        <!-- Valg af billede -->
+        <div class="form-group full-width">
           <label for="image">Billede: *</label>
-          <input id="image" type="file" accept="image/*">
+          <input id="image" type="file" accept="image/*" (change)="vaelgBillede($event)">
         </div>
 
-        <div class="form-group">
-          <label for="priceA">Pris kategori A: *</label>
-          <input id="priceA" type="number" placeholder="320 kr.">
-        </div>
-
-        <div class="form-group">
-          <label for="priceB">Pris kategori B: *</label>
-          <input id="priceB" type="number" placeholder="240 kr.">
-        </div>
-
-        <div class="form-group">
-          <label for="priceC">Pris kategori C: *</label>
-          <input id="priceC" type="number" placeholder="150 kr.">
-        </div>
-
-        <div class="form-group">
-          <label for="childPrice">Pris kategori børn: *</label>
-          <input id="childPrice" type="number" placeholder="150 kr.">
-        </div>
-
+        <!-- Kort beskrivelse -->
         <div class="form-group full-width">
           <label for="shortDescription">Kort beskrivelse: *</label>
-          <input id="shortDescription" type="text" placeholder="Kort beskrivelse...">
+          <input id="shortDescription" type="text" placeholder="Kort beskrivelse..." [(ngModel)]="kortBeskrivelse">
         </div>
 
+        <!-- Beskrivelse -->
         <div class="form-group full-width">
           <label for="description">Beskrivelse: *</label>
-          <textarea id="description" rows="5" placeholder="Beskrivelse..."></textarea>
+          <textarea id="description" rows="5" placeholder="Beskrivelse..." [(ngModel)]="beskrivelse"></textarea>
         </div>
 
       </div>
     </section>
 
-    <!-- Seat map -->
+    <!-- Pladskort -->
     @if (teatersalId !== 0) {
     <section class="seat-map-section">
       <h2>Tilpas pladskort</h2>
@@ -95,7 +80,7 @@
           @for (row of storeSalRows; track row) {
             <div class="seat-row">
 
-              @for (seat of storeSalSeats; track seat.id) {
+              @for (seat of parketSeats; track seat.id) {
                 @if (seat.row === row) {
                   <button
                     type="button"
@@ -178,14 +163,12 @@
         Nulstil pladskort
       </button>
 
-
-
     </section>
     }
 
     <!-- Create button -->
     <div class="create-action">
-      <button type="button" class="create-button">
+      <button type="button" class="create-button" (click)="opretForestilling()" [disabled]="opretter">
         Opret forestilling
       </button>
     </div>

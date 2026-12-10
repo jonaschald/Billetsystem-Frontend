@@ -3,6 +3,7 @@ import { inject, Injectable, signal } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { environment } from '../../environments/environment';
 import { Forestilling } from '../models/forestilling.model';
+import { OpretForestilling } from '../models/opret-forestilling.model';
 import { Plads } from '../models/plads.model';
 
 @Injectable({
@@ -63,6 +64,11 @@ class ForestillingService {
   // Henter pladserne i den valgte teatersal
   hentPladser(teatersalId: number) {
     return this.http.get<Plads[]>(`${this.apiUrl}/teatersal/${teatersalId}/pladser`);
+  }
+
+  // Sender oplysninger om den nye forestilling til backenden
+  opretForestilling(forestilling: OpretForestilling) {
+    return this.http.post<number>(this.apiUrl, forestilling);
   }
 
   private toMessage(err: HttpErrorResponse): string {
