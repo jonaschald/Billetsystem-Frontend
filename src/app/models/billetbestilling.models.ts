@@ -2,6 +2,7 @@ import { Plads } from './plads.model';
 
 export interface Billetbestilling {
   opfoerelseId: number;
+  forestillingId: number;
   titel: string;
   dato: string;
   tid: string;

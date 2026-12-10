@@ -234,7 +234,8 @@
       <button
         type="button"
         class="cancel-button"
-        [routerLink]="['/forestilling-detaljer', opfoerelseId]"
+        [disabled]="!billetbestilling()"
+        [routerLink]="['/forestilling-detaljer', billetbestilling()?.forestillingId]"
       >
         Annuller
       </button>
