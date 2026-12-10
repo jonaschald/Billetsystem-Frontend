@@ -289,6 +289,29 @@ h3 {
   color: #31000f;
 }
 
+/* Knap til nulstilling af pladskort */
+.reset-seats-button {
+  display: block;
+  margin: 18px auto 0;
+  padding: 10px 25px;
+  background: transparent;
+  color: #f5e8d0;
+  border: 1px solid #c69b50;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.reset-seats-button:hover:not(:disabled) {
+  background: #c69b50;
+  color: #31000f;
+}
+
+.reset-seats-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 /* Create button */
 .create-action {
   display: flex;

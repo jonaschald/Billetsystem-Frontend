@@ -23,9 +23,10 @@
 
         <div class="form-group">
           <label for="hall">Sal: *</label>
-          <select id="hall">
-            <option value="">Vælg sal...</option>
-            <option value="Store Sal">Store Sal</option>
+          <select id="hall" [(ngModel)]="teatersalId" (change)="hentPladser()">
+            <option [ngValue]="0">Vælg sal...</option>
+            <option [ngValue]="1">Store Sal</option>
+            <option [ngValue]="2">Lille Sal</option>
           </select>
         </div>
 
@@ -78,98 +79,109 @@
     </section>
 
     <!-- Seat map -->
+    @if (teatersalId !== 0) {
     <section class="seat-map-section">
       <h2>Tilpas pladskort</h2>
 
-      <h3>Store Sal (420 pladser)</h3>
+      <h3>{{ teatersalId == 1 ? 'Store Sal' : 'Lille Sal' }} {{ antalPladser }} pladser </h3>
 
       <div class="theater-seat-map">
 
         <div class="stage">SCENE</div>
 
-        <!-- Store Sal -->
+        <!-- Parket -->
         <div class="seat-area">
 
           @for (row of storeSalRows; track row) {
             <div class="seat-row">
 
-              @for (seat of storeSalSeats.filter(s => s.row === row); track seat.id) {
-                <button
-                  type="button"
-                  class="seat"
-                  [class.category-a]="seat.category === 'A'"
-                  [class.category-b]="seat.category === 'B'"
-                  [class.category-c]="seat.category === 'C'"
-                  [class.selected]="seat.selected"
-                  [class.removed]="seat.removed"
-                  [disabled]="seat.removed"
-                  (click)="toggleSeat(seat)"
-                  [title]="'Række ' + seat.row + ', plads ' + seat.number"
-                >
+              @for (seat of storeSalSeats; track seat.id) {
+                @if (seat.row === row) {
+                  <button
+                    type="button"
+                    class="seat"
+                    [class.category-a]="seat.category === 'A'"
+                    [class.category-b]="seat.category === 'B'"
+                    [class.category-c]="seat.category === 'C'"
+                    [class.selected]="seat.selected"
+                    [class.removed]="seat.removed"
+                    [disabled]="seat.removed"
+                    (click)="toggleSeat(seat)"
+                    [title]="'Række ' + seat.row + ', plads ' + seat.number"
+                  >
                   @if (seat.removed) {
                     ×
                   } @else {
                     {{ seat.category }}
                   }
                 </button>
+                }
               }
-
               <span class="row-label">{{ row }}</span>
             </div>
           }
 
         </div>
 
+        <!-- Viser kun balkonen, hvis salen har en balkon -->
+        @if (balconySeats.length > 0) {
         <div class="balcony-label">BALKON</div>
 
-        <!-- Balkon -->
         <div class="seat-area balcony-area">
 
           @for (row of balconyRows; track row) {
             <div class="seat-row">
 
-              @for (seat of balconySeats.filter(s => s.row === row); track seat.id) {
-                <button
-                  type="button"
-                  class="seat"
-                  [class.category-a]="seat.category === 'A'"
-                  [class.category-b]="seat.category === 'B'"
-                  [class.category-c]="seat.category === 'C'"
-                  [class.selected]="seat.selected"
-                  [class.removed]="seat.removed"
-                  [disabled]="seat.removed"
-                  (click)="toggleSeat(seat)"
-                  [title]="'Række ' + seat.row + ', plads ' + seat.number"
-                >
-                  @if (seat.removed) {
-                    ×
-                  } @else {
-                    {{ seat.category }}
-                  }
-                </button>
+              @for (seat of balconySeats; track seat.id) {
+                @if (seat.row === row) {
+                  <button
+                    type="button"
+                    class="seat"
+                    [class.category-a]="seat.category === 'A'"
+                    [class.category-b]="seat.category === 'B'"
+                    [class.category-c]="seat.category === 'C'"
+                    [class.selected]="seat.selected"
+                    [class.removed]="seat.removed"
+                    [disabled]="seat.removed"
+                    (click)="toggleSeat(seat)"
+                    [title]="'Række ' + seat.row + ', plads ' + seat.number"
+                  >
+                    @if (seat.removed) {
+                      ×
+                    } @else {
+                      {{ seat.category }}
+                    }
+                  </button>
+                }
               }
-
               <span class="row-label">{{ row }}</span>
             </div>
           }
-
         </div>
-
+        }
       </div>
 
-      <p class="selected-count">
-        Valgte pladser: {{ selectedSeatsCount }}
-      </p>
+      <!-- Antal aktive pladser -->
+      <p class="selected-count"> Aktive pladser: {{ selectedSeatsCount }} </p>
 
-      <button
-        type="button"
-        class="remove-seats-button"
-        (click)="removeSelectedSeats()"
-      >
+      <!-- Antal valgte pladser -->
+      <p class="selected-count"> Valgte pladser: {{ selectedSeatsCount }} </p>
+
+      <!-- Fjerner de valgte pladser knap -->
+      <button type="button" class="remove-seats-button" (click)="removeSelectedSeats()">
         Fjern pladser
       </button>
 
+      <!-- Nulstiller pladskortet knap -->
+      <button type="button" class="reset-seats-button" (click)="resetSeats()"
+        [disabled]="availableSeatsCount === antalPladser && selectedSeatsCount === 0">
+        Nulstil pladskort
+      </button>
+
+
+
     </section>
+    }
 
     <!-- Create button -->
     <div class="create-action">
@@ -177,6 +189,5 @@
         Opret forestilling
       </button>
     </div>
-
   </main>
 </div>

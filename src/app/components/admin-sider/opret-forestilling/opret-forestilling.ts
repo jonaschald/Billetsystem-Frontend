@@ -1,89 +1,98 @@
-import { Component, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
+import { FormsModule } from '@angular/forms';
+import ForestillingService from '../../../services/forestilling-service';
 
 // Beskriver en plads i teatersalen
 interface Seat {
-  id: string;
+  id: number;
   row: string;
   number: number;
   category: 'A' | 'B' | 'C';
   selected: boolean;
   removed: boolean;
   area: 'store-sal' | 'balkon';
+  begraensetUdsigt: boolean;
 }
 
 @Component({
   selector: 'app-opret-forestilling',
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink, FormsModule],
   templateUrl: './opret-forestilling.html',
   styleUrl: './opret-forestilling.css',
 })
 export class OpretForestilling {
   private router = inject(Router);
+  private forestillingService = inject(ForestillingService);
+  private changeDetectorRef = inject(ChangeDetectorRef);
 
+  teatersalId = 0;
   storeSalSeats: Seat[] = [];
   balconySeats: Seat[] = [];
-
-  constructor() {
-    this.createSeats();
-  }
 
   // Logger brugeren ud og navigerer til login-siden
   logUd(): void {
     this.router.navigate(['/login']);
   }
 
-  // Opretter pladserne i Store Sal og på balkonen
-  createSeats(): void {
+  // Henter pladserne i den valgte teatersal
+  hentPladser(): void {
     this.storeSalSeats = [];
     this.balconySeats = [];
 
-    // Store Sal
-    for (let row = 1; row <= 16; row++) {
-      for (let number = 1; number <= 21; number++) {
-        let category: 'A' | 'B' | 'C' = 'B';
+    if (this.teatersalId === 0) return;
 
-        if (row >= 5 && row <= 12) {
-          category = 'A';
+    this.forestillingService.hentPladser(this.teatersalId).subscribe({
+      next: (pladser) => {
+        for (const plads of pladser) {
+          const seat: Seat = {
+            id: plads.id,
+            row: plads.raekke,
+            number: plads.pladsNummer,
+            category: plads.kategori as 'A' | 'B' | 'C',
+            selected: false,
+            removed: false,
+            area: plads.omraade === 'Parket' ? 'store-sal' : 'balkon',
+            begraensetUdsigt: plads.begraensetUdsigt,
+          };
+
+          if (plads.omraade === 'Parket') {
+            this.storeSalSeats.push(seat);
+          } else if (plads.omraade === 'Balkon') {
+            this.balconySeats.push(seat);
+          }
         }
 
-        this.storeSalSeats.push({
-          id: `R${row}-${number}`,
-          row: `R${row}`,
-          number,
-          category,
-          selected: false,
-          removed: false,
-          area: 'store-sal',
-        });
-      }
-    }
+        // Sorterer pladserne efter række og pladsnummer
+        this.storeSalSeats.sort(
+          (a, b) => Number(a.row.slice(1)) - Number(b.row.slice(1)) || a.number - b.number,
+        );
 
-    // Balkon
-    for (let row = 1; row <= 8; row++) {
-      for (let number = 1; number <= 11; number++) {
-        const category: 'A' | 'B' | 'C' = row === 1 ? 'B' : 'C';
+        this.balconySeats.sort(
+          (a, b) => Number(a.row.slice(1)) - Number(b.row.slice(1)) || a.number - b.number,
+        );
 
-        this.balconySeats.push({
-          id: `B${row}-${number}`,
-          row: `B${row}`,
-          number,
-          category,
-          selected: false,
-          removed: false,
-          area: 'balkon',
-        });
-      }
-    }
+        // Opdatere visningen, når pladserne er hentet
+        this.changeDetectorRef.detectChanges();
+      },
+      error: (error) => {
+        console.log('Kunne ikke hente pladser', error);
+      },
+    });
   }
 
-  // Viser hver række én gang
+  // Viser det samlede antal pladser i den valgte teatersal
+  get antalPladser(): number {
+    return this.storeSalSeats.length + this.balconySeats.length;
+  }
+
+  // Viser hver række 1 gang
   get storeSalRows(): string[] {
     return [...new Set(this.storeSalSeats.map((seat) => seat.row))];
   }
 
-  // Viser hver balkonrække én gang
+  // Viser hver balkonrække 1 gang
   get balconyRows(): string[] {
     return [...new Set(this.balconySeats.map((seat) => seat.row))];
   }
@@ -115,5 +124,15 @@ export class OpretForestilling {
   // Viser antal aktive pladser
   get availableSeatsCount(): number {
     return [...this.storeSalSeats, ...this.balconySeats].filter((seat) => !seat.removed).length;
+  }
+
+  // Nulstiller pladskortet, så alle pladser igen er aktive
+  resetSeats(): void {
+    const allSeats = [...this.storeSalSeats, ...this.balconySeats];
+
+    allSeats.forEach((seat) => {
+      seat.removed = false;
+      seat.selected = false;
+    });
   }
 }

@@ -3,9 +3,10 @@ import { inject, Injectable, signal } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { environment } from '../../environments/environment';
 import { Forestilling } from '../models/forestilling.model';
+import { Plads } from '../models/plads.model';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 class ForestillingService {
   private readonly apiUrl = `${environment.apiUrl}/Forestillinger`;
@@ -55,8 +56,13 @@ class ForestillingService {
       error: (err: HttpErrorResponse) => {
         this.error.set(this.toMessage(err));
         this.loading.set(false);
-      }
+      },
     });
+  }
+
+  // Henter pladserne i den valgte teatersal
+  hentPladser(teatersalId: number) {
+    return this.http.get<Plads[]>(`${this.apiUrl}/teatersal/${teatersalId}/pladser`);
   }
 
   private toMessage(err: HttpErrorResponse): string {
