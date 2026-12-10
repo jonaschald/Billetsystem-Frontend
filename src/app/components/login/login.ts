@@ -48,6 +48,8 @@ export class LoginComponent {
 
         if (result.rolle == "Administrator") {
           this.goToAdmin();
+        } else if (result.rolle == 'BilletKontrollør') {
+          this.goToBilletkontrollor();
         } else {
           this.router.navigate(['/forestillinger']);
         }
