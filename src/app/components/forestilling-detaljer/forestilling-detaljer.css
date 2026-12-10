@@ -138,7 +138,7 @@
 .opfoerelser-table th {
   background: #c69b50;
   color: #23000c;
-  font-size: 20px;
+  font-size: 25px;
   font-weight: 600;
   padding: 12px;
   text-align: center;
@@ -151,6 +151,15 @@
   height: 48px;
   padding: 5px 12px;
   border: 1px solid #d4ad69;
+  font-size: 20px;
+}
+
+.opfoerelser-table tbodyz tr:nth-child(odd) {
+  background-color: #f5e8d0;
+}
+
+.opfoerelser-table tbody tr:nth-child(even) {
+  background-color: #e6d3b3;
 }
 
 /* Bredde og tekststørrelse for første tabelkolonne */
@@ -158,7 +167,6 @@
 .opfoerelser-table th:first-child,
 .opfoerelser-table td:first-child {
   width: 35%;
-  font-size: 20px;
 }
 
 /* Bredde og tekststørrelse for anden tabelkolonne */
@@ -166,7 +174,6 @@
 .opfoerelser-table th:nth-child(2),
 .opfoerelser-table td:nth-child(2) {
   width: 35%;
-  font-size: 20px;
 }
 
 /* Bredde og justering af sidste tabelkolonne */
