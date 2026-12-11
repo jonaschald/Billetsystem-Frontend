@@ -29,6 +29,7 @@ class ForestillingService {
   loadAll(): void {
     this.loading.set(true);
     this.error.set(null);
+    this.forestillinger.set([]);
 
     this.http.get<Forestilling[]>(this.apiUrl).subscribe({
       next: (data) => {
@@ -36,6 +37,24 @@ class ForestillingService {
         this.loading.set(false);
       },
 
+      error: (err: HttpErrorResponse) => {
+        this.error.set(this.toMessage(err));
+        this.loading.set(false);
+      },
+    });
+  }
+
+  // Henter både offentlige og inviterede forestillinger
+  loadAlleForestillinger(): void {
+    this.loading.set(true);
+    this.error.set(null);
+    this.forestillinger.set([]);
+
+    this.http.get<Forestilling[]>(`${this.apiUrl}/alle`).subscribe({
+      next: (data) => {
+        this.forestillinger.set(data);
+        this.loading.set(false);
+      },
       error: (err: HttpErrorResponse) => {
         this.error.set(this.toMessage(err));
         this.loading.set(false);

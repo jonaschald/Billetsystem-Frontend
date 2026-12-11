@@ -23,23 +23,13 @@ export class Billetkontrollor implements OnInit {
   // Henter eventuelle fejl
   readonly error = this.forestillingService.readonlyError;
 
-  // Henter forestillinger, når siden åbnes
+  // Henter offentlige og inviterede forestillinger
   ngOnInit(): void {
-    this.forestillingService.loadAll();
+    this.forestillingService.loadAlleForestillinger();
   }
 
-  // Logger brugeren ud
+  // Logger brugeren ud og navigerer til login-siden
   logUd(): void {
     this.router.navigate(['/login']);
-  }
-
-  // Navigerer til den valgte forestillings detaljer
-  gaaTilDetaljer(id: number): void {
-    this.router.navigate(['/billetkontrollor-detaljer', id]);
-  }
-
-  // Udskriver oversigten over forestillinger
-  udskrivOversigt(): void {
-    window.print();
   }
 }
