@@ -91,17 +91,17 @@ h3 {
 }
 
 h1 {
-  font-size: 29px;
+  font-size: 30px;
   margin: 0 0 25px;
 }
 
 h2 {
-  font-size: 23px;
+  font-size: 30px;
   margin: 0 0 22px;
 }
 
 h3 {
-  font-size: 17px;
+  font-size: 25px;
   text-align: center;
   margin: 20px 0;
 }
@@ -168,126 +168,181 @@ h3 {
   min-height: 120px;
 }
 
-/* Seat map section */
+/* Valg af billede */
+
+.billede-felt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.billede-felt input {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Fjern billede knap */
+.fjern-billede-button {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid #d4ad69;
+  border-radius: 5px;
+  color: #f1cf86;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.fjern-billede-button:hover {
+  background: #c69b50;
+  color: #23000c;
+}
+
+
+/* Pladskort */
 .theater-seat-map {
-  width: min(100%, 620px);
+  width: min(100%, 750px);
   margin: 20px auto;
-  padding: 20px 12px;
+  padding: 12px;
   box-sizing: border-box;
-  background: rgba(35, 0, 12, 0.96);
-  border: 1px solid #c69b50;
-  border-radius: 8px;
+  background: #f5e8d0;
+  border: 1px solid #d4ad69;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
-}
-
-/* Stage */
-.stage {
-  width: 40%;
-  padding: 6px;
-  background: #c69b50;
-  color: #31000f;
   text-align: center;
-  font-size: 10px;
-  font-weight: bold;
-  border-radius: 3px;
-  margin-bottom: 8px;
 }
 
-/* Seat rows */
+.theater-seat-map h3 {
+  font-size: 20px;
+  margin: 0 0 12px;
+  color: #23000c;
+}
+
+/* Scene */
+.stage {
+  width: 45%;
+  height: 25px;
+  margin: 0 auto 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #23000c;
+  color: #f1cf86;
+  font-size: 15px;
+  font-weight: bold;
+  border: 1px solid #d4ad69;
+  border-radius: 3px;
+}
+
+/* Pladskortets rækker */
 .seat-area {
   width: 100%;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   gap: 5px;
+  min-height: 300px;
+  padding: 10px 5px;
+  overflow-x: auto;
+  background: #f5e8d0;
 }
 
 .seat-row {
   display: flex;
-  align-items: center;
   justify-content: center;
+  align-items: center;
   gap: 4px;
-  min-height: 18px;
+  min-width: 600px;
 }
 
+/* Rækkenumre */
 .row-label {
-  width: 25px;
-  margin-left: 5px;
-  color: #f1cf86;
-  font-size: 9px;
-  text-align: right;
+  width: 20px;
+  font-size: 15px;
+  color: #23000c;
   flex-shrink: 0;
+  text-align: center;
+  margin-right: 10px;
 }
 
-/* Individual seats */
+/* De enkelte pladser */
 .seat {
-  width: 17px;
-  height: 17px;
-  min-width: 17px;
+  width: 25px;
+  height: 25px;
+  min-width: 25px;
+  min-height: 25px;
   padding: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  border: none;
   border-radius: 50%;
-  border: 1px solid rgba(241, 207, 134, 0.5);
-  font-size: 9px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: transform 0.15s ease;
-}
-
-.seat:hover:not(:disabled) {
-  transform: scale(1.2);
-}
-
-/* Seat categories */
-.seat.category-a {
-  background: #e94b52;
   color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+/* Priskategorier */
+.seat.category-a {
+  background: #ff1744;
 }
 
 .seat.category-b {
-  background: #c69b50;
-  color: #31000f;
+  background: #ffbf00;
+  color: #222222;
 }
 
 .seat.category-c {
-  background: #21b985;
-  color: white;
+  background: #00bd70;
 }
 
-/* Selected seats */
+/* Valgte pladser */
 .seat.selected {
-  background: #6421e8 !important;
-  color: white !important;
-  border: 2px solid #f1cf86;
+  background: #23000c;
+  color: white;
+  outline: 2px solid #c69b50;
 }
 
-/* Removed seats */
+/* Fjernede pladser */
 .seat.removed {
-  background: #888888 !important;
-  color: white !important;
+  background: #999999;
+  color: white;
   cursor: not-allowed;
+}
+
+.seat:disabled {
   opacity: 1;
 }
 
-/* Balcony */
+/* Balkon overskrift */
 .balcony-label {
   width: 100%;
-  padding: 10px 0;
-  margin-top: 5px;
-  border-top: 1px dashed #c69b50;
-  color: #f1cf86;
-  text-align: center;
-  font-size: 10px;
+  margin: 25px 0 12px;
+  padding-top: 18px;
+  border-top: 2px solid #d4ad69;
+  color: #23000c;
+  font-size: 20px;
   font-weight: bold;
+  text-align: center;
 }
 
+/* Balkonens pladskort */
 .balcony-area {
-  padding-bottom: 5px;
+  min-height: auto;
+  margin-top: 10px;
+  padding: 15px 5px;
+  gap: 7px;
+  border: 1px solid #d4ad69;
+  background: #f5e8d0;
 }
+
+.balcony-area .seat-row {
+  gap: 6px;
+  min-width: 320px;
+}
+
 
 /* Selected seats count */
 .selected-count {
@@ -295,10 +350,13 @@ h3 {
   text-align: center;
   font-weight: bold;
   margin-top: 15px;
+  font-size: 20px;
 }
 
 /* Remove seats button */
 .remove-seats-button {
+  font-size: 15px;
+  font-weight: bold;
   display: block;
   margin: 18px auto 0;
   padding: 10px 25px;
@@ -317,6 +375,8 @@ h3 {
 
 /* Knap til nulstilling af pladskort */
 .reset-seats-button {
+  font-size: 15px;
+  font-weight: bold;
   display: block;
   margin: 18px auto 0;
   padding: 10px 25px;
@@ -391,19 +451,12 @@ h3 {
     padding: 12px 5px;
   }
 
+  .seat-area {
+    overflow-x: auto;
+    align-items: flex-start;
+  }
+
   .seat-row {
-    gap: 2px;
-  }
-
-  .seat {
-    width: 13px;
-    height: 13px;
-    min-width: 13px;
-    font-size: 7px;
-  }
-
-  .row-label {
-    width: 20px;
-    font-size: 8px;
+    justify-content: flex-start;
   }
 }

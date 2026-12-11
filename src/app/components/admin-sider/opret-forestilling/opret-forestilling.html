@@ -51,7 +51,28 @@
         <!-- Valg af billede -->
         <div class="form-group full-width">
           <label for="image">Billede: *</label>
-          <input id="image" type="file" accept="image/*" (change)="vaelgBillede($event)">
+
+          <div class="billede-felt">
+            <input
+              #billedeInput
+              id="image"
+              type="file"
+              accept="image/*"
+              (change)="vaelgBillede($event)"
+            >
+
+            @if (billedeUrl) {
+              <button
+                type="button"
+                class="fjern-billede-button"
+                (click)="fjernBillede(billedeInput)"
+                title="Fjern billede"
+                aria-label="Fjern billede"
+              >
+                ×
+              </button>
+            }
+          </div>
         </div>
 
         <!-- Kort beskrivelse -->
@@ -74,9 +95,8 @@
     <section class="seat-map-section">
       <h2>Tilpas pladskort</h2>
 
-      <h3>{{ teatersalId == 1 ? 'Store Sal' : 'Lille Sal' }} {{ antalPladser }} pladser </h3>
-
       <div class="theater-seat-map">
+        <h3>{{ teatersalId == 1 ? 'Store Sal' : 'Lille Sal' }} {{ antalPladser }} pladser </h3>
 
         <div class="stage">SCENE</div>
 
@@ -85,6 +105,7 @@
 
           @for (row of storeSalRows; track row) {
             <div class="seat-row">
+              <span class="row-label">{{ row }}</span>
 
               @for (seat of parketSeats; track seat.id) {
                 @if (seat.row === row) {
@@ -94,21 +115,12 @@
                     [class.category-a]="seat.category === 'A'"
                     [class.category-b]="seat.category === 'B'"
                     [class.category-c]="seat.category === 'C'"
-                    [class.selected]="seat.selected"
-                    [class.removed]="seat.removed"
-                    [disabled]="seat.removed"
-                    (click)="toggleSeat(seat)"
                     [title]="'Række ' + seat.row + ', plads ' + seat.number"
                   >
-                  @if (seat.removed) {
-                    ×
-                  } @else {
                     {{ seat.category }}
-                  }
                 </button>
                 }
               }
-              <span class="row-label">{{ row }}</span>
             </div>
           }
 
@@ -122,6 +134,7 @@
 
           @for (row of balconyRows; track row) {
             <div class="seat-row">
+              <span class="row-label">{{ row }}</span>
 
               @for (seat of balconySeats; track seat.id) {
                 @if (seat.row === row) {
@@ -131,44 +144,17 @@
                     [class.category-a]="seat.category === 'A'"
                     [class.category-b]="seat.category === 'B'"
                     [class.category-c]="seat.category === 'C'"
-                    [class.selected]="seat.selected"
-                    [class.removed]="seat.removed"
-                    [disabled]="seat.removed"
-                    (click)="toggleSeat(seat)"
                     [title]="'Række ' + seat.row + ', plads ' + seat.number"
                   >
-                    @if (seat.removed) {
-                      ×
-                    } @else {
-                      {{ seat.category }}
-                    }
+                    {{ seat.category }}
                   </button>
                 }
               }
-              <span class="row-label">{{ row }}</span>
             </div>
           }
         </div>
         }
       </div>
-
-      <!-- Antal aktive pladser -->
-      <p class="selected-count"> Aktive pladser: {{ availableSeatsCount }} </p>
-
-      <!-- Antal valgte pladser -->
-      <p class="selected-count"> Valgte pladser: {{ selectedSeatsCount }} </p>
-
-      <!-- Fjerner de valgte pladser knap -->
-      <button type="button" class="remove-seats-button" (click)="removeSelectedSeats()">
-        Fjern pladser
-      </button>
-
-      <!-- Nulstiller pladskortet knap -->
-      <button type="button" class="reset-seats-button" (click)="resetSeats()"
-        [disabled]="availableSeatsCount === antalPladser && selectedSeatsCount === 0">
-        Nulstil pladskort
-      </button>
-
     </section>
     }
 

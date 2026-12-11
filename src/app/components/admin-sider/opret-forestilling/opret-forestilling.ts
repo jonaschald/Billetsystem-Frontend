@@ -10,8 +10,6 @@ interface Seat {
   row: string;
   number: number;
   category: 'A' | 'B' | 'C';
-  selected: boolean;
-  removed: boolean;
   area: 'store-sal' | 'balkon';
   begraensetUdsigt: boolean;
 }
@@ -23,7 +21,6 @@ interface Seat {
   templateUrl: './opret-forestilling.html',
   styleUrl: './opret-forestilling.css',
 })
-
 export class OpretForestilling {
   private router = inject(Router);
   private forestillingService = inject(ForestillingService);
@@ -64,8 +61,6 @@ export class OpretForestilling {
             row: plads.raekke,
             number: plads.pladsNummer,
             category: plads.kategori as 'A' | 'B' | 'C',
-            selected: false,
-            removed: false,
             area: plads.omraade === 'Parket' ? 'store-sal' : 'balkon',
             begraensetUdsigt: plads.begraensetUdsigt,
           };
@@ -110,61 +105,29 @@ export class OpretForestilling {
     return [...new Set(this.balconySeats.map((seat) => seat.row))];
   }
 
-  // Vælger eller fravælger en plads
-  toggleSeat(seat: Seat): void {
-    if (seat.removed) return;
-
-    seat.selected = !seat.selected;
-  }
-
-  // Fjerner de valgte pladser fra kortet
-  removeSelectedSeats(): void {
-    const allSeats = [...this.parketSeats, ...this.balconySeats];
-
-    allSeats.forEach((seat) => {
-      if (seat.selected) {
-        seat.removed = true;
-        seat.selected = false;
-      }
-    });
-  }
-
-  // Viser antal valgte pladser
-  get selectedSeatsCount(): number {
-    return [...this.parketSeats, ...this.balconySeats].filter((seat) => seat.selected).length;
-  }
-
-  // Viser antal aktive pladser
-  get availableSeatsCount(): number {
-    return [...this.parketSeats, ...this.balconySeats].filter((seat) => !seat.removed).length;
-  }
-
-  // Nulstiller pladskortet, så alle pladser igen er aktive
-  resetSeats(): void {
-    const allSeats = [...this.parketSeats, ...this.balconySeats];
-
-    allSeats.forEach((seat) => {
-      seat.removed = false;
-      seat.selected = false;
-    });
-  }
-
   // Gemmer billedets filnavn som en billedsti
   vaelgBillede(event: Event): void {
     const input = event.target as HTMLInputElement;
     const billede = input.files?.[0];
 
-    if(billede) {
+    if (billede) {
       this.billedeUrl = '/images/' + billede.name;
     } else {
       this.billedeUrl = '';
     }
   }
 
+  // Fjerner det valgte billede og nulstiller billedfeltet
+  fjernBillede(input: HTMLInputElement): void {
+    this.billedeUrl = '';
+    input.value = '';
+  }
+
   // Opretter en ny forestilling
   opretForestilling(): void {
     // Kontrollere at de obligatoriske felter er udfyldt
-    if(!this.titel.trim() ||
+    if (
+      !this.titel.trim() ||
       this.teatersalId === 0 ||
       this.salgsType === -1 ||
       !this.kortBeskrivelse.trim() ||
@@ -182,7 +145,7 @@ export class OpretForestilling {
       kortBeskrivelse: this.kortBeskrivelse,
       beskrivelse: this.beskrivelse,
       salgsType: this.salgsType,
-      billedeUrl: this.billedeUrl
+      billedeUrl: this.billedeUrl,
     };
 
     this.opretter = true;
@@ -190,7 +153,7 @@ export class OpretForestilling {
     // Sender forestilling til backenden
     this.forestillingService.opretForestilling(forestilling).subscribe({
       next: (id) => {
-        alert ('Forestillingen er blevet oprettet');
+        alert('Forestillingen er blevet oprettet');
         this.opretter = false;
 
         this.changeDetectorRef.detectChanges();
@@ -200,8 +163,7 @@ export class OpretForestilling {
         this.opretter = false;
 
         this.changeDetectorRef.detectChanges();
-      }
+      },
     });
   }
-
 }
