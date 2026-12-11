@@ -1,39 +1,40 @@
-
-<div class="login-page">
+<div class="login-side">
   <div class="login-panel">
 
-    <!-- Loginformular -->
-    <div class="login-form">
+    <!-- Login formular -->
+    <div class="login-formular">
 
       <!-- Sidens overskrift -->
       <h1>Login</h1>
 
       <!-- Inputfelt til brugernavn eller e-mail -->
-      <div class="form-group">
-        <label for="username">Username or e-mail</label>
+      <div class="login-formular-gruppe">
+        <label for="brugernavn">Brugernavn eller e-mail</label>
         <input
-          id="username"
+          id="brugernavn"
           type="text"
-          placeholder="Enter username or e-mail"
-          [(ngModel)]="username"
+          placeholder="Indtast brugernavn eller e-mail"
+          [(ngModel)]="brugernavn"
+          (keyup.enter)="login()"
         />
       </div>
 
       <!-- Inputfelt til adgangskode -->
-      <div class="form-group">
-        <label for="password">Password</label>
+      <div class="login-formular-gruppe">
+        <label for="kodeord">Kodeord</label>
         <input
-          id="password"
+          id="kodeord"
           type="password"
-          placeholder="Enter password"
-          [(ngModel)]="password"
+          placeholder="Indtast kodeord"
+          [(ngModel)]="kodeord"
+          (keyup.enter)="login()"
         />
       </div>
 
-      <h3 [hidden]="!failedLogin()">Brugernavn/email eller kodeord var forkert</h3>
+      <h3 [hidden]="!fejletLogin()">Brugernavn eller email eller kodeord er forkert. Prøv igen.</h3>
 
       <!-- Knap til at logge ind -->
-      <button class="login-button" type="button" (click)="login()">
+      <button class="login-knap" type="button" (click)="login()">
         Login
       </button>
 
@@ -54,6 +55,7 @@
 
       </div>
       -->
+
     </div>
   </div>
 </div>

@@ -23,10 +23,10 @@ export class LoginComponent {
   constructor(private router: Router) {}
 
   // Signal til at vise fejl ved forkert login
-  readonly failedLogin = signal<boolean>(false);
+  readonly fejletLogin = signal<boolean>(false);
 
-  username = '';
-  password = '';
+  brugernavn = '';
+  kodeord = '';
 
   // Navigerer til administratorsiden
   goToAdmin() {
@@ -40,7 +40,7 @@ export class LoginComponent {
 
   // Prøver at logge brugeren ind
   login() {
-    this.LoginService.login(this.username, this.password).subscribe({
+    this.LoginService.login(this.brugernavn, this.kodeord).subscribe({
       next: result => {
         localStorage.setItem('token', result.token);
         localStorage.setItem('navn', result.navn);
@@ -55,7 +55,7 @@ export class LoginComponent {
         }
       },
       error: error => {
-        this.failedLogin.set(true);
+        this.fejletLogin.set(true);
         console.log("Login failed", error);
       }
     });

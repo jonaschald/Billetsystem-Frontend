@@ -83,21 +83,21 @@
 }
 
 /* Formular */
-.form-group {
+.login-formular-gruppe {
   display: flex;
   flex-direction: column;
   gap: 8px;
   margin-bottom: 20px;
 }
 
-.form-group label {
+.login-formular-gruppe label {
   color: #f5e8d0;
   font-size: 14px;
   font-weight: bold;
 }
 
-.form-group input,
-.form-group select {
+.login-formular-gruppe input,
+.login-formular-gruppe select {
   width: 100%;
   box-sizing: border-box;
   padding: 12px;
@@ -109,8 +109,8 @@
   font-size: 14px;
 }
 
-.form-group input:focus,
-.form-group select:focus {
+.login-formular-gruppe input:focus,
+.login-formular-gruppe select:focus {
   outline: 2px solid #d4ad69;
   border-color: #d4ad69;
 }

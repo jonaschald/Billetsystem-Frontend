@@ -1,4 +1,3 @@
-
 /* Sørger for, at komponenten fylder hele skærmens højde */
 :host {
   display: block;
@@ -11,7 +10,7 @@
 }
 
 /* Hovedside med teatrets baggrundsbillede */
-.login-page {
+.login-side {
   min-height: 100vh;
   width: 100%;
   background-image: url('/theater-background.png');
@@ -48,14 +47,14 @@
 }
 
 /* Loginformularens placering og bredde */
-.login-form {
+.login-formular {
   width: 100%;
   max-width: 420px;
   margin: 65px auto 0;
 }
 
 /* Overskrift på loginformularen */
-.login-form h1 {
+.login-formular h1 {
   text-align: center;
   color: #f1cf86;
   font-size: 50px;
@@ -63,7 +62,7 @@
 }
 
 /* Tekst til forkert login oplysninger */
-.login-form h3 {
+.login-formular h3 {
   text-align: center;
   color: #ff1744;
   font-size: 20px;
@@ -71,12 +70,12 @@
 }
 
 /* Afstand mellem formularens felter */
-.form-group {
+.login-formular-gruppe {
   margin-bottom: 22px;
 }
 
 /* Styling af felternes etiketter */
-.form-group label {
+.login-formular-gruppe label {
   display: block;
   color: #fff;
   font-size: 18px;
@@ -85,7 +84,7 @@
 }
 
 /* Styling af inputfelterne */
-.form-group input {
+.login-formular-gruppe input {
   width: 100%;
   height: 44px;
   padding: 10px 14px;
@@ -98,14 +97,14 @@
 }
 
 /* Fremhæver inputfeltet, når brugeren vælger det */
-.form-group input:focus {
+.login-formular-gruppe input:focus {
   border-color: #f5d58e;
   box-shadow: 0 0 0 3px rgba(218, 173, 91, 0.2);
 }
 
 /* Fælles styling for knapperne */
-.login-button,
-.role-buttons button {
+.login-knap,
+.rolle-knapper button {
   cursor: pointer;
   font-weight: 600;
   border-radius: 25px;
@@ -113,7 +112,7 @@
 }
 
 /* Login-knappens udseende og placering */
-.login-button {
+.login-knap {
   display: block;
   width: 155px;
   height: 46px;
@@ -126,19 +125,19 @@
 }
 
 /* Ændrer login-knappens baggrund ved mouseover */
-.login-button:hover {
+.login-knap:hover {
   background: #e1bd78;
 }
 
-/* Placering af knapperne til valg af brugerrolle */
-.role-buttons {
+/* Placering af knapperne til valg af brugerrolle (midlertidige knapper) */
+.rolle-knapper {
   display: flex;
   justify-content: center;
   gap: 25px;
 }
 
-/* Styling af knapperne til valg af brugerrolle */
-.role-buttons button {
+/* Styling af knapperne til valg af brugerrolle (midlertidige knapper) */
+.rolle-knapper button {
   width: 165px;
   min-height: 42px;
   border: 1px solid #d4ad69;
@@ -147,8 +146,8 @@
   font-size: 15px;
 }
 
-/* Ændrer knappernes udseende ved mouseover */
-.role-buttons button:hover {
+/* Ændrer knappernes udseende ved mouseover (midlertidige knapper) */
+.rolle-knapper button:hover {
   background: #c69b50;
   color: #26000c;
 }
