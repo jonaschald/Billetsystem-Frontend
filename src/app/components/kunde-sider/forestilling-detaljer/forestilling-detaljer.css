@@ -154,7 +154,7 @@
   font-size: 20px;
 }
 
-.opfoerelser-table tbodyz tr:nth-child(odd) {
+.opfoerelser-table tbody tr:nth-child(odd) {
   background-color: #f5e8d0;
 }
 

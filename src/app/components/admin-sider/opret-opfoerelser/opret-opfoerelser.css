@@ -1,4 +1,3 @@
-
 /* Sidens overordnede layout */
 .admin-container {
   min-height: 100vh;
@@ -9,13 +8,31 @@
   box-sizing: border-box;
 }
 
+/* Teatrets logo */
+.teater-logo {
+  width: 120px;
+  height: 85px;
+  overflow: hidden;
+  background: #23000c;
+  border: 2px solid #d4ad69;
+  border-radius: 5px;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+.teater-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
 /* Navigation */
 .admin-nav {
-  min-height: 65px;
+  min-height: 115px;
   display: flex;
   align-items: center;
   gap: 35px;
-  padding: 0 5%;
+  padding: 10px 5%;
   background: rgba(35, 0, 12, 0.97);
   border-bottom: 2px solid #c69b50;
 }
@@ -23,7 +40,7 @@
 .admin-nav a {
   color: #f5e8d0;
   text-decoration: none;
-  font-size: 15px;
+  font-size: 20px;
   cursor: pointer;
 }
 
@@ -33,6 +50,7 @@
 }
 
 .admin-nav button {
+  font-size: 18px;
   margin-left: auto;
   padding: 10px 25px;
   background: transparent;
@@ -73,12 +91,12 @@
 }
 
 .admin-content h1 {
-  font-size: 29px;
+  font-size: 40px;
   margin: 0 0 25px;
 }
 
 .admin-content h2 {
-  font-size: 23px;
+  font-size: 30px;
   margin: 0 0 22px;
 }
 
@@ -92,7 +110,7 @@
 
 .form-group label {
   color: #f5e8d0;
-  font-size: 14px;
+  font-size: 20px;
   font-weight: bold;
 }
 
@@ -106,7 +124,19 @@
   border: 1px solid #c69b50;
   border-radius: 6px;
   font-family: Arial, sans-serif;
-  font-size: 14px;
+  font-size: 18px;
+}
+
+/* Grå tekst i tomme formularfelter */
+.form-group select:has(option:checked:disabled),
+.form-group input[type="date"]:invalid,
+.form-group input[type="time"]:invalid {
+  color: #887b70;
+}
+
+/* Tekstfarve på dropdown-menuens valgmuligheder */
+.form-group select option {
+  color: #31000f;
 }
 
 .form-group input:focus,
@@ -122,6 +152,14 @@
   gap: 18px 20px;
 }
 
+/* Placering af opret-knap */
+.create-action {
+  display: flex;
+  justify-content: center;
+  margin-top: 30px;
+  margin-bottom: 30px;
+}
+
 /* Opret-knap */
 .create-button {
   min-width: 190px;
@@ -130,7 +168,7 @@
   color: #31000f;
   border: 1px solid #f1cf86;
   border-radius: 30px;
-  font-size: 16px;
+  font-size: 20px;
   font-weight: bold;
   cursor: pointer;
   transition: background 0.2s ease;
@@ -144,20 +182,56 @@
 .opfoerelse-list table {
   width: 100%;
   border-collapse: collapse;
+  background: #f5e8d0;
+  color: #23000c;
 }
 
-.opfoerelse-list th,
-.opfoerelse-list td {
-  padding: 15px;
-  text-align: left;
-  border-bottom: 1px solid #c69b50;
-}
-
+/* Tabeloverskrifter */
 .opfoerelse-list th {
-  color: #f1cf86;
-  background: rgba(35, 0, 12, 0.96);
+  background: #c69b50;
+  color: #23000c;
+  font-size: 25px;
+  font-weight: 600;
+  padding: 12px;
+  text-align: center;
+  border: 1px solid #d4ad69;
 }
 
+/* Celler med oplysninger om opførelserne */
 .opfoerelse-list td {
-  color: #f5e8d0;
+  height: 48px;
+  padding: 5px 12px;
+  border: 1px solid #d4ad69;
+  font-size: 20px;
+}
+
+/* Baggrundsfarve på ulige rækker */
+.opfoerelse-list tbody tr:nth-child(odd) {
+  background-color: #f5e8d0;
+}
+
+/* Baggrundsfarve på lige rækker */
+.opfoerelse-list tbody tr:nth-child(even) {
+  background-color: #e6d3b3;
+}
+
+/* Bredde på første kolonne */
+.opfoerelse-list th:first-child,
+.opfoerelse-list td:first-child {
+  width: 40%;
+}
+
+/* Bredde på de resterende kolonner */
+.opfoerelse-list th:nth-child(2),
+.opfoerelse-list td:nth-child(2),
+.opfoerelse-list th:nth-child(3),
+.opfoerelse-list td:nth-child(3),
+.opfoerelse-list th:nth-child(4),
+.opfoerelse-list td:nth-child(4) {
+  width: 20%;
+}
+
+/* Centrering af sidste kolonne */
+.opfoerelse-list td:last-child {
+  text-align: center;
 }
