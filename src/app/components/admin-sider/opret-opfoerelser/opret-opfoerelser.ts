@@ -24,8 +24,6 @@ export class OpretOpfoerelser implements OnInit {
   private router = inject(Router);
 
   readonly forestillinger = this.forestillingService.readonlyForestillinger;
-  readonly loading = this.forestillingService.readonlyLoading;
-  readonly error = this.forestillingService.readonlyError;
 
   valgtForestillingId: number | null = null;
   dato = '';

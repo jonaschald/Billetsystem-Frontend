@@ -85,17 +85,8 @@
 }
 
 /* Overskrifter */
-.admin-content h1,
 .admin-content h2 {
   color: #f1cf86;
-}
-
-.admin-content h1 {
-  font-size: 40px;
-  margin: 0 0 25px;
-}
-
-.admin-content h2 {
   font-size: 30px;
   margin: 0 0 22px;
 }
