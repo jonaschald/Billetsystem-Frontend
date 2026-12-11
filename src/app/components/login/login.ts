@@ -1,6 +1,6 @@
 
 import { Component, inject, signal } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { LoginService } from '../../services/login-service';
 import { FormsModule } from '@angular/forms';
 
@@ -8,14 +8,11 @@ import { FormsModule } from '@angular/forms';
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [
-    FormsModule
-  ],
+  imports: [FormsModule, RouterLink],
   templateUrl: './login.html',
   styleUrl: './login.css',
 })
 export class LoginComponent {
-
   // Inject LoginService
   private LoginService = inject(LoginService);
 
@@ -41,12 +38,12 @@ export class LoginComponent {
   // Prøver at logge brugeren ind
   login() {
     this.LoginService.login(this.brugernavn, this.kodeord).subscribe({
-      next: result => {
+      next: (result) => {
         localStorage.setItem('token', result.token);
         localStorage.setItem('navn', result.navn);
         localStorage.setItem('rolle', result.rolle);
 
-        if (result.rolle == "Administrator") {
+        if (result.rolle == 'Administrator') {
           this.goToAdmin();
         } else if (result.rolle == 'BilletKontrollør') {
           this.goToBilletkontrollor();
@@ -54,10 +51,10 @@ export class LoginComponent {
           this.router.navigate(['/forestillinger']);
         }
       },
-      error: error => {
+      error: (error) => {
         this.fejletLogin.set(true);
-        console.log("Login failed", error);
-      }
+        console.log('Login failed', error);
+      },
     });
   }
 }

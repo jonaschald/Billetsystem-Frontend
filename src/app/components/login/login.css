@@ -39,18 +39,24 @@
   padding: 22px;
 }
 
-/* Kort beskrivelse af brugerhistorien */
-.user-story {
-  margin: 0;
-  color: #f5e8d0;
-  font-size: 14px;
-}
-
 /* Loginformularens placering og bredde */
 .login-formular {
   width: 100%;
   max-width: 420px;
   margin: 65px auto 0;
+}
+
+/* Link tilbage til kundesiden */
+.login-tilbage-link {
+  color: #f1cf86;
+  text-decoration: none;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+/* Ændrer linkets farve, når musen holdes over den */
+.login-tilbage-link:hover {
+  color: #ffffff;
 }
 
 /* Overskrift på loginformularen */

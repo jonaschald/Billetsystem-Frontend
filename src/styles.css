@@ -1,1 +1,7 @@
 /* You can add global styles to this file, and also import other style files */
+
+/* Fjerner den hvide kant i kanten af skærmbilledet */
+html, body {
+  margin: 0;
+  padding: 0;
+}
