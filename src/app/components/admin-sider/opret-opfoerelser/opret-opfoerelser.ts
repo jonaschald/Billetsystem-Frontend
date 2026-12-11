@@ -1,15 +1,11 @@
-
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import ForestillingService from '../../../services/forestilling-service';
-
-interface OpfoerelseVisning {
-  forestillingTitel: string;
-  dato: string;
-  tid: string;
-  status: string;
-}
+import OpfoerelseService from '../../../services/opfoerelse-service';
+import { Forestilling } from '../../../models/forestilling.model';
+import { OpfoerelseOversigt } from '../../../models/opfoerelse-oversigt.model';
+import { OpretOpfoerelse } from '../../../models/opret-opfoerelse.model';
 
 @Component({
   selector: 'app-opret-opfoerelser',
@@ -19,21 +15,46 @@ interface OpfoerelseVisning {
   templateUrl: './opret-opfoerelser.html',
 })
 export class OpretOpfoerelser implements OnInit {
-
-  private forestillingService = inject(ForestillingService);
+  private opfoerelseService = inject(OpfoerelseService);
   private router = inject(Router);
 
-  readonly forestillinger = this.forestillingService.readonlyForestillinger;
+  readonly forestillinger = signal<Forestilling[]>([]);
+  readonly opfoerelser = signal<OpfoerelseOversigt[]>([]);
 
   valgtForestillingId: number | null = null;
   dato = '';
   tid = '';
-  status = 'Planlagt';
+  status = 0;
+  opretter = signal(false);
 
-  opfoerelser: OpfoerelseVisning[] = [];
-
+  // Henter forestillinger og opførelser, når siden åbnes
   ngOnInit(): void {
-    this.forestillingService.loadAll();
+    this.hentForestillinger();
+    this.hentOpfoerelser();
+  }
+
+  // Henter alle forestillinger til dropdown-menuen
+  hentForestillinger(): void {
+    this.opfoerelseService.hentForestillinger().subscribe({
+      next: (data) => {
+        this.forestillinger.set(data);
+      },
+      error: () => {
+        alert('Kunne ikke hente forestillinger');
+      },
+    });
+  }
+
+  // Henter alle opførelser til tabellen
+  hentOpfoerelser(): void {
+    this.opfoerelseService.hentOpfoerelser().subscribe({
+      next: (data) => {
+        this.opfoerelser.set(data);
+      },
+      error: () => {
+        alert('Kunne ikke hente opførelser');
+      },
+    });
   }
 
   // Logger brugeren ud og navigerer til login-siden
@@ -41,37 +62,50 @@ export class OpretOpfoerelser implements OnInit {
     this.router.navigate(['/login']);
   }
 
-  // Opretter en ny opførelse i den midlertidige liste
+  // Opretter en ny opførelse i databasen
   opretOpfoerelse(): void {
-    if (
-      this.valgtForestillingId === null ||
-      !this.dato ||
-      !this.tid ||
-      !this.status
-    ) {
-      alert('Udfyld venligst alle felter.');
+    // Kontrollerer at alle obligatoriske felter er udfyldt
+    if (this.valgtForestillingId === null || !this.dato || !this.tid) {
+      alert('Udfyld venligst alle felter');
       return;
     }
 
-    const valgtForestilling = this.forestillinger().find(
-      forestilling => forestilling.id === this.valgtForestillingId
-    );
-
-    if (!valgtForestilling) {
-      alert('Vælg venligst en gyldig forestilling.');
+    if (this.opretter()) {
       return;
     }
 
-    this.opfoerelser.push({
-      forestillingTitel: valgtForestilling.titel,
+    // Samler oplysningerne fra formularen
+    const nyOpfoerelse: OpretOpfoerelse = {
+      forestillingId: this.valgtForestillingId,
       dato: this.dato,
       tid: this.tid,
       status: this.status,
-    });
+    };
 
-    this.valgtForestillingId = null;
-    this.dato = '';
-    this.tid = '';
-    this.status = 'Planlagt';
+    this.opretter.set(true);
+
+    // Sender oplysningerne til backenden
+    this.opfoerelseService.opretOpfoerelse(nyOpfoerelse).subscribe({
+      next: () => {
+        this.opretter.set(false);
+
+        // Nulstiller formularen
+        this.valgtForestillingId = null;
+        this.dato = '';
+        this.tid = '';
+        this.status = 0;
+
+        // Henter den opdaterede liste med opførelser
+        this.hentOpfoerelser();
+
+        alert('Opførelsen er blevet oprettet');
+      },
+
+      error: (fejl) => {
+        this.opretter.set(false);
+
+        alert(typeof fejl.error === 'string' ? fejl.error : 'Opførelsen kunne ikke oprettes');
+      },
+    });
   }
 }

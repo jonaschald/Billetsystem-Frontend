@@ -48,16 +48,16 @@
       <div class="form-group">
         <label for="status">Status: *</label>
         <select id="status" [(ngModel)]="status">
-          <option value="Planlagt">Planlagt</option>
-          <option value="Aflyst">Aflyst</option>
-          <option value="Gennemført">Gennemført</option>
+          <option [ngValue]="0">Åben</option>
+          <option [ngValue]="1">Lukket</option>
+          <option [ngValue]="2">Aflyst</option>
         </select>
       </div>
     </section>
 
     <!-- Knap til oprettelse af opførelse -->
     <div class="create-action">
-      <button type="button" class="create-button" (click)="opretOpfoerelse()">
+      <button type="button" class="create-button" (click)="opretOpfoerelse()" [disabled]="opretter()">
         Opret opførelse
       </button>
     </div>
@@ -77,7 +77,7 @@
         </thead>
 
         <tbody>
-          @for (opfoerelse of opfoerelser; track $index) {
+          @for (opfoerelse of opfoerelser(); track opfoerelse.id) {
             <tr>
               <td>{{ opfoerelse.forestillingTitel }}</td>
               <td>{{ opfoerelse.dato }}</td>
