@@ -14,11 +14,11 @@ export class LoginService {
   private http = inject(HttpClient);
   private apiUrl = `${environment.apiUrl}/auth/login`;
 
-  // Sender brugerens loginoplysninger til backenden
+  // Sender brugerens login oplysninger til backenden
   login(navnEllerEmail: string, kodeord: string) {
     return this.http.post<LoginResponse>(`${environment.apiUrl}/auth/login`, {
-      usernameOrEmail: navnEllerEmail,
-      password: kodeord,
+      navnEllerEmail: navnEllerEmail,
+      kodeord: kodeord,
     });
   }
 }
