@@ -1,5 +1,5 @@
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
-import { provideRouter, withInMemoryScrolling } from '@angular/router';
+import { provideRouter, withComponentInputBinding, withInMemoryScrolling } from '@angular/router';
 import { routes } from './app.routes';
 import { provideHttpClient } from '@angular/common/http';
 
@@ -10,7 +10,9 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
 
     // Tilføjer navigation og starter øverst på siden ved navigation til en ny side
-    provideRouter(routes, withInMemoryScrolling({ scrollPositionRestoration: 'top' })),
+    provideRouter(
+      routes, withComponentInputBinding(), withInMemoryScrolling({ scrollPositionRestoration: 'top' }),
+    ),
 
     // Gør det muligt at sende HTTP-forespørgsler til backenden
     provideHttpClient(),

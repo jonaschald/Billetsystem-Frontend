@@ -42,9 +42,9 @@ export class Login {
         localStorage.setItem('navn', resultat.navn);
         localStorage.setItem('rolle', resultat.rolle);
 
-        if (resultat.rolle == 'Administrator') {
+        if (resultat.rolle === 'Administrator') {
           this.gaaTilAdmin();
-        } else if (resultat.rolle == 'BilletKontrollør') {
+        } else if (resultat.rolle === 'BilletKontrollør') {
           this.gaaTilBilletkontrollor();
         } else {
           this.router.navigate(['/forestillinger']);

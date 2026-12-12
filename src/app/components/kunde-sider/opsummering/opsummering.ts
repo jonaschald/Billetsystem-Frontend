@@ -1,5 +1,5 @@
-import { Component, inject, OnInit } from '@angular/core';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { Component, computed, inject, input, OnInit } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { BestillingService } from '../../../services/bestilling-service';
 import { BestillingsData } from '../../../models/bestillings-data.model';
@@ -14,9 +14,11 @@ import { OpsummeringService } from '../../../services/opsummering-service';
   styleUrl: './opsummering.css',
 })
 export class Opsummering implements OnInit {
-  // Henter opførelsens ID fra ruten
-  private rute = inject(ActivatedRoute);
-  opfoerelseId = Number(this.rute.snapshot.paramMap.get('id'));
+  // Modtager opførelsens ID fra ruten
+  id = input.required<string>();
+
+  // Omregner opførelsens ID til et tal
+  opfoerelseId = computed(() => Number(this.id()));
 
   private opsummeringService = inject(OpsummeringService);
   opsummering = this.opsummeringService.readonlyOpsummering;
@@ -43,14 +45,14 @@ export class Opsummering implements OnInit {
 
   // Henter oplysninger om den valgte opførelse
   ngOnInit() {
-    this.opsummeringService.hentOpsummering(this.opfoerelseId);
+    this.opsummeringService.hentOpsummering(this.opfoerelseId());
   }
 
   // Opretter kundens bestilling i databasen
   bekraeftBestilling() {
     if (
       !this.bestilling ||
-      this.bestilling.opfoerelseId !== this.opfoerelseId ||
+      this.bestilling.opfoerelseId !== this.opfoerelseId() ||
       !this.kundeNavn.trim() ||
       !this.kundeEmail.trim() ||
       !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.kundeEmail) ||
@@ -62,7 +64,7 @@ export class Opsummering implements OnInit {
 
     // Oplysninger der sendes til backenden
     const data: OpretBestilling = {
-      opfoerelseId: this.opfoerelseId,
+      opfoerelseId: this.opfoerelseId(),
       kundeNavn: this.kundeNavn.trim(),
       kundeEmail: this.kundeEmail.trim(),
       kundeTelefon: this.kundeTelefon.trim() || null,

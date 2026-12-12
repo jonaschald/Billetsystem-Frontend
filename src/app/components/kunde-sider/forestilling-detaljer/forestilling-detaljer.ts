@@ -1,5 +1,5 @@
-import { Component, inject, OnInit } from '@angular/core';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { Component, inject, input, OnInit } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { DatePipe } from '@angular/common';
 import { ForestillingService } from '../../../services/forestilling-service';
 
@@ -9,21 +9,20 @@ import { ForestillingService } from '../../../services/forestilling-service';
   templateUrl: './forestilling-detaljer.html',
   styleUrl: './forestilling-detaljer.css',
 })
-
-export class ForestillingDetaljer implements OnInit
-{
+export class ForestillingDetaljer implements OnInit {
   private forestillingService = inject(ForestillingService);
-  private route = inject(ActivatedRoute);
+
+  // Modtager forestillingens ID fra ruten
+  id = input.required<string>();
 
   // Henter skrivebeskyttede signals fra servicen
   forestilling = this.forestillingService.readonlyForestillingDetaljer;
   loading = this.forestillingService.readonlyLoading;
   error = this.forestillingService.readonlyError;
 
-  ngOnInit(): void
-  {
+  ngOnInit(): void {
     // Henter ID'et på den valgte forestilling
-    const forestillingId = Number(this.route.snapshot.paramMap.get('id'));
+    const forestillingId = Number(this.id());
 
     // Henter forestillingens detaljer og tilhørende opførelser
     this.forestillingService.hentDetaljer(forestillingId);

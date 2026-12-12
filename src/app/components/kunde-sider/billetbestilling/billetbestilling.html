@@ -92,11 +92,11 @@
         <!-- Reservationens nedtælling -->
         <div
           class="reservation-timer"
-          [class.timer-udloebet]="reservationUdloebet"
+          [class.timer-udloebet]="reservationUdloebet()"
         >
 
-          @if (!reservationUdloebet) {
-            Reservation udløber om: {{ reservationstid }}
+          @if (!reservationUdloebet()) {
+            Reservation udløber om: {{ reservationstid() }}
           } @else {
             Reservationen er udløbet
           }
@@ -118,18 +118,13 @@
               række {{ plads.raekke }}, plads {{ plads.pladsNummer }}
             </p>
           }
-
         </div>
 
         <!-- Samlet pris -->
         <div class="samlet-pris">
-
           <h3>Samlet pris:</h3>
-
           <strong>{{ samletPris }} kr.</strong>
-
         </div>
-
       </div>
 
       <!-- Højre side: Teatersalens pladser -->
@@ -164,7 +159,7 @@
                     [class.kategori-c]="plads.kategori === 'C'"
                     [class.solgt-plads]="plads.solgt"
                     [class.valgt-plads]="plads.erValgt"
-                    [disabled]="plads.solgt || reservationUdloebet"
+                    [disabled]="plads.solgt || reservationUdloebet()"
                     (click)="pladsValg(plads)"
                     [title]="'Parket - Række R' + plads.raekke + ', plads ' + plads.pladsNummer"
                   >
@@ -172,13 +167,9 @@
                   </button>
 
                 }
-
               }
-
             </div>
-
           }
-
         </div>
 
         <!-- Balkon vises kun, hvis teatersalen har balkonpladser -->
@@ -191,15 +182,11 @@
           <div class="pladskort balkon-pladskort">
 
             @for (raekke of balkonRaekker; track raekke) {
-
               <div class="plads-raekke">
-
                 <span class="raekke-nummer">B{{ raekke }}</span>
 
                 @for (plads of balkonPladser; track plads.id) {
-
                   @if (plads.raekke === raekke) {
-
                     <button
                       type="button"
                       class="plads"
@@ -208,52 +195,38 @@
                       [class.kategori-c]="plads.kategori === 'C'"
                       [class.solgt-plads]="plads.solgt"
                       [class.valgt-plads]="plads.erValgt"
-                      [disabled]="plads.solgt || reservationUdloebet"
+                      [disabled]="plads.solgt || reservationUdloebet()"
                       (click)="pladsValg(plads)"
                       [title]="'Balkon - Række ' + plads.raekke + ', plads ' + plads.pladsNummer"
                     >
-                      {{ plads.pladsNummer }}
+                      {{ plads.solgt ? 'S' : plads.kategori }}
                     </button>
-
                   }
-
                 }
-
               </div>
-
             }
-
           </div>
-
         }
-
       </div>
-
     </section>
 
     <!-- Knapper nederst på siden -->
     <footer class="bestilling-knapper">
-
       <button
         type="button"
         class="annuller-knap"
         [disabled]="!billetbestilling()"
-        [routerLink]="['/forestilling-detaljer', billetbestilling()?.forestillingId]"
-      >
+        [routerLink]="['/forestilling-detaljer', billetbestilling()?.forestillingId]">
         Annuller
       </button>
 
       <button
         type="button"
         class="videre-knap"
-        [disabled]="reservationUdloebet || valgtePladser.length !== antalBilletter || antalBilletter === 0"
-        (click)="gaaTilOpsummering()"
-      >
+        [disabled]="reservationUdloebet() || valgtePladser.length !== antalBilletter || antalBilletter === 0"
+        (click)="gaaTilOpsummering()">
         Videre
       </button>
-
     </footer>
-
   </main>
-
 </div>

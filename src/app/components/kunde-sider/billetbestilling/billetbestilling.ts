@@ -1,5 +1,5 @@
-import { ChangeDetectorRef, Component, effect, inject, OnDestroy, OnInit } from '@angular/core';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { Component, computed, effect, inject, input, OnDestroy, OnInit, signal, } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
 import { BestillingService } from '../../../services/bestilling-service';
 import { BilletbestillingService } from '../../../services/billetbestilling-service';
 import { DatePipe } from '@angular/common';
@@ -12,10 +12,12 @@ import { PladskortPlads } from '../../../models/pladskort-plads.model';
   templateUrl: './billetbestilling.html',
   styleUrl: './billetbestilling.css',
 })
-export class Billetbestilling implements OnInit, OnDestroy {
-  // Henter opførelsens ID fra ruten
-  private rute = inject(ActivatedRoute);
-  opfoerelseId = Number(this.rute.snapshot.paramMap.get('id'));
+export class Billetbestilling implements OnInit, OnDestroy
+{
+  // Modtager opførelsens ID fra ruten
+  id = input.required<string>();
+  // Omregner opførelsens ID til et tal
+  opfoerelseId = computed(() => Number(this.id()));
 
   private billetbestillingService = inject(BilletbestillingService);
   billetbestilling = this.billetbestillingService.readonlyBilletbestilling;
@@ -31,11 +33,11 @@ export class Billetbestilling implements OnInit, OnDestroy {
   voksenBilletter = 2;
   boerneBilletter = 0;
 
-  reservationstidTilbage = 600;
-  reservationUdloebet = false;
+  // Reservationstiden er 10 minutter (600 sekunder)
+  reservationstidTilbage = signal(600);
+  reservationUdloebet = signal(false);
 
   private tidsInterval?: ReturnType<typeof setInterval>;
-  private changeDetector = inject(ChangeDetectorRef);
 
   private bestillingService = inject(BestillingService);
   private router = inject(Router);
@@ -55,7 +57,7 @@ export class Billetbestilling implements OnInit, OnDestroy {
     this.startReservationstimer();
 
     // Henter oplysninger om den valgte opførelse
-    this.billetbestillingService.hentBilletbestilling(this.opfoerelseId);
+    this.billetbestillingService.hentBilletbestilling(this.opfoerelseId());
   }
 
   ngOnDestroy() {
@@ -101,22 +103,22 @@ export class Billetbestilling implements OnInit, OnDestroy {
     return [...new Set(this.balkonPladser.map((plads) => plads.raekke))].sort((a, b) => a - b);
   }
 
+  // Starter reservationstimeren og tæller ned med 1 sekund ad gangen
+  // Når tiden udløber, markeres reservationen som udløbet, og timeren stoppes
   startReservationstimer() {
     this.tidsInterval = setInterval(() => {
-      if (this.reservationstidTilbage > 0) {
-        this.reservationstidTilbage--;
+      if (this.reservationstidTilbage() > 0) {
+        this.reservationstidTilbage.update((tid) => tid - 1);
       }
 
-      if (this.reservationstidTilbage === 0) {
-        this.reservationUdloebet = true;
+      if (this.reservationstidTilbage() === 0) {
+        this.reservationUdloebet.set(true);
         this.stopReservationstimer();
       }
-
-      // Opdaterer visningen af timeren hvert sekund
-      this.changeDetector.detectChanges();
     }, 1000);
   }
 
+  // Stopper reservationstimeren og nulstiller intervallet
   stopReservationstimer() {
     if (this.tidsInterval) {
       clearInterval(this.tidsInterval);
@@ -124,12 +126,13 @@ export class Billetbestilling implements OnInit, OnDestroy {
     }
   }
 
-  get reservationstid(): string {
-    const minutter = Math.floor(this.reservationstidTilbage / 60);
-    const sekunder = this.reservationstidTilbage % 60;
+  // Omregner reservationstiden fra sekunder til minutter og sekunder
+  reservationstid = computed(() => {
+    const minutter = Math.floor(this.reservationstidTilbage() / 60);
+    const sekunder = this.reservationstidTilbage() % 60;
 
     return `${minutter}:${sekunder.toString().padStart(2, '0')}`;
-  }
+  });
 
   tilfoejVoksenBillet() {
     this.voksenBilletter++;
@@ -177,7 +180,7 @@ export class Billetbestilling implements OnInit, OnDestroy {
 
   // Vælger eller fravælger en plads
   pladsValg(plads: PladskortPlads) {
-    if (plads.solgt || this.reservationUdloebet) return;
+    if (plads.solgt || this.reservationUdloebet()) return;
 
     if (plads.erValgt) {
       plads.erValgt = false;
@@ -205,7 +208,7 @@ export class Billetbestilling implements OnInit, OnDestroy {
   // Gemmer bestillingen og fortsætter til opsummeringssiden
   gaaTilOpsummering() {
     if (
-      this.reservationUdloebet ||
+      this.reservationUdloebet() ||
       this.antalBilletter === 0 ||
       this.valgtePladser.length !== this.antalBilletter
     ) {
@@ -213,7 +216,7 @@ export class Billetbestilling implements OnInit, OnDestroy {
     }
 
     this.bestillingService.gemBestilling({
-      opfoerelseId: this.opfoerelseId,
+      opfoerelseId: this.opfoerelseId(),
       voksenBilletter: this.voksenBilletter,
       boerneBilletter: this.boerneBilletter,
       valgtePladser: this.valgtePladser.map((plads) => ({
@@ -226,6 +229,6 @@ export class Billetbestilling implements OnInit, OnDestroy {
       samletPris: this.samletPris,
     });
 
-    this.router.navigate(['/opsummering', this.opfoerelseId]);
+    this.router.navigate(['/opsummering', this.opfoerelseId()]);
   }
 }
