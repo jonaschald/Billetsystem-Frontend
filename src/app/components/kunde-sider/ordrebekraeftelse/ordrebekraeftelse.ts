@@ -1,12 +1,12 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { BestillingsService, BestillingsData } from '../../../services/bestilling-service';
+import { BestillingService } from '../../../services/bestilling-service';
+import { BestillingsData } from '../../../models/bestillings-data.model';
 import { DatePipe } from '@angular/common';
 import { OpsummeringService } from '../../../services/opsummering-service';
 
 @Component({
   selector: 'app-ordrebekraeftelse',
-  standalone: true,
   imports: [RouterLink, DatePipe],
   templateUrl: './ordrebekraeftelse.html',
   styleUrl: './ordrebekraeftelse.css',
@@ -32,8 +32,10 @@ export class Ordrebekraeftelse implements OnInit {
     }
   }
 
-  constructor(private bestillingsService: BestillingsService) {
-    this.bestilling = this.bestillingsService.hentBestilling();
+  private bestillingService = inject(BestillingService);
+
+  constructor() {
+    this.bestilling = this.bestillingService.hentBestilling();
   }
 
   // Beskytter tekst mod HTML-kode

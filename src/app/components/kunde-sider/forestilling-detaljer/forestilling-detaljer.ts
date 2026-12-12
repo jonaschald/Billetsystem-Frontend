@@ -1,11 +1,10 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { DatePipe } from '@angular/common';
-import ForestillingService from '../../../services/forestilling-service';
+import { ForestillingService } from '../../../services/forestilling-service';
 
 @Component({
   selector: 'app-forestilling-detaljer',
-  standalone: true,
   imports: [RouterLink, DatePipe],
   templateUrl: './forestilling-detaljer.html',
   styleUrl: './forestilling-detaljer.css',

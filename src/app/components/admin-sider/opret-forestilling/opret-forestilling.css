@@ -88,9 +88,7 @@
 }
 
 /* Overskrifternes fælles tekstfarve */
-h1,
-h2,
-h3 {
+h1, h2, h3 {
   color: #f1cf86;
 }
 

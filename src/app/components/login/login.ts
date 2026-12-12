@@ -6,17 +6,16 @@ import { FormsModule } from '@angular/forms';
 // Definerer login-komponenten
 @Component({
   selector: 'app-login',
-  standalone: true,
   imports: [FormsModule, RouterLink],
   templateUrl: './login.html',
   styleUrl: './login.css',
 })
-export class LoginComponent {
+export class Login {
   // Giver adgang til login-servicen
-  private LoginService = inject(LoginService);
+  private loginService = inject(LoginService);
 
   // Giver adgang til navigation mellem siderne
-  constructor(private router: Router) {}
+  private router = inject(Router);
 
   // Signal til at vise fejl ved forkert login
   readonly fejletLogin = signal<boolean>(false);
@@ -37,15 +36,15 @@ export class LoginComponent {
 
   // Prøver at logge brugeren ind
   login() {
-    this.LoginService.login(this.brugernavn, this.kodeord).subscribe({
-      next: (result) => {
-        localStorage.setItem('token', result.token);
-        localStorage.setItem('navn', result.navn);
-        localStorage.setItem('rolle', result.rolle);
+    this.loginService.login(this.brugernavn, this.kodeord).subscribe({
+      next: (resultat) => {
+        localStorage.setItem('token', resultat.token);
+        localStorage.setItem('navn', resultat.navn);
+        localStorage.setItem('rolle', resultat.rolle);
 
-        if (result.rolle == 'Administrator') {
+        if (resultat.rolle == 'Administrator') {
           this.gaaTilAdmin();
-        } else if (result.rolle == 'BilletKontrollør') {
+        } else if (resultat.rolle == 'BilletKontrollør') {
           this.gaaTilBilletkontrollor();
         } else {
           this.router.navigate(['/forestillinger']);

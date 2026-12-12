@@ -1,55 +1,12 @@
 import { inject, Service, signal } from '@angular/core';
 import { environment } from '../../environments/environment';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-
-// Beskriver en valgt plads
-export interface BestiltPlads {
-  id: number;
-  raekke: number;
-  pladsNummer: number;
-  kategori: 'A' | 'B' | 'C';
-  omraade: 'Parket' | 'Balkon';
-}
-
-// Indeholder oplysninger om bestillingen
-export interface BestillingsData {
-  opfoerelseId: number;
-  voksenBilletter: number;
-  boerneBilletter: number;
-  valgtePladser: BestiltPlads[];
-  samletPris: number;
-
-  // Kundens oplysninger
-  kundeNavn?: string;
-  kundeEmail?: string;
-  kundeTelefon?: string;
-
-  // Bestillingsnummer
-  bestillingsId?: number;
-  bestillingsNummer?: string;
-}
-
-// Oplysninger der sendes til backenden
-export interface OpretBestilling{
-  opfoerelseId: number;
-  kundeNavn: string;
-  kundeEmail: string;
-  kundeTelefon: string | null;
-  voksenBilletter: number;
-  boerneBilletter: number;
-  pladsIds: number[];
-}
-
-// Oplysniner der modtages fra backenden
-export interface BestillingsSvar {
-  id: number;
-  opfoerelseId: number;
-  bestillingsDato: string;
-  totalPris: number;
-}
+import { BestillingsData } from '../models/bestillings-data.model';
+import { OpretBestilling } from '../models/opret-bestilling.model';
+import { BestillingsSvar } from '../models/bestillings-svar.model';
 
 @Service()
-export class BestillingsService
+export class BestillingService
 {
   private readonly apiUrl = `${environment.apiUrl}/bestillinger`;
 

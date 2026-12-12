@@ -6,7 +6,7 @@ import { OpretForestilling } from '../models/opret-forestilling.model';
 import { Plads } from '../models/plads.model';
 
 @Service()
-class ForestillingService {
+export class ForestillingService {
   private readonly apiUrl = `${environment.apiUrl}/Forestillinger`;
 
   private http = inject(HttpClient);
@@ -42,7 +42,7 @@ class ForestillingService {
   }
 
   // Henter både offentlige og inviterede forestillinger
-  loadAlleForestillinger(): void {
+  hentAlleForestillinger(): void {
     this.loading.set(true);
     this.error.set(null);
     this.forestillinger.set([]);
@@ -104,5 +104,3 @@ class ForestillingService {
     return `Der opstod en ukendt fejl (${err.status}).`;
   }
 }
-
-export default ForestillingService;

@@ -1,7 +1,7 @@
 import { inject, Service, signal } from '@angular/core';
 import { environment } from '../../environments/environment';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { Billetbestilling } from '../models/billetbestilling.models';
+import { Billetbestilling } from '../models/billetbestilling.model';
 
 @Service()
 export class BilletbestillingService

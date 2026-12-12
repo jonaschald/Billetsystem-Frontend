@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { LoginComponent } from './components/login/login';
+import { Login } from './components/login/login';
 import { Forestillinger } from './components/kunde-sider/forestillinger/forestillinger';
 import { ForestillingDetaljer } from './components/kunde-sider/forestilling-detaljer/forestilling-detaljer';
 import { Billetbestilling } from './components/kunde-sider/billetbestilling/billetbestilling';
@@ -18,7 +18,7 @@ export const routes: Routes = [
   },
   {
     path: 'login',
-    component: LoginComponent,
+    component: Login,
   },
   {
     path: 'forestillinger',

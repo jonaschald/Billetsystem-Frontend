@@ -1,20 +1,20 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { provideRouter } from '@angular/router';
-import { LoginComponent } from './login';
+import { Login } from './login';
 
 describe('LoginComponent', () =>
 {
-  let komponent: LoginComponent;
-  let testKomponent: ComponentFixture<LoginComponent>;
+  let komponent: Login;
+  let testKomponent: ComponentFixture<Login>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [LoginComponent],
+      imports: [Login],
       providers: [provideHttpClient(), provideRouter([])],
     }).compileComponents();
 
-    testKomponent = TestBed.createComponent(LoginComponent);
+    testKomponent = TestBed.createComponent(Login);
     komponent = testKomponent.componentInstance;
     await testKomponent.whenStable();
   });

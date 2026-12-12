@@ -1,14 +1,13 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import OpfoerelseService from '../../../services/opfoerelse-service';
+import { OpfoerelseService } from '../../../services/opfoerelse-service';
 import { Forestilling } from '../../../models/forestilling.model';
 import { OpfoerelseOversigt } from '../../../models/opfoerelse-oversigt.model';
 import { OpretOpfoerelse } from '../../../models/opret-opfoerelse.model';
 
 @Component({
   selector: 'app-opret-opfoerelser',
-  standalone: true,
   imports: [FormsModule, RouterLink],
   styleUrl: './opret-opfoerelser.css',
   templateUrl: './opret-opfoerelser.html',

@@ -1,13 +1,14 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
-import { BestillingsService, BestillingsData, OpretBestilling } from '../../../services/bestilling-service';
+import { BestillingService } from '../../../services/bestilling-service';
+import { BestillingsData } from '../../../models/bestillings-data.model';
+import { OpretBestilling } from '../../../models/opret-bestilling.model';
 import { DatePipe } from '@angular/common';
 import { OpsummeringService } from '../../../services/opsummering-service';
 
 @Component({
   selector: 'app-opsummering',
-  standalone: true,
   imports: [RouterLink, FormsModule, DatePipe],
   templateUrl: './opsummering.html',
   styleUrl: './opsummering.css',
@@ -22,12 +23,12 @@ export class Opsummering implements OnInit {
   loading = this.opsummeringService.readonlyLoading;
   error = this.opsummeringService.readonlyError;
 
-  private bestillingsService = inject(BestillingsService);
+  private bestillingService = inject(BestillingService);
   private router = inject(Router);
 
   // Loading og error besked ved oprettelse af bestilling
-  bestillingLoading = this.bestillingsService.readonlyLoading;
-  bestillingError = this.bestillingsService.readonlyError;
+  bestillingLoading = this.bestillingService.readonlyLoading;
+  bestillingError = this.bestillingService.readonlyError;
 
   // Kundens kontaktoplysninger
   bestilling: BestillingsData | null;
@@ -37,7 +38,7 @@ export class Opsummering implements OnInit {
   accepteretHandelsbetingelser = false;
 
   constructor() {
-    this.bestilling = this.bestillingsService.hentBestilling();
+    this.bestilling = this.bestillingService.hentBestilling();
   }
 
   // Henter oplysninger om den valgte opførelse
@@ -73,9 +74,9 @@ export class Opsummering implements OnInit {
     const bestilling = this.bestilling;
 
     // Opretter bestilling i databasen
-    this.bestillingsService.gemBestillingIDatabase(data, (svar) => {
+    this.bestillingService.gemBestillingIDatabase(data, (svar) => {
       // Gemmer oplysninger fra den oprettede bestilling
-      this.bestillingsService.gemBestilling({
+      this.bestillingService.gemBestilling({
         ...bestilling,
         bestillingsId: svar.id,
         opfoerelseId: svar.opfoerelseId,

@@ -6,7 +6,7 @@ import { OpfoerelseOversigt } from '../models/opfoerelse-oversigt.model';
 import { Forestilling } from '../models/forestilling.model';
 
 @Service()
-export default class OpfoerelseService
+export class OpfoerelseService
 {
   private readonly apiUrl = `${environment.apiUrl}/Opfoerelser`;
 

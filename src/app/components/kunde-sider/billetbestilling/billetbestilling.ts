@@ -1,27 +1,13 @@
 import { ChangeDetectorRef, Component, effect, inject, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { BestillingsService } from '../../../services/bestilling-service';
+import { BestillingService } from '../../../services/bestilling-service';
 import { BilletbestillingService } from '../../../services/billetbestilling-service';
 import { DatePipe } from '@angular/common';
 import { Plads } from '../../../models/plads.model';
-
-// Beskriver en plads i teatersalen
-interface IPlads {
-  id: number;
-  raekke: number;
-  pladsNummer: number;
-  kategori: 'A' | 'B' | 'C';
-  solgt: boolean;
-  erValgt: boolean;
-  omraade: 'Parket' | 'Balkon';
-  pris: number;
-  farve: string;
-  begraensetUdsigt: boolean;
-}
+import { PladskortPlads } from '../../../models/pladskort-plads.model';
 
 @Component({
   selector: 'app-billetbestilling',
-  standalone: true,
   imports: [RouterLink, DatePipe],
   templateUrl: './billetbestilling.html',
   styleUrl: './billetbestilling.css',
@@ -37,10 +23,10 @@ export class Billetbestilling implements OnInit, OnDestroy {
   error = this.billetbestillingService.readonlyError;
 
   // Pladser i Parket
-  parketPladser: IPlads[] = [];
+  parketPladser: PladskortPlads[] = [];
 
   // Pladser på balkonen
-  balkonPladser: IPlads[] = [];
+  balkonPladser: PladskortPlads[] = [];
 
   voksenBilletter = 2;
   boerneBilletter = 0;
@@ -51,10 +37,11 @@ export class Billetbestilling implements OnInit, OnDestroy {
   private tidsInterval?: ReturnType<typeof setInterval>;
   private changeDetector = inject(ChangeDetectorRef);
 
-  constructor(
-    private bestillingsService: BestillingsService,
-    private router: Router,
-  ) {
+  private bestillingService = inject(BestillingService);
+  private router = inject(Router);
+
+  constructor() {
+    // Opdaterer automatisk pladskortet, når signalet billetbestilling ændres
     effect(() => {
       const data = this.billetbestilling();
 
@@ -81,7 +68,7 @@ export class Billetbestilling implements OnInit, OnDestroy {
     this.balkonPladser = [];
 
     for (const plads of pladser) {
-      const pladsTilPladskort: IPlads = {
+      const pladsTilPladskort: PladskortPlads = {
         id: plads.id,
         raekke: Number(plads.raekke.replace(/[RB]/g, '')),
         pladsNummer: plads.pladsNummer,
@@ -171,7 +158,7 @@ export class Billetbestilling implements OnInit, OnDestroy {
   }
 
   // Samler valgte pladser fra begge områder
-  get valgtePladser(): IPlads[] {
+  get valgtePladser(): PladskortPlads[] {
     return [...this.parketPladser, ...this.balkonPladser].filter((plads) => plads.erValgt);
   }
 
@@ -189,7 +176,7 @@ export class Billetbestilling implements OnInit, OnDestroy {
   }
 
   // Vælger eller fravælger en plads
-  pladsValg(plads: IPlads) {
+  pladsValg(plads: PladskortPlads) {
     if (plads.solgt || this.reservationUdloebet) return;
 
     if (plads.erValgt) {
@@ -225,7 +212,7 @@ export class Billetbestilling implements OnInit, OnDestroy {
       return;
     }
 
-    this.bestillingsService.gemBestilling({
+    this.bestillingService.gemBestilling({
       opfoerelseId: this.opfoerelseId,
       voksenBilletter: this.voksenBilletter,
       boerneBilletter: this.boerneBilletter,

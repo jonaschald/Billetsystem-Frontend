@@ -1,13 +1,7 @@
 import {inject, Service} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
 import {environment} from '../../environments/environment';
-
-// Beskriver svaret fra backenden ved login
-export interface LoginResponse {
-  token: string;
-  navn: string;
-  rolle: string;
-}
+import { LoginSvar } from '../models/login-svar.model';
 
 @Service()
 export class LoginService {
@@ -16,7 +10,7 @@ export class LoginService {
 
   // Sender brugerens login oplysninger til backenden
   login(navnEllerEmail: string, kodeord: string) {
-    return this.http.post<LoginResponse>(`${environment.apiUrl}/auth/login`, {
+    return this.http.post<LoginSvar>(`${environment.apiUrl}/auth/login`, {
       navnEllerEmail: navnEllerEmail,
       kodeord: kodeord,
     });

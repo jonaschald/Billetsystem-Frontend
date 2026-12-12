@@ -1,11 +1,10 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import ForestillingService from '../../../services/forestilling-service';
+import { ForestillingService } from '../../../services/forestilling-service';
 
 // Definerer komponenten til billetkontrollørens forestillingsoversigt
 @Component({
   selector: 'app-forestillinger-billetkontrollor',
-  standalone: true,
   imports: [],
   styleUrl: './forestillinger-billetkontrollor.css',
   templateUrl: './forestillinger-billetkontrollor.html',
@@ -27,7 +26,7 @@ export class ForestillingerBilletkontrollor implements OnInit
 
   // Henter både offentlige og inviterede forestillinger
   ngOnInit(): void {
-    this.forestillingService.loadAlleForestillinger();
+    this.forestillingService.hentAlleForestillinger();
   }
 
   // Logger brugeren ud og navigerer til login-siden

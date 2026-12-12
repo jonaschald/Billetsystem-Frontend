@@ -1,29 +1,17 @@
 import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
-import ForestillingService from '../../../services/forestilling-service';
+import { ForestillingService } from '../../../services/forestilling-service';
 import { OpretForestilling as OpretForestillingModel } from '../../../models/opret-forestilling.model';
-
-// Beskriver en plads på pladskortet
-interface PladsTilPladskort {
-  id: number;
-  raekke: string;
-  pladsNummer: number;
-  kategori: 'A' | 'B' | 'C';
-  omraade: 'store-sal' | 'balkon';
-  begraensetUdsigt: boolean;
-}
+import { AdminPladskortPlads } from '../../../models/admin-pladskort-plads.model';
 
 @Component({
   selector: 'app-opret-forestilling',
-  standalone: true,
   imports: [RouterLink, FormsModule],
   templateUrl: './opret-forestilling.html',
   styleUrl: './opret-forestilling.css',
 })
-
-export class OpretForestilling
-{
+export class OpretForestilling {
   private router = inject(Router);
   private forestillingService = inject(ForestillingService);
   private changeDetectorRef = inject(ChangeDetectorRef);
@@ -40,8 +28,8 @@ export class OpretForestilling
   opretter = false;
 
   // Lister med pladser i parket og på balkon
-  parketPladser: PladsTilPladskort[] = [];
-  balkonPladser: PladsTilPladskort[] = [];
+  parketPladser: AdminPladskortPlads[] = [];
+  balkonPladser: AdminPladskortPlads[] = [];
 
   // Logger brugeren ud og navigerer til login-siden
   logUd(): void {
@@ -58,7 +46,7 @@ export class OpretForestilling
     this.forestillingService.hentPladser(this.teatersalId).subscribe({
       next: (pladser) => {
         for (const plads of pladser) {
-          const pladsTilPladskort: PladsTilPladskort = {
+          const pladsTilPladskort: AdminPladskortPlads = {
             id: plads.id,
             raekke: plads.raekke,
             pladsNummer: plads.pladsNummer,
@@ -156,13 +144,13 @@ export class OpretForestilling
 
     // Sender forestillingen til backenden
     this.forestillingService.opretForestilling(forestilling).subscribe({
-      next: (id) => {
+      next: () => {
         alert('Forestillingen er blevet oprettet');
         this.opretter = false;
 
         this.changeDetectorRef.detectChanges();
       },
-      error: (error) => {
+      error: () => {
         alert('Forestillingen kunne ikke oprettes');
         this.opretter = false;
 
