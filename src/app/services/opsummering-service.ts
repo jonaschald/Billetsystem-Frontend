@@ -18,8 +18,8 @@ export class OpsummeringService {
   private readonly error = signal<string | null>(null);
   readonly readonlyError = this.error.asReadonly();
 
-  // Henter forestillings informationerne til opsummeringssiden
-  loadOpsummering(id: number): void {
+  // Henter oplysninger om forestillingen til opsummeringssiden
+  hentOpsummering(id: number): void {
     this.loading.set(true);
     this.error.set(null);
     this.opsummering.set(null);
@@ -36,6 +36,7 @@ export class OpsummeringService {
     });
   }
 
+  // Returnerer en fejlbesked ud fra serverens statuskode
   private toMessage(err: HttpErrorResponse): string {
     if (err.status === 0) {
       return 'Fejl: Kunne ikke forbinde til serveren.';

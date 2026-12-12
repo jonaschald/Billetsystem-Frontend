@@ -7,33 +7,32 @@
   box-sizing: border-box;
 }
 
-.forestillinger-page {
+/* Sidens baggrund */
+.forestillinger-side {
   min-height: 100vh;
   width: 100%;
   padding: 35px 20px;
-
   background-image: url('/theater-background.png');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
 }
 
+/* Sidens hovedpanel */
 .forestillinger-panel {
   width: 100%;
   max-width: 1150px;
   min-height: 700px;
   margin: auto;
   padding: 25px;
-
   background: rgba(35, 0, 12, 0.88);
   border: 2px solid #d4ad69;
   border-radius: 12px;
-
   box-shadow: 0 15px 45px rgba(0, 0, 0, 0.45);
 }
 
 /* Sidehoved */
-.page-header {
+.side-hoved {
   display: grid;
   grid-template-columns: 120px 1fr 120px;
   align-items: center;
@@ -43,7 +42,8 @@
   border-bottom: 1px solid #d4ad69;
 }
 
-.theater-logo {
+/* Teatrets logo */
+.teater-logo {
   width: 120px;
   height: 85px;
   overflow: hidden;
@@ -52,116 +52,63 @@
   border-radius: 5px;
 }
 
-.theater-logo img {
+.teater-logo img {
   width: 100%;
   height: 100%;
   object-fit: contain;
 }
 
-.page-header h1 {
+/* Sidens overskrift */
+.side-hoved h1 {
   color: #f1cf86;
   text-align: center;
   font-size: 50px;
   margin: 0;
 }
 
-.admin-label {
-  color: #f5e8d0;
-  text-align: right;
-  font-size: 20px;
-  text-decoration: none;
-  align-self: start;
-}
-
-.admin-label:hover {
-  color: #f1cf86;
-}
-
 /* Oversigt over forestillinger */
-.forestilling-list {
+.forestilling-liste {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 25px;
   margin-top: 30px;
 }
 
-.forestilling-card {
+/* Den enkelte forestillings kort */
+.forestilling-kort {
   min-height: 245px;
   padding: 15px;
-
   display: flex;
   flex-direction: column;
   align-items: stretch;
-
   background: rgba(255, 248, 235, 0.96);
   border: 2px solid #d4ad69;
   border-radius: 8px;
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
 }
 
-/* Tydelig loading eller error besked */
-.loading-message {
+/* Indlæsningsbeskeder og fejlbeskeder */
+.loading-besked {
   color: #f5e8d0;
   font-size: 20px;
 }
 
-/* Billede */
-.image-placeholder {
-  height: 120px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  background: #f5e8d0;
-  border: 1px solid #d4ad69;
-  color: #26000c;
-  font-size: 17px;
-}
-
-/* Beskrivelse */
-.forestilling-card h3 {
+/* Forestillingens titel */
+.forestilling-kort h3 {
   margin: 12px 0 5px;
   color: #26000c;
   font-size: 30px;
   font-weight: 600;
 }
 
-.forestilling-card p {
+/* Forestillingens korte beskrivelse */
+.forestilling-kort p {
   font-size: 20px;
   margin: 0 0 15px;
 }
 
-/* Bestillingsknap */
-.forestilling-card .booking-button,
-.forestilling-card a.booking-button {
-  display: inline-block;
-  align-self: flex-end;
-  margin-top: auto;
-  padding: 9px 15px;
-
-  background: #c69b50;
-  color: #26000c;
-  border: 1px solid #d4ad69;
-  border-radius: 20px;
-
-  font-family: inherit;
-  font-size: 20px;
-  font-weight: 600;
-  text-decoration: none;
-  text-align: center;
-
-  cursor: pointer;
-  transition: background 0.2s ease;
-}
-
-.forestilling-card .booking-button:hover {
-  background: #e1bd78;
-  color: #26000c;
-  text-decoration: none;
-}
-
 /* Log ud-knap */
-.logout-button {
+.log-ud-knap {
   font-size: 18px;
   margin-left: auto;
   padding: 10px 25px;
@@ -176,7 +123,8 @@
   align-self: start;
 }
 
-.logout-button:hover {
+/* Ændrer knappens udseende, når musen holdes over den */
+.log-ud-knap:hover {
   background: #c69b50;
   color: #31000f;
 }

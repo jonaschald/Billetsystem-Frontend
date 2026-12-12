@@ -2,15 +2,17 @@ import { Component, inject, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import ForestillingService from '../../../services/forestilling-service';
 
-// Definerer komponenten til billetkontrolløren
+// Definerer komponenten til billetkontrollørens forestillingsoversigt
 @Component({
-  selector: 'app-billetkontrollor',
+  selector: 'app-forestillinger-billetkontrollor',
   standalone: true,
   imports: [],
-  styleUrl: './billetkontrollor.css',
-  templateUrl: './billetkontrollor.html',
+  styleUrl: './forestillinger-billetkontrollor.css',
+  templateUrl: './forestillinger-billetkontrollor.html',
 })
-export class Billetkontrollor implements OnInit {
+
+export class ForestillingerBilletkontrollor implements OnInit
+{
   private forestillingService = inject(ForestillingService);
   private router = inject(Router);
 
@@ -23,7 +25,7 @@ export class Billetkontrollor implements OnInit {
   // Henter eventuelle fejl
   readonly error = this.forestillingService.readonlyError;
 
-  // Henter offentlige og inviterede forestillinger
+  // Henter både offentlige og inviterede forestillinger
   ngOnInit(): void {
     this.forestillingService.loadAlleForestillinger();
   }

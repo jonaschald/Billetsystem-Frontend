@@ -1,6 +1,6 @@
 import { Opfoerelse } from './opfoerelse.model';
 
-// Beskriver oplysningerne til at hente en forestilling
+// Beskriver oplysningerne om en forestilling
 export interface Forestilling {
   id: number;
   titel: string;

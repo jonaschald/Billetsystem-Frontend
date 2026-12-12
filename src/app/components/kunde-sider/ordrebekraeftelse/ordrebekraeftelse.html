@@ -1,14 +1,13 @@
+<div class="ordrebekraeftelse-side">
 
-<div class="confirmation-page">
-
-  <main class="confirmation-panel">
+  <main class="ordrebekraeftelse-panel">
 
     <!-- Sidehoved med teatrets logo og sidens titel -->
-    <header class="confirmation-header">
+    <header class="side-hoved">
       <img
         src="/theater-logo.png"
         alt="Det Kongelige Lille Teater"
-        class="theater-logo"
+        class="teater-logo"
       >
 
       <h1>Ordrebekræftelse</h1>
@@ -17,8 +16,8 @@
     @if (bestilling) {
 
       <!-- Viser en besked om, at bestillingen er gennemført -->
-      <section class="confirmation-message">
-        <div class="success-icon">✓</div>
+      <section class="bekraeftelses-besked">
+        <div class="bekraeftelses-ikon">✓</div>
 
         <h2>Tak for din bestilling!</h2>
 
@@ -29,10 +28,10 @@
       </section>
 
       <!-- Viser oplysninger om bestillingen -->
-      <section class="confirmation-section">
+      <section class="ordrebekraeftelse-sektion">
         <h2>Bestillingsinformation</h2>
 
-        <div class="confirmation-grid">
+        <div class="ordrebekraeftelse-grid">
           <div class="bestillingsnummer">
             <strong>Bestillingsnummer:</strong>
             <span>{{ bestilling.bestillingsNummer }}</span>
@@ -62,10 +61,10 @@
       </section>
 
       <!-- Viser kundens kontaktoplysninger -->
-      <section class="confirmation-section">
+      <section class="ordrebekraeftelse-sektion">
         <h2>Kundeinformation</h2>
 
-        <div class="confirmation-grid">
+        <div class="ordrebekraeftelse-grid">
           <div>
             <strong>Navn:</strong>
             <span>{{ bestilling.kundeNavn }}</span>
@@ -84,10 +83,10 @@
       </section>
 
       <!-- Viser oplysninger om billetterne -->
-      <section class="confirmation-section">
+      <section class="ordrebekraeftelse-sektion">
         <h2>Billetinformation</h2>
 
-        <div class="confirmation-grid">
+        <div class="ordrebekraeftelse-grid">
           <div>
             <strong>Voksenbilletter:</strong>
             <span>{{ bestilling.voksenBilletter }}</span>
@@ -104,35 +103,35 @@
           </div>
         </div>
 
-        <!-- Viser de valgte pladser med sal, række, plads og kategori -->
-        <div class="confirmation-seats">
+        <!-- Viser de valgte pladser med område, række, pladsnummer og kategori -->
+        <div class="valgte-pladser">
           <strong>Valgte pladser:</strong>
 
-          @for (seat of bestilling.valgtePladser; track seat.raekke + '-' + seat.pladsNummer) {
+          @for (plads of bestilling.valgtePladser; track plads.raekke + '-' + plads.pladsNummer) {
             <p>
-              {{ seat.omraade }},
-              række {{ seat.raekke }},
-              plads {{ seat.pladsNummer }},
-              kategori {{ seat.kategori }}
+              {{ plads.omraade }},
+              række {{ plads.raekke }},
+              plads {{ plads.pladsNummer }},
+              kategori {{ plads.kategori }}
             </p>
           }
         </div>
       </section>
 
       <!-- Viser den samlede pris for bestillingen -->
-      <section class="confirmation-price">
+      <section class="samlet-pris">
         <span>Samlet pris:</span>
         <strong>{{ bestilling.samletPris }} kr.</strong>
       </section>
 
-      <!-- Knapper til download af bekræftelsen og navigation -->
-      <footer class="confirmation-actions">
+      <!-- Knapper til download af ordrebekræftelsen og navigation -->
+      <footer class="bestilling-knapper">
 
-        <!-- Downloader bestillingsbekræftelsen -->
+        <!-- Downloader ordrebekræftelsen -->
         <button
           type="button"
-          class="download-button"
-          (click)="downloadConfirmation()"
+          class="download-knap"
+          (click)="downloadOrdrebekraeftelse()"
         >
           Download bekræftelse
         </button>
@@ -140,7 +139,7 @@
         <!-- Navigerer tilbage til oversigten over forestillinger -->
         <button
           type="button"
-          class="home-button"
+          class="forside-knap"
           routerLink="/forestillinger"
         >
           Tilbage til forsiden
@@ -150,7 +149,7 @@
     } @else {
 
       <!-- Vises, hvis der ikke findes nogen bestilling -->
-      <section class="confirmation-message">
+      <section class="bekraeftelses-besked">
         <h2>Ingen bestilling fundet</h2>
 
         <p>
@@ -160,7 +159,7 @@
         <!-- Navigerer tilbage til oversigten over forestillinger -->
         <button
           type="button"
-          class="home-button"
+          class="forside-knap"
           routerLink="/forestillinger"
         >
           Tilbage til forsiden

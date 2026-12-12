@@ -1,27 +1,25 @@
-
-<div class="opsummering-page">
+<div class="opsummering-side">
 
   <main class="opsummering-panel">
 
     <!-- Sidehoved med sidens titel og teatrets logo -->
-    <header class="summary-header">
+    <header class="side-hoved">
       <h1>Opsummering af bestilling</h1>
 
       <img
         src="/theater-logo.png"
         alt="Det Kongelige Lille Teater"
-        class="theater-logo"
+        class="teater-logo"
       >
     </header>
 
     @if (bestilling) {
-
       <!-- Information om den valgte forestilling -->
-      <section class="summary-section">
+      <section class="opsummering-sektion">
         <h2>Forestillingsinformation</h2>
 
         <!-- Viser oplysninger om forestillingen -->
-        <div class="summary-grid">
+        <div class="opsummering-grid">
           <div>
             <strong>Forestilling:</strong>
             <span>{{ opsummering()?.titel }}</span>
@@ -41,16 +39,14 @@
             <strong>Tidspunkt:</strong>
             <span>{{ opsummering()?.tid?.slice(0,5) }}</span>
           </div>
-
-
         </div>
       </section>
 
       <!-- Oversigt over valgte billetter og pladser -->
-      <section class="summary-section">
+      <section class="opsummering-sektion">
         <h2>Billetter og pladser</h2>
 
-        <div class="summary-grid ticket-grid">
+        <div class="opsummering-grid billet-grid">
           <div>
             <strong>Voksenbilletter:</strong>
             <span>{{ bestilling.voksenBilletter }}</span>
@@ -67,99 +63,101 @@
           </div>
         </div>
 
-        <!-- Viser de valgte pladser med sal, række, plads og kategori -->
-        <div class="selected-seats-summary">
+        <!-- Viser de valgte pladser med område, række, pladsnummer og kategori -->
+        <div class="valgte-pladser">
           <strong>Valgte pladser:</strong>
 
-          @for (seat of bestilling.valgtePladser; track seat.raekke + '-' + seat.pladsNummer) {
+          @for (plads of bestilling.valgtePladser; track plads.raekke + '-' + plads.pladsNummer) {
             <p>
-              {{ seat.omraade }},
-              række {{ seat.raekke }},
-              plads {{ seat.pladsNummer }},
-              kategori {{ seat.kategori }}
+              {{ plads.omraade }},
+              række {{ plads.raekke }},
+              plads {{ plads.pladsNummer }},
+              kategori {{ plads.kategori }}
             </p>
           }
         </div>
       </section>
 
       <!-- Oversigt over den samlede pris -->
-      <section class="summary-section">
+      <section class="opsummering-sektion">
         <h2>Prisoversigt</h2>
 
-        <div class="price-summary">
+        <div class="prisoversigt">
           <span>Samlet pris:</span>
           <strong>{{ bestilling.samletPris }} kr.</strong>
         </div>
       </section>
 
       <!-- Formular til kundens kontaktoplysninger -->
-      <section class="summary-section">
+      <section class="opsummering-sektion">
         <h2>Kundeoplysninger</h2>
 
-        <div class="customer-fields">
+        <div class="kunde-felter">
 
-          <label for="customer-name">Fulde navn: *</label>
+          <!-- Inputfelt til kundens navn -->
+          <label for="kunde-navn">Fulde navn: *</label>
           <input
             type="text"
-            id="customer-name"
-            name="customerName"
-            [(ngModel)]="customerName"
+            id="kunde-navn"
+            name="kundeNavn"
+            [(ngModel)]="kundeNavn"
             required
             placeholder="Indtast dit fulde navn"
           >
 
-          <label for="customer-email">E-mail: * </label>
+          <!-- Inputfelt til kundens e-mail -->
+          <label for="kunde-email">E-mail: *</label>
           <input
             type="email"
-            id="customer-email"
-            name="customerEmail"
-            [(ngModel)]="customerEmail"
+            id="kunde-email"
+            name="kundeEmail"
+            [(ngModel)]="kundeEmail"
             required
             email
             placeholder="Indtast din e-mail"
           >
 
           <!-- Inputfelt til kundens telefonnummer -->
-          <label for="customer-phone">Telefonnummer: </label>
+          <label for="kunde-telefon">Telefonnummer:</label>
           <input
             type="tel"
-            id="customer-phone"
-            name="customerPhone"
-            [(ngModel)]="customerPhone"
-
+            id="kunde-telefon"
+            name="kundeTelefon"
+            [(ngModel)]="kundeTelefon"
             placeholder="Indtast dit telefonnummer"
           >
-          <p> Ved aflysing af teaterforestillingen får du direkte besked via mail eller telefon </p>
+
+          <p>Ved aflysning af teaterforestillingen får du direkte besked via mail eller telefon</p>
 
         </div>
       </section>
 
       <!-- Sektion til accept af handelsbetingelser -->
-      <section class="terms-section">
+      <section class="handelsbetingelser">
         <label>
           <input
             type="checkbox"
-            name="acceptedTerms"
-            [(ngModel)]="acceptedTerms"
+            name="accepteretHandelsbetingelser"
+            [(ngModel)]="accepteretHandelsbetingelser"
           >
           Jeg godkender bestillingen som bindende.
         </label>
       </section>
 
-      <!-- Fejl besked ved oprettelse af bestilling -->
-        @if (bestillingError()) {
-      <p class="bestilling-error">
-        {{ bestillingError() }}
-      </p>
-    }
+      <!-- Fejlbesked ved oprettelse af bestilling -->
+      @if (bestillingError()) {
+        <p class="bestilling-error">
+          {{ bestillingError() }}
+        </p>
+      }
 
-      <!-- Knapper -->
-      <footer class="summary-actions">
+      <!-- Knapper nederst på siden -->
+      <footer class="bestilling-knapper">
 
         <!-- Navigerer tilbage til billetbestillingen -->
         <button
           type="button"
-          class="cancel-button"
+          class="annuller-knap"
           [routerLink]="['/billetbestilling', opfoerelseId]"
           [disabled]="bestillingLoading()"
         >
@@ -169,39 +167,35 @@
         <!-- Bekræfter bestillingen, når alle obligatoriske felter er udfyldt -->
         <button
           type="button"
-          class="order-button"
+          class="bestillings-knap"
           [disabled]="
-            !customerName.trim() ||
-            !customerEmail.trim() ||
-            !acceptedTerms ||
+            !kundeNavn.trim() ||
+            !kundeEmail.trim() ||
+            !accepteretHandelsbetingelser ||
             bestillingLoading()
           "
-          (click)="confirmOrder()"
+          (click)="bekraeftBestilling()"
         >
-          {{ bestillingLoading() ? 'Bestiller...' : 'Bestil'}}
+          {{ bestillingLoading() ? 'Bestiller...' : 'Bestil' }}
         </button>
-
       </footer>
 
     } @else {
 
       <!-- Vises, hvis der ikke findes en bestilling -->
-      <section class="summary-section">
+      <section class="opsummering-sektion">
         <h2>Ingen bestilling fundet</h2>
         <p>Du skal først vælge billetter og pladser.</p>
 
         <!-- Navigerer til siden, hvor kunden kan vælge billetter -->
         <button
           type="button"
-          class="order-button"
+          class="bestillings-knap"
           routerLink="/billetbestilling"
         >
           Gå til billetbestilling
         </button>
       </section>
-
     }
-
   </main>
-
 </div>

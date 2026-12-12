@@ -1,4 +1,4 @@
-import { inject, Injectable, signal } from '@angular/core';
+import { inject, Service, signal } from '@angular/core';
 import { environment } from '../../environments/environment';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 
@@ -48,10 +48,9 @@ export interface BestillingsSvar {
   totalPris: number;
 }
 
-@Injectable({
-  providedIn: 'root',
-})
-export class BestillingsService {
+@Service()
+export class BestillingsService
+{
   private readonly apiUrl = `${environment.apiUrl}/bestillinger`;
 
   private http = inject(HttpClient);
@@ -75,41 +74,31 @@ export class BestillingsService {
     return this.bestillingsData;
   }
 
-  // Kontrollerer om der findes en bestilling
-  harBestilling(): boolean {
-    return this.bestillingsData !== null;
-  }
-
-  // Rydder bestillingen
-  rydBestilling(): void {
-    this.bestillingsData = null;
-  }
-
   // Sender bestilling til backend
   opretBestilling(data: OpretBestilling) {
     return this.http.post<BestillingsSvar>(this.apiUrl, data);
   }
 
   // Opretter bestilling i databasen
-  gemBestillingIDatabase (data: OpretBestilling, onSuccess:(bestilling: BestillingsSvar) => void) {
-    if(this.loading()) return;
+  gemBestillingIDatabase(data: OpretBestilling, vedSuccess: (bestilling: BestillingsSvar) => void) {
+    if (this.loading()) return;
 
     this.loading.set(true);
     this.error.set(null);
 
     this.opretBestilling(data).subscribe({
-      next: bestilling => {
+      next: (bestilling) => {
         this.loading.set(false);
-        onSuccess(bestilling);
+        vedSuccess(bestilling);
       },
-
       error: (err: HttpErrorResponse) => {
         this.error.set(this.toMessage(err));
         this.loading.set(false);
-      }
+      },
     });
   }
 
+  // Returnerer en fejlbesked ud fra serverens statuskode
   private toMessage(err: HttpErrorResponse): string {
     if (err.status === 0) {
       return 'Fejl: Kunne ikke forbinde til serveren.';

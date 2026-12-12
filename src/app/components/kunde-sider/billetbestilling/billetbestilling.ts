@@ -27,7 +27,7 @@ interface IPlads {
   styleUrl: './billetbestilling.css',
 })
 export class Billetbestilling implements OnInit, OnDestroy {
-  // Rute til localhost:4200/billetbestilling/opførelsesId
+  // Henter opførelsens ID fra ruten
   private rute = inject(ActivatedRoute);
   opfoerelseId = Number(this.rute.snapshot.paramMap.get('id'));
 
@@ -45,7 +45,7 @@ export class Billetbestilling implements OnInit, OnDestroy {
   voksenBilletter = 2;
   boerneBilletter = 0;
 
-  reservationTidTilbage = 600;
+  reservationstidTilbage = 600;
   reservationUdloebet = false;
 
   private tidsInterval?: ReturnType<typeof setInterval>;
@@ -65,23 +65,23 @@ export class Billetbestilling implements OnInit, OnDestroy {
   }
 
   ngOnInit() {
-    this.startReservationTimer();
+    this.startReservationstimer();
 
     // Henter oplysninger om den valgte opførelse
     this.billetbestillingService.hentBilletbestilling(this.opfoerelseId);
   }
 
   ngOnDestroy() {
-    this.stopReservationTimer();
+    this.stopReservationstimer();
   }
 
-  // Henter pladser fra databasen og pådeler dem i parket og balkon
+  // Henter pladser fra databasen og opdeler dem i parket og balkon
   hentPladser(pladser: Plads[]): void {
     this.parketPladser = [];
     this.balkonPladser = [];
 
     for (const plads of pladser) {
-      const cPlads: IPlads = {
+      const pladsTilPladskort: IPlads = {
         id: plads.id,
         raekke: Number(plads.raekke.replace(/[RB]/g, '')),
         pladsNummer: plads.pladsNummer,
@@ -95,9 +95,9 @@ export class Billetbestilling implements OnInit, OnDestroy {
       };
 
       if (plads.omraade === 'Parket') {
-        this.parketPladser.push(cPlads);
+        this.parketPladser.push(pladsTilPladskort);
       } else if (plads.omraade === 'Balkon') {
-        this.balkonPladser.push(cPlads);
+        this.balkonPladser.push(pladsTilPladskort);
       }
     }
 
@@ -114,15 +114,15 @@ export class Billetbestilling implements OnInit, OnDestroy {
     return [...new Set(this.balkonPladser.map((plads) => plads.raekke))].sort((a, b) => a - b);
   }
 
-  startReservationTimer() {
+  startReservationstimer() {
     this.tidsInterval = setInterval(() => {
-      if (this.reservationTidTilbage > 0) {
-        this.reservationTidTilbage--;
+      if (this.reservationstidTilbage > 0) {
+        this.reservationstidTilbage--;
       }
 
-      if (this.reservationTidTilbage === 0) {
+      if (this.reservationstidTilbage === 0) {
         this.reservationUdloebet = true;
-        this.stopReservationTimer();
+        this.stopReservationstimer();
       }
 
       // Opdaterer visningen af timeren hvert sekund
@@ -130,16 +130,16 @@ export class Billetbestilling implements OnInit, OnDestroy {
     }, 1000);
   }
 
-  stopReservationTimer() {
+  stopReservationstimer() {
     if (this.tidsInterval) {
       clearInterval(this.tidsInterval);
       this.tidsInterval = undefined;
     }
   }
 
-  get reservationsTid(): string {
-    const minutter = Math.floor(this.reservationTidTilbage / 60);
-    const sekunder = this.reservationTidTilbage % 60;
+  get reservationstid(): string {
+    const minutter = Math.floor(this.reservationstidTilbage / 60);
+    const sekunder = this.reservationstidTilbage % 60;
 
     return `${minutter}:${sekunder.toString().padStart(2, '0')}`;
   }
@@ -177,10 +177,10 @@ export class Billetbestilling implements OnInit, OnDestroy {
 
   // Fjerner ekstra valgte pladser
   fjernOverskydendePladser() {
-    const selected = this.valgtePladser;
+    const valgtePladser = this.valgtePladser;
 
-    while (selected.length > this.antalBilletter) {
-      const plads = selected.pop();
+    while (valgtePladser.length > this.antalBilletter) {
+      const plads = valgtePladser.pop();
 
       if (plads) {
         plads.erValgt = false;
@@ -207,17 +207,16 @@ export class Billetbestilling implements OnInit, OnDestroy {
   // Beregner den samlede pris for begge områder
   get samletPris(): number {
     return this.valgtePladser.reduce((samlet, plads, index) => {
-      if(index < this.voksenBilletter){
+      if (index < this.voksenBilletter) {
         return samlet + plads.pris;
-      }
-      else {
+      } else {
         return samlet + 150;
       }
     }, 0);
   }
 
   // Gemmer bestillingen og fortsætter til opsummeringssiden
-  gaaTilOpsumering() {
+  gaaTilOpsummering() {
     if (
       this.reservationUdloebet ||
       this.antalBilletter === 0 ||

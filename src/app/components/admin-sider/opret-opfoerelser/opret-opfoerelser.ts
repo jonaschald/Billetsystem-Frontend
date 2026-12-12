@@ -1,7 +1,6 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import ForestillingService from '../../../services/forestilling-service';
 import OpfoerelseService from '../../../services/opfoerelse-service';
 import { Forestilling } from '../../../models/forestilling.model';
 import { OpfoerelseOversigt } from '../../../models/opfoerelse-oversigt.model';
@@ -14,7 +13,9 @@ import { OpretOpfoerelse } from '../../../models/opret-opfoerelse.model';
   styleUrl: './opret-opfoerelser.css',
   templateUrl: './opret-opfoerelser.html',
 })
-export class OpretOpfoerelser implements OnInit {
+
+export class OpretOpfoerelser implements OnInit
+{
   private opfoerelseService = inject(OpfoerelseService);
   private router = inject(Router);
 
@@ -64,7 +65,7 @@ export class OpretOpfoerelser implements OnInit {
 
   // Opretter en ny opførelse i databasen
   opretOpfoerelse(): void {
-    // Kontrollerer at alle obligatoriske felter er udfyldt
+    // Kontrollerer, at alle obligatoriske felter er udfyldt
     if (this.valgtForestillingId === null || !this.dato || !this.tid) {
       alert('Udfyld venligst alle felter');
       return;

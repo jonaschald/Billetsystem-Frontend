@@ -1,4 +1,4 @@
-
+/* Sikrer, at hovedkomponenten fylder mindst hele skærmens højde */
 :host {
   display: block;
   min-height: 100vh;

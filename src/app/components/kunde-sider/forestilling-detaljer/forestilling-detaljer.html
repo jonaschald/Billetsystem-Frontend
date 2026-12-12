@@ -1,26 +1,25 @@
-
-<div class="detaljer-page">
+<div class="detaljer-side">
 
   <main class="detaljer-panel">
 
     <!-- Sidehoved med tilbage-link og teatrets logo -->
-    <header class="detaljer-header">
+    <header class="side-hoved">
 
-      <a routerLink="/forestillinger" class="back-link">
+      <a routerLink="/forestillinger" class="tilbage-link">
         ← Tilbage til forestillinger
       </a>
 
       <img
         src="/theater-logo.png"
         alt="Det Kongelige Lille Teater"
-        class="theater-logo"
+        class="teater-logo"
       >
 
     </header>
 
     <!-- Viser indlæsningsbesked, mens forestillingen hentes -->
     @if (loading()) {
-      <p class="loading-message"> Henter datoer og tidspunkter... </p>
+      <p class="loading-besked"> Henter datoer og tidspunkter... </p>
     }
 
     <!-- Viser en fejlbesked, hvis forestillingen ikke kan hentes -->
@@ -32,7 +31,7 @@
     @if (forestilling(); as forestilling) {
 
       <!-- Forestillingens titel -->
-      <h1 class="forestilling-title">
+      <h1 class="forestilling-titel">
         {{ forestilling.titel }}
       </h1>
 
@@ -40,7 +39,7 @@
       <section class="forestilling-info">
 
         <!-- Viser forestillingens billede -->
-        <div class="forestilling-image">
+        <div class="forestilling-billede">
           <img
             [src]="forestilling.billedeUrl"
             [alt]="forestilling.titel"
@@ -48,16 +47,16 @@
         </div>
 
         <!-- Viser forestillingens beskrivelse -->
-        <div class="forestilling-description">
+        <div class="forestilling-beskrivelse">
           <p>{{ forestilling.beskrivelse }}</p>
         </div>
 
       </section>
 
       <!-- Tabel med datoer, tidspunkter og bookingmuligheder -->
-      <section class="opfoerelser-section">
+      <section class="opfoerelser-sektion">
 
-        <table class="opfoerelser-table">
+        <table class="opfoerelser-tabel">
 
           <!-- Tabeloverskrifter -->
           <thead>

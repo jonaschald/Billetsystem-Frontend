@@ -1,4 +1,4 @@
-// Beskriver oplysningerne til at optrette en ny forestilling
+// Beskriver oplysningerne til at oprette en ny forestilling
 export interface OpretForestilling {
   titel: string;
   teatersalId: number;

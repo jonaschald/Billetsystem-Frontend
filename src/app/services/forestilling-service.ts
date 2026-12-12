@@ -1,14 +1,11 @@
-
-import { inject, Injectable, signal } from '@angular/core';
+import { inject, Service, signal } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { environment } from '../../environments/environment';
 import { Forestilling } from '../models/forestilling.model';
 import { OpretForestilling } from '../models/opret-forestilling.model';
 import { Plads } from '../models/plads.model';
 
-@Injectable({
-  providedIn: 'root',
-})
+@Service()
 class ForestillingService {
   private readonly apiUrl = `${environment.apiUrl}/Forestillinger`;
 
@@ -26,7 +23,8 @@ class ForestillingService {
   private readonly error = signal<string | null>(null);
   readonly readonlyError = this.error.asReadonly();
 
-  loadAll(): void {
+  // Henter alle offentlige forestillinger
+  hentAlleOffentligeForestillinger(): void {
     this.loading.set(true);
     this.error.set(null);
     this.forestillinger.set([]);
@@ -36,7 +34,6 @@ class ForestillingService {
         this.forestillinger.set(data);
         this.loading.set(false);
       },
-
       error: (err: HttpErrorResponse) => {
         this.error.set(this.toMessage(err));
         this.loading.set(false);
@@ -62,8 +59,8 @@ class ForestillingService {
     });
   }
 
-  // Henter detaljer og tilhørende opførsler for valgte forestilling
-  loadDetaljer(id: number): void {
+  // Henter detaljer og tilhørende opførelser for den valgte forestilling
+  hentDetaljer(id: number): void {
     this.loading.set(true);
     this.error.set(null);
     this.forestillingDetaljer.set(null);
@@ -90,6 +87,7 @@ class ForestillingService {
     return this.http.post<number>(this.apiUrl, forestilling);
   }
 
+  // Returnerer en fejlbesked ud fra serverens statuskode
   private toMessage(err: HttpErrorResponse): string {
     if (err.status === 0) {
       return 'Fejl: Kunne ikke forbinde til serveren.';

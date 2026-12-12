@@ -1,3 +1,4 @@
+// Beskriver oplysningerne om en plads i teatersalen
 export interface Plads {
   id: number;
   raekke: string;

@@ -1,36 +1,35 @@
-
-<div class="forestillinger-page">
+<div class="forestillinger-side">
   <main class="forestillinger-panel">
 
     <!-- Sidehoved med logo, sidetitel og admin-link -->
-    <header class="page-header">
+    <header class="side-hoved">
 
-      <div class="theater-logo">
+      <div class="teater-logo">
         <img src="/theater-logo.png" alt="Det Kongelige Lille Teater">
       </div>
 
       <h1>Forestillinger</h1>
 
-      <a routerLink="/login" class="admin-label">Admin</a>
+      <a routerLink="/login" class="admin-link">Admin</a>
 
     </header>
 
     <!-- Oversigt over forestillinger -->
-    <section class="forestilling-list">
+    <section class="forestilling-liste">
 
       <!-- Viser en besked, mens forestillingerne hentes -->
       @if (loading()) {
-        <p class="loading-message">Henter forestillinger...</p>
+        <p class="loading-besked">Henter forestillinger...</p>
       }
 
       <!-- Viser en fejlbesked, hvis forestillingerne ikke kan hentes -->
       @if (error()) {
-        <p class="loading-message">{{ error() }}</p>
+        <p class="loading-besked">{{ error() }}</p>
       }
 
       <!-- Viser alle tilgængelige forestillinger -->
       @for (forestilling of forestillinger(); track forestilling.id) {
-        <article class="forestilling-card">
+        <article class="forestilling-kort">
 
           <!-- Viser forestillingens billede -->
           <img
@@ -45,7 +44,7 @@
 
           <!-- Navigerer til forestillingens detaljeside -->
           <button
-            class="booking-button"
+            class="bestillings-knap"
             [routerLink]="['/forestilling-detaljer', forestilling.id]"
           >
             Bestil billetter

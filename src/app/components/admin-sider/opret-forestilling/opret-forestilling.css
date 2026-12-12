@@ -1,6 +1,5 @@
-
-/* Admin-side */
-.admin-page {
+/* Administratorsidens baggrund */
+.admin-side {
   min-height: 100vh;
   padding-bottom: 50px;
   background: url('/theater-background.png') center center / cover fixed no-repeat;
@@ -37,6 +36,7 @@
   border-bottom: 2px solid #c69b50;
 }
 
+/* Navigationens links */
 .admin-nav a {
   color: #f5e8d0;
   text-decoration: none;
@@ -44,11 +44,13 @@
   cursor: pointer;
 }
 
-.admin-nav a.active {
+/* Fremhæver den aktive side i navigationen */
+.admin-nav a.aktiv {
   color: #f1cf86;
   font-weight: bold;
 }
 
+/* Knap til at logge ud */
 .admin-nav button {
   font-size: 18px;
   margin-left: auto;
@@ -62,20 +64,21 @@
   transition: 0.2s ease;
 }
 
+/* Ændrer knappens udseende, når musen holdes over den */
 .admin-nav button:hover {
   background: #c69b50;
   color: #31000f;
 }
 
-/* Main content */
-.admin-content {
+/* Sidens hovedindhold */
+.admin-indhold {
   width: min(1050px, 92%);
   margin: 35px auto;
 }
 
-/* Sections */
-.form-section,
-.seat-map-section {
+/* Sektioner til formular og pladskort */
+.formular-sektion,
+.pladskort-sektion {
   background: rgba(35, 0, 12, 0.94);
   border: 1px solid #c69b50;
   border-radius: 12px;
@@ -84,55 +87,62 @@
   box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
 }
 
+/* Overskrifternes fælles tekstfarve */
 h1,
 h2,
 h3 {
   color: #f1cf86;
 }
 
+/* Sidens overskrift */
 h1 {
   font-size: 30px;
   margin: 0 0 25px;
 }
 
+/* Sektionernes overskrifter */
 h2 {
   font-size: 30px;
   margin: 0 0 22px;
 }
 
+/* Teatersalens overskrift */
 h3 {
   font-size: 25px;
   text-align: center;
   margin: 20px 0;
 }
 
-/* Form layout */
-.form-grid {
+/* Formularens opbygning */
+.formular-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px 20px;
 }
 
-.form-group {
+/* Gruppering af formularens felter */
+.formular-gruppe {
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
-.form-group.full-width {
+/* Formularfelter, der fylder hele bredden */
+.formular-gruppe.fuld-bredde {
   grid-column: 1 / -1;
 }
 
-.form-group label {
+/* Etiketter til formularfelterne */
+.formular-gruppe label {
   color: #f5e8d0;
   font-size: 20px;
   font-weight: bold;
 }
 
-/* Inputs */
-.form-group input,
-.form-group select,
-.form-group textarea {
+/* Formularens inputfelter */
+.formular-gruppe input,
+.formular-gruppe select,
+.formular-gruppe textarea {
   width: 100%;
   box-sizing: border-box;
   padding: 12px;
@@ -145,44 +155,46 @@ h3 {
 }
 
 /* Grå placeholdertekst i formularfelter */
-.form-group input::placeholder,
-.form-group textarea::placeholder,
-.form-group select:has(option:checked:disabled) {
+.formular-gruppe input::placeholder,
+.formular-gruppe textarea::placeholder,
+.formular-gruppe select:has(option:checked:disabled) {
   color: #887b70;
 }
 
 /* Tekstfarve på dropdown-menuens valgmuligheder */
-.form-group select option {
+.formular-gruppe select option {
   color: #31000f;
 }
 
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus {
+/* Fremhæver det aktive formularfelt */
+.formular-gruppe input:focus,
+.formular-gruppe select:focus,
+.formular-gruppe textarea:focus {
   outline: 2px solid #d4ad69;
   border-color: #d4ad69;
 }
 
-.form-group textarea {
+/* Felt til forestillingens beskrivelse */
+.formular-gruppe textarea {
   resize: vertical;
   min-height: 120px;
 }
 
 /* Valg af billede */
-
 .billede-felt {
   display: flex;
   align-items: center;
   gap: 10px;
 }
 
+/* Billedfeltets størrelse */
 .billede-felt input {
   flex: 1;
   min-width: 0;
 }
 
-/* Fjern billede knap */
-.fjern-billede-button {
+/* Knap til at fjerne det valgte billede */
+.fjern-billede-knap {
   width: 40px;
   height: 40px;
   flex-shrink: 0;
@@ -197,14 +209,14 @@ h3 {
   cursor: pointer;
 }
 
-.fjern-billede-button:hover {
+/* Ændrer knappens udseende, når musen holdes over den */
+.fjern-billede-knap:hover {
   background: #c69b50;
   color: #23000c;
 }
 
-
-/* Pladskort */
-.theater-seat-map {
+/* Teatersalens pladser */
+.teatersal-pladser {
   width: min(100%, 750px);
   margin: 20px auto;
   padding: 12px;
@@ -217,14 +229,15 @@ h3 {
   text-align: center;
 }
 
-.theater-seat-map h3 {
+/* Teatersalens navn og antal pladser */
+.teatersal-pladser h3 {
   font-size: 20px;
   margin: 0 0 12px;
   color: #23000c;
 }
 
-/* Scene */
-.stage {
+/* Teatersalens scene */
+.scene {
   width: 45%;
   height: 25px;
   margin: 0 auto 12px;
@@ -239,8 +252,8 @@ h3 {
   border-radius: 3px;
 }
 
-/* Pladskortets rækker */
-.seat-area {
+/* Pladskort */
+.pladskort {
   width: 100%;
   box-sizing: border-box;
   display: flex;
@@ -252,7 +265,8 @@ h3 {
   background: #f5e8d0;
 }
 
-.seat-row {
+/* Pladskortets rækker */
+.plads-raekke {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -261,7 +275,7 @@ h3 {
 }
 
 /* Rækkenumre */
-.row-label {
+.raekke-nummer {
   width: 20px;
   font-size: 15px;
   color: #23000c;
@@ -270,8 +284,8 @@ h3 {
   margin-right: 10px;
 }
 
-/* De enkelte pladser */
-.seat {
+/* Den enkelte plads */
+.plads {
   width: 25px;
   height: 25px;
   min-width: 25px;
@@ -284,40 +298,24 @@ h3 {
   cursor: pointer;
 }
 
-/* Priskategorier */
-.seat.category-a {
+/* Pladser i priskategori A */
+.plads.kategori-a {
   background: #ff1744;
 }
 
-.seat.category-b {
+/* Pladser i priskategori B */
+.plads.kategori-b {
   background: #ffbf00;
   color: #222222;
 }
 
-.seat.category-c {
+/* Pladser i priskategori C */
+.plads.kategori-c {
   background: #00bd70;
 }
 
-/* Valgte pladser */
-.seat.selected {
-  background: #23000c;
-  color: white;
-  outline: 2px solid #c69b50;
-}
-
-/* Fjernede pladser */
-.seat.removed {
-  background: #999999;
-  color: white;
-  cursor: not-allowed;
-}
-
-.seat:disabled {
-  opacity: 1;
-}
-
-/* Balkon overskrift */
-.balcony-label {
+/* Balkonens overskrift */
+.balkon-overskrift {
   width: 100%;
   margin: 25px 0 12px;
   padding-top: 18px;
@@ -329,7 +327,7 @@ h3 {
 }
 
 /* Balkonens pladskort */
-.balcony-area {
+.balkon-pladskort {
   min-height: auto;
   margin-top: 10px;
   padding: 15px 5px;
@@ -338,74 +336,21 @@ h3 {
   background: #f5e8d0;
 }
 
-.balcony-area .seat-row {
+/* Rækkerne på balkonens pladskort */
+.balkon-pladskort .plads-raekke {
   gap: 6px;
   min-width: 320px;
 }
 
-
-/* Selected seats count */
-.selected-count {
-  color: #f1cf86;
-  text-align: center;
-  font-weight: bold;
-  margin-top: 15px;
-  font-size: 20px;
-}
-
-/* Remove seats button */
-.remove-seats-button {
-  font-size: 15px;
-  font-weight: bold;
-  display: block;
-  margin: 18px auto 0;
-  padding: 10px 25px;
-  background: transparent;
-  color: #f5e8d0;
-  border: 1px solid #c69b50;
-  border-radius: 25px;
-  cursor: pointer;
-  transition: 0.2s ease;
-}
-
-.remove-seats-button:hover {
-  background: #c69b50;
-  color: #31000f;
-}
-
-/* Knap til nulstilling af pladskort */
-.reset-seats-button {
-  font-size: 15px;
-  font-weight: bold;
-  display: block;
-  margin: 18px auto 0;
-  padding: 10px 25px;
-  background: transparent;
-  color: #f5e8d0;
-  border: 1px solid #c69b50;
-  border-radius: 25px;
-  cursor: pointer;
-  transition: 0.2s ease;
-}
-
-.reset-seats-button:hover:not(:disabled) {
-  background: #c69b50;
-  color: #31000f;
-}
-
-.reset-seats-button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-/* Create button */
-.create-action {
+/* Placering af knappen til at oprette en forestilling */
+.opret-handling {
   display: flex;
   justify-content: center;
   margin-top: 30px;
 }
 
-.create-button {
+/* Knap til at oprette en forestilling */
+.opret-knap {
   min-width: 190px;
   padding: 14px 30px;
   background: #c69b50;
@@ -418,45 +363,47 @@ h3 {
   transition: background 0.2s ease;
 }
 
-.create-button:hover {
+/* Ændrer opret-knappens baggrund, når musen holdes over den */
+.opret-knap:hover {
   background: #f1cf86;
 }
 
-/* Responsive */
+/* Tilpasning til mindre skærme */
 @media (max-width: 700px) {
+
   .admin-nav {
     flex-wrap: wrap;
     gap: 15px;
     padding: 15px;
   }
 
-  .admin-content {
+  .admin-indhold {
     width: 94%;
   }
 
-  .form-section,
-  .seat-map-section {
+  .formular-sektion,
+  .pladskort-sektion {
     padding: 20px;
   }
 
-  .form-grid {
+  .formular-grid {
     grid-template-columns: 1fr;
   }
 
-  .form-group.full-width {
+  .formular-gruppe.fuld-bredde {
     grid-column: auto;
   }
 
-  .theater-seat-map {
+  .teatersal-pladser {
     padding: 12px 5px;
   }
 
-  .seat-area {
+  .pladskort {
     overflow-x: auto;
     align-items: flex-start;
   }
 
-  .seat-row {
+  .plads-raekke {
     justify-content: flex-start;
   }
 }

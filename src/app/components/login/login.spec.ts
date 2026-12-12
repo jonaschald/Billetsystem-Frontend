@@ -1,21 +1,25 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Login } from './login';
+import { provideHttpClient } from '@angular/common/http';
+import { provideRouter } from '@angular/router';
+import { LoginComponent } from './login';
 
-describe('Login', () => {
-  let component: Login;
-  let fixture: ComponentFixture<Login>;
+describe('LoginComponent', () =>
+{
+  let komponent: LoginComponent;
+  let testKomponent: ComponentFixture<LoginComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Login],
+      imports: [LoginComponent],
+      providers: [provideHttpClient(), provideRouter([])],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(Login);
-    component = fixture.componentInstance;
-    await fixture.whenStable();
+    testKomponent = TestBed.createComponent(LoginComponent);
+    komponent = testKomponent.componentInstance;
+    await testKomponent.whenStable();
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  it('skal kunne oprettes', () => {
+    expect(komponent).toBeTruthy();
   });
 });

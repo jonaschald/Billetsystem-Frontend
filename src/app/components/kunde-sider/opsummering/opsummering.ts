@@ -1,11 +1,7 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
-import {
-  BestillingsService,
-  BestillingsData,
-  OpretBestilling,
-} from '../../../services/bestilling-service';
+import { BestillingsService, BestillingsData, OpretBestilling } from '../../../services/bestilling-service';
 import { DatePipe } from '@angular/common';
 import { OpsummeringService } from '../../../services/opsummering-service';
 
@@ -17,7 +13,7 @@ import { OpsummeringService } from '../../../services/opsummering-service';
   styleUrl: './opsummering.css',
 })
 export class Opsummering implements OnInit {
-  // Rute til localhost:4200/opsumering/opførelsesId
+  // Henter opførelsens ID fra ruten
   private rute = inject(ActivatedRoute);
   opfoerelseId = Number(this.rute.snapshot.paramMap.get('id'));
 
@@ -26,59 +22,60 @@ export class Opsummering implements OnInit {
   loading = this.opsummeringService.readonlyLoading;
   error = this.opsummeringService.readonlyError;
 
-  private bookingService = inject(BestillingsService);
+  private bestillingsService = inject(BestillingsService);
   private router = inject(Router);
 
-  // Loading og error ved oprettelse af bestilling
-  bestillingLoading = this.bookingService.readonlyLoading;
-  bestillingError = this.bookingService.readonlyError;
+  // Loading og error besked ved oprettelse af bestilling
+  bestillingLoading = this.bestillingsService.readonlyLoading;
+  bestillingError = this.bestillingsService.readonlyError;
 
+  // Kundens kontaktoplysninger
   bestilling: BestillingsData | null;
-  customerName = '';
-  customerEmail = '';
-  customerPhone = '';
-  acceptedTerms = false;
+  kundeNavn = '';
+  kundeEmail = '';
+  kundeTelefon = '';
+  accepteretHandelsbetingelser = false;
 
   constructor() {
-    this.bestilling = this.bookingService.hentBestilling();
+    this.bestilling = this.bestillingsService.hentBestilling();
   }
 
-  // Henter oplysniner om den valgte opførsel
+  // Henter oplysninger om den valgte opførelse
   ngOnInit() {
-    this.opsummeringService.loadOpsummering(this.opfoerelseId);
+    this.opsummeringService.hentOpsummering(this.opfoerelseId);
   }
 
   // Opretter kundens bestilling i databasen
-  confirmOrder() {
+  bekraeftBestilling() {
     if (
       !this.bestilling ||
       this.bestilling.opfoerelseId !== this.opfoerelseId ||
-      !this.customerName.trim() ||
-      !this.customerEmail.trim() ||
-      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.customerEmail) ||
-      !this.acceptedTerms ||
+      !this.kundeNavn.trim() ||
+      !this.kundeEmail.trim() ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.kundeEmail) ||
+      !this.accepteretHandelsbetingelser ||
       this.bestillingLoading()
     ) {
       return;
     }
 
-    // Oplysninger der seldes til backenden
+    // Oplysninger der sendes til backenden
     const data: OpretBestilling = {
       opfoerelseId: this.opfoerelseId,
-      kundeNavn: this.customerName.trim(),
-      kundeEmail: this.customerEmail.trim(),
-      kundeTelefon: this.customerPhone.trim() || null,
+      kundeNavn: this.kundeNavn.trim(),
+      kundeEmail: this.kundeEmail.trim(),
+      kundeTelefon: this.kundeTelefon.trim() || null,
       voksenBilletter: this.bestilling.voksenBilletter,
       boerneBilletter: this.bestilling.boerneBilletter,
-      pladsIds: this.bestilling.valgtePladser.map(plads => plads.id)
+      pladsIds: this.bestilling.valgtePladser.map((plads) => plads.id),
     };
 
     const bestilling = this.bestilling;
 
     // Opretter bestilling i databasen
-    this.bookingService.gemBestillingIDatabase(data, svar => {
+    this.bestillingsService.gemBestillingIDatabase(data, (svar) => {
       // Gemmer oplysninger fra den oprettede bestilling
-      this.bookingService.gemBestilling({
+      this.bestillingsService.gemBestilling({
         ...bestilling,
         bestillingsId: svar.id,
         opfoerelseId: svar.opfoerelseId,
@@ -89,7 +86,7 @@ export class Opsummering implements OnInit {
         samletPris: svar.totalPris,
       });
 
-      // Navigerer til bekræftelsessiden
+      // Navigerer til ordrebekræftelse
       this.router.navigate(['/ordrebekraeftelse', svar.id]);
     });
   }

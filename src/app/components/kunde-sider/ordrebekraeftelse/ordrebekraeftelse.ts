@@ -12,7 +12,7 @@ import { OpsummeringService } from '../../../services/opsummering-service';
   styleUrl: './ordrebekraeftelse.css',
 })
 export class Ordrebekraeftelse implements OnInit {
-  // Rute til localhost:4200/ordrebekraeftelse/bestillingsId
+  // Henter bestillingens ID fra ruten
   private rute = inject(ActivatedRoute);
   bestillingsId = Number(this.rute.snapshot.paramMap.get('id'));
 
@@ -25,22 +25,21 @@ export class Ordrebekraeftelse implements OnInit {
 
   // Henter oplysninger om den valgte opførsel
   ngOnInit() {
-    if (this.bestilling && this.bestilling.bestillingsId === this.bestillingsId)
-    {
-      this.opsummeringService.loadOpsummering(this.bestilling.opfoerelseId);
+    if (this.bestilling && this.bestilling.bestillingsId === this.bestillingsId) {
+      this.opsummeringService.hentOpsummering(this.bestilling.opfoerelseId);
     } else {
       this.bestilling = null;
     }
   }
 
-  constructor(private bookingService: BestillingsService) {
-    this.bestilling = this.bookingService.hentBestilling();
+  constructor(private bestillingsService: BestillingsService) {
+    this.bestilling = this.bestillingsService.hentBestilling();
   }
 
   // Beskytter tekst mod HTML-kode
-  private escapeHtml(value: string): string {
-    return value.replace(/[&<>"']/g, (char) => {
-      const entities: { [key: string]: string } = {
+  private beskytHtml(vaerdi: string): string {
+    return vaerdi.replace(/[&<>"']/g, (tegn) => {
+      const htmlTegn: { [noegle: string]: string } = {
         '&': '&amp;',
         '<': '&lt;',
         '>': '&gt;',
@@ -48,46 +47,46 @@ export class Ordrebekraeftelse implements OnInit {
         "'": '&#39;',
       };
 
-      return entities[char];
+      return htmlTegn[tegn];
     });
   }
 
   // Opretter en PDF-venlig bekræftelse via browserens printfunktion
-  downloadConfirmation() {
+  downloadOrdrebekraeftelse() {
     if (!this.bestilling) return;
 
-    const booking = this.bestilling;
-    const printWindow = window.open('', '_blank');
+    const bestilling = this.bestilling;
+    const udskriftsvindue = window.open('', '_blank');
 
-    if (!printWindow) {
+    if (!udskriftsvindue) {
       alert('Tillad pop op-vinduer for at gemme bekræftelsen.');
       return;
     }
 
-    const seats = booking.valgtePladser
+    const pladser = bestilling.valgtePladser
       .map(
-        (seat) => `
+        (plads) => `
       <tr>
-        <td>${seat.raekke}</td>
-        <td>${seat.pladsNummer}</td>
-        <td>${seat.kategori}</td>
+        <td>${plads.raekke}</td>
+        <td>${plads.pladsNummer}</td>
+        <td>${plads.kategori}</td>
       </tr>
     `,
       )
       .join('');
 
-    const customerName = this.escapeHtml(booking.kundeNavn || '');
-    const customerEmail = this.escapeHtml(booking.kundeEmail || '');
-    const customerPhone = this.escapeHtml(booking.kundeTelefon || '');
-    const bookingNumber = this.escapeHtml(booking.bestillingsNummer || '');
+    const kundeNavn = this.beskytHtml(bestilling.kundeNavn || '');
+    const kundeEmail = this.beskytHtml(bestilling.kundeEmail || '');
+    const kundeTelefon = this.beskytHtml(bestilling.kundeTelefon || '');
+    const bestillingsNummer = this.beskytHtml(bestilling.bestillingsNummer || '');
 
-    // html til download af ordrebekræftelses dokumentet
-    printWindow.document.write(`
+    // HTML og CSS til den ordrebekræftelse, kunden kan downloade
+    udskriftsvindue.document.write(`
       <!DOCTYPE html>
       <html lang="da">
       <head>
         <meta charset="UTF-8">
-        <title>Ordrebekræftelse - ${bookingNumber}</title>
+        <title>Ordrebekræftelse - ${bestillingsNummer}</title>
 
         <style>
           body {
@@ -97,18 +96,18 @@ export class Ordrebekraeftelse implements OnInit {
             background: #fff;
           }
 
-          .header {
+          .side-hoved {
             text-align: center;
             border-bottom: 3px solid #c69b50;
             padding-bottom: 20px;
           }
 
-          .header h1 {
+          .side-hoved h1 {
             color: #6b182d;
             margin-bottom: 5px;
           }
 
-          .booking-number {
+          .bestillingsnummer {
             text-align: center;
             background: #f5eee3;
             padding: 15px;
@@ -123,7 +122,7 @@ export class Ordrebekraeftelse implements OnInit {
             margin-top: 30px;
           }
 
-          .info p {
+          .kunde-info p {
             margin: 10px 0;
           }
 
@@ -144,7 +143,7 @@ export class Ordrebekraeftelse implements OnInit {
             color: white;
           }
 
-          .total {
+          .samlet-pris {
             margin-top: 30px;
             padding: 20px;
             background: #f5eee3;
@@ -153,7 +152,7 @@ export class Ordrebekraeftelse implements OnInit {
             font-weight: bold;
           }
 
-          .footer {
+          .side-fod {
             margin-top: 50px;
             text-align: center;
             color: #777;
@@ -169,27 +168,27 @@ export class Ordrebekraeftelse implements OnInit {
       </head>
 
       <body>
-        <header class="header">
+        <header class="side-hoved">
           <h1>Det Kongelige Lille Teater</h1>
           <p>Ordrebekræftelse</p>
         </header>
 
-        <div class="booking-number">
-          <strong>Bookingnummer: ${bookingNumber}</strong>
+        <div class="bestillingsnummer">
+          <strong>Bookingnummer: ${bestillingsNummer}</strong>
         </div>
 
-        <section class="info">
+        <section class="kunde-info">
           <h2>Kundeinformation</h2>
-          <p><strong>Navn:</strong> ${customerName}</p>
-          <p><strong>E-mail:</strong> ${customerEmail}</p>
-          <p><strong>Telefon:</strong> ${customerPhone}</p>
+          <p><strong>Navn:</strong> ${kundeNavn}</p>
+          <p><strong>E-mail:</strong> ${kundeEmail}</p>
+          <p><strong>Telefon:</strong> ${kundeTelefon}</p>
         </section>
 
         <section>
           <h2>Billetinformation</h2>
-          <p><strong>Voksenbilletter:</strong> ${booking.voksenBilletter}</p>
-          <p><strong>Børnebilletter:</strong> ${booking.boerneBilletter}</p>
-          <p><strong>Antal billetter:</strong> ${booking.voksenBilletter + booking.boerneBilletter}</p>
+          <p><strong>Voksenbilletter:</strong> ${bestilling.voksenBilletter}</p>
+          <p><strong>Børnebilletter:</strong> ${bestilling.boerneBilletter}</p>
+          <p><strong>Antal billetter:</strong> ${bestilling.voksenBilletter + bestilling.boerneBilletter}</p>
 
           <h3>Valgte pladser</h3>
 
@@ -202,16 +201,16 @@ export class Ordrebekraeftelse implements OnInit {
               </tr>
             </thead>
             <tbody>
-              ${seats}
+              ${pladser}
             </tbody>
           </table>
         </section>
 
-        <div class="total">
-          Samlet pris: ${booking.samletPris} kr.
+        <div class="samlet-pris">
+          Samlet pris: ${bestilling.samletPris} kr.
         </div>
 
-        <footer class="footer">
+        <footer class="side-fod">
           Tak for din bestilling!<br>
           Det Kongelige Lille Teater
         </footer>
@@ -225,6 +224,6 @@ export class Ordrebekraeftelse implements OnInit {
       </html>
     `);
 
-    printWindow.document.close();
+    udskriftsvindue.document.close();
   }
 }

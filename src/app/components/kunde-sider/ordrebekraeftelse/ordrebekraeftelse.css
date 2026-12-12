@@ -1,6 +1,5 @@
-
 /* Sidens baggrund og placering */
-.confirmation-page {
+.ordrebekraeftelse-side {
   min-height: 100vh;
   padding: 40px 20px;
   background: url('/theater-background.png') center / cover no-repeat;
@@ -10,8 +9,8 @@
   box-sizing: border-box;
 }
 
-/* Hovedpanel med baggrund, ramme og skygge */
-.confirmation-panel {
+/* Sidens hovedpanel */
+.ordrebekraeftelse-panel {
   width: 100%;
   max-width: 950px;
   padding: 35px;
@@ -24,7 +23,7 @@
 }
 
 /* Sidehoved med titel og logo */
-.confirmation-header {
+.side-hoved {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -35,7 +34,7 @@
 }
 
 /* Sidens overskrift */
-.confirmation-header h1 {
+.side-hoved h1 {
   color: #f1cf86;
   font-size: 50px;
   margin: 0;
@@ -43,21 +42,21 @@
 }
 
 /* Teatrets logo */
-.theater-logo {
+.teater-logo {
   width: 110px;
   max-height: 90px;
   object-fit: contain;
 }
 
 /* Sektion med besked om gennemført bestilling */
-.confirmation-message {
+.bekraeftelses-besked {
   text-align: center;
   padding: 25px 15px;
   margin-bottom: 25px;
 }
 
 /* Ikon, der viser, at bestillingen er gennemført */
-.success-icon {
+.bekraeftelses-ikon {
   width: 65px;
   height: 65px;
   margin: 0 auto 15px;
@@ -69,20 +68,20 @@
 }
 
 /* Overskrift i bekræftelsesbeskeden */
-.confirmation-message h2 {
+.bekraeftelses-besked h2 {
   color: #f1cf86;
   font-size: 30px;
 }
 
 /* Tekst i bekræftelsesbeskeden */
-.confirmation-message p {
+.bekraeftelses-besked p {
   color: #f5e8d0;
   line-height: 1.7;
   font-size: 20px;
 }
 
 /* Sektioner med oplysninger om bestillingen */
-.confirmation-section {
+.ordrebekraeftelse-sektion {
   margin-bottom: 25px;
   padding: 22px;
   border: 1px solid rgba(212, 173, 105, 0.45);
@@ -91,7 +90,7 @@
 }
 
 /* Overskrifter i informationssektionerne */
-.confirmation-section h2 {
+.ordrebekraeftelse-sektion h2 {
   color: #f1cf86;
   font-size: 25px;
   margin: 0 0 20px;
@@ -100,52 +99,52 @@
 }
 
 /* Gitter til visning af bestillingsoplysninger */
-.confirmation-grid {
+.ordrebekraeftelse-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
 }
 
-/* Bestillingsnummer fylder hele rækken */
-.bestillingsnummer{
-  grid-column: 1 /-1;
+/* Bestillingsnummeret fylder hele rækken */
+.bestillingsnummer {
+  grid-column: 1 / -1;
 }
 
 /* Gruppering af oplysninger i hvert felt */
-.confirmation-grid > div {
+.ordrebekraeftelse-grid > div {
   display: flex;
   flex-direction: column;
   gap: 6px;
 }
 
 /* Fremhæver overskrifterne for oplysninger og pladser */
-.confirmation-grid strong,
-.confirmation-seats strong {
+.ordrebekraeftelse-grid strong,
+.valgte-pladser strong {
   color: #f1cf86;
   font-size: 20px;
 }
 
-/* Styling af bestillingsoplysningerne */
-.confirmation-grid span {
+/* Bestillingsoplysningernes udseende */
+.ordrebekraeftelse-grid span {
   color: #f5e8d0;
   font-size: 18px;
 }
 
 /* Sektion med kundens valgte pladser */
-.confirmation-seats {
+.valgte-pladser {
   margin-top: 25px;
   padding-top: 15px;
   border-top: 1px solid rgba(212, 173, 105, 0.35);
 }
 
 /* Oplysninger om hver valgt plads */
-.confirmation-seats p {
+.valgte-pladser p {
   margin: 10px 0;
   color: #f5e8d0;
 }
 
 /* Sektion med den samlede pris */
-.confirmation-price {
+.samlet-pris {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -158,13 +157,13 @@
 }
 
 /* Fremhæver den samlede pris */
-.confirmation-price strong {
+.samlet-pris strong {
   color: #f1cf86;
   font-size: 25px;
 }
 
-/* Sektion med knapper */
-.confirmation-actions {
+/* Placering af knapper nederst på siden */
+.bestilling-knapper {
   display: flex;
   justify-content: space-between;
   gap: 20px;
@@ -173,9 +172,9 @@
   border-top: 1px solid #d4ad69;
 }
 
-/* Fælles styling for knapperne */
-.download-button,
-.home-button {
+/* Knappernes fælles udseende */
+.download-knap,
+.forside-knap {
   min-width: 190px;
   padding: 13px 25px;
   border-radius: 7px;
@@ -185,67 +184,67 @@
   transition: 0.2s ease;
 }
 
-/* Knap til download af bestillingsbekræftelsen */
-.download-button {
+/* Knap til download af ordrebekræftelsen */
+.download-knap {
   background: #c69b50;
   color: #23000c;
   border: none;
 }
 
-/* Ændrer downloadknappens udseende ved mouseover */
-.download-button:hover {
+/* Ændrer downloadknappens udseende, når musen holdes over den */
+.download-knap:hover {
   background: #e0bb76;
   transform: translateY(-2px);
 }
 
 /* Knap til at vende tilbage til forsiden */
-.home-button {
+.forside-knap {
   background: transparent;
   border: 1px solid #d4ad69;
   color: #f1cf86;
 }
 
-/* Ændrer hjemknappens baggrund ved mouseover */
-.home-button:hover {
+/* Ændrer forsideknappens baggrund, når musen holdes over den */
+.forside-knap:hover {
   background: rgba(212, 173, 105, 0.15);
 }
 
-/* Responsivt design */
+/* Tilpasning til mindre skærme */
 @media (max-width: 650px) {
-  .confirmation-page {
+  .ordrebekraeftelse-side {
     padding: 15px 10px;
   }
 
-  .confirmation-panel {
+  .ordrebekraeftelse-panel {
     padding: 20px 15px;
   }
 
-  .confirmation-header h1 {
+  .side-hoved h1 {
     font-size: 25px;
   }
 
-  .confirmation-grid {
+  .ordrebekraeftelse-grid {
     grid-template-columns: 1fr;
   }
 
-  .confirmation-section {
+  .ordrebekraeftelse-sektion {
     padding: 16px;
   }
 
-  .confirmation-actions {
+  .bestilling-knapper {
     flex-direction: column;
   }
 
-  .download-button,
-  .home-button {
+  .download-knap,
+  .forside-knap {
     width: 100%;
   }
 
-  .confirmation-price {
+  .samlet-pris {
     font-size: 18px;
   }
 
-  .confirmation-price strong {
+  .samlet-pris strong {
     font-size: 25px;
   }
 }

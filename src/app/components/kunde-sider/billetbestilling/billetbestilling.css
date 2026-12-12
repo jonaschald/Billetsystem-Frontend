@@ -7,9 +7,8 @@
   box-sizing: border-box;
 }
 
-/* Main page */
-
-.billetbestilling-page {
+/* Sidens baggrund */
+.billetbestilling-side {
   min-height: 100vh;
   width: 100%;
   padding: 30px 20px;
@@ -19,8 +18,7 @@
   background: url('/theater-background.png') center / cover no-repeat;
 }
 
-/* Main panel */
-
+/* Sidens hovedpanel */
 .billetbestilling-panel {
   width: 100%;
   max-width: 1200px;
@@ -33,9 +31,8 @@
   box-shadow: 0 5px 25px rgba(0, 0, 0, 0.4);
 }
 
-/* Header */
-
-.booking-header {
+/* Sidehoved */
+.side-hoved {
   min-height: 105px;
   display: flex;
   justify-content: space-between;
@@ -43,14 +40,15 @@
   padding: 0 15px;
 }
 
-.booking-header h1 {
+.side-hoved h1 {
   color: #f1cf86;
   font-size: 50px;
   font-weight: 600;
   margin: 0;
 }
 
-.theater-logo {
+/* Teatrets logo */
+.teater-logo {
   width: 170px;
   height: 100px;
   object-fit: contain;
@@ -58,9 +56,8 @@
   margin-bottom: 15px;
 }
 
-/* Performance information */
-
-.booking-performance {
+/* Information om opførelsen */
+.opfoerelse-info {
   display: grid;
   grid-template-columns: 17% 57% 26%;
   min-height: 65px;
@@ -69,7 +66,7 @@
   border: 1px solid #d4ad69;
 }
 
-.booking-performance > div {
+.opfoerelse-info > div {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -81,14 +78,13 @@
   font-size: 20px;
 }
 
-.booking-performance > div:last-child {
+.opfoerelse-info > div:last-child {
   border-right: none;
   background: #c69b50;
 }
 
-/* Seat legend */
-
-.seat-legend {
+/* Forklaring af pladser og priskategorier */
+.plads-forklaring {
   min-height: 50px;
   margin: 10px 0;
   padding: 8px 12px;
@@ -101,12 +97,12 @@
   border-radius: 5px;
 }
 
-.seat-legend > strong {
+.plads-forklaring > strong {
   font-size: 20px;
   color: #23000c;
 }
 
-.legend-item {
+.forklaring-element {
   display: flex;
   align-items: center;
   gap: 5px;
@@ -115,7 +111,7 @@
   color: #23000c;
 }
 
-.seat-symbol {
+.plads-symbol {
   width: 20px;
   height: 20px;
   min-height: 20px;
@@ -129,29 +125,28 @@
   font-weight: bold;
 }
 
-/* Seat categories */
-
-.category-a {
+/* Pladsernes priskategorier */
+.kategori-a {
   background: #ff1744;
 }
 
-.category-b {
+.kategori-b {
   background: #ffbf00;
   color: #222222;
 }
 
-.category-c {
+.kategori-c {
   background: #00bd70;
 }
 
-.sold-seat {
+/* Solgte pladser */
+.solgt-plads {
   background: #999999;
   border: 1px solid #777777;
 }
 
-/* Main booking content */
-
-.booking-content {
+/* Billetbestillingens indhold */
+.bestilling-indhold {
   display: grid;
   grid-template-columns: 44% 56%;
   gap: 12px;
@@ -159,34 +154,35 @@
   margin-top: 15px;
 }
 
-/* Sidebar */
-
-.booking-sidebar {
+/* Sidepanel med bestillingsoplysninger */
+.bestilling-sidepanel {
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 
-.ticket-counter,
-.selected-seats {
+/* Billetvælger og valgte pladser */
+.billet-taeller,
+.valgte-pladser {
   background: #f5e8d0;
   border: 1px solid #d4ad69;
   padding: 15px;
 }
 
-.ticket-counter p {
+.billet-taeller p {
   font-size: 20px;
 }
 
-.ticket-counter h3,
-.selected-seats h3 {
+.billet-taeller h3,
+.valgte-pladser h3 {
   font-size: 20px;
   font-weight: 600;
   margin: 0 0 12px;
   color: #23000c;
 }
 
-.ticket-row {
+/* Rækker med valg af antal billetter */
+.billet-raekke {
   display: grid;
   grid-template-columns: 1fr 25px 25px 25px;
   align-items: center;
@@ -196,16 +192,17 @@
   font-size: 18px;
 }
 
-.ticket-row small {
+.billet-raekke small {
   display: block;
   font-size: 15px;
 }
 
-.ticket-row strong {
+.billet-raekke strong {
   text-align: center;
 }
 
-.ticket-row button {
+/* Plus- og minusknapper */
+.billet-raekke button {
   width: 25px;
   height: 25px;
   border: 1px solid #d4ad69;
@@ -216,12 +213,11 @@
   cursor: pointer;
 }
 
-.ticket-row button:hover {
+.billet-raekke button:hover {
   background: #f1cf86;
 }
 
-/* Reservation timer */
-
+/* Reservationens nedtælling */
 .reservation-timer {
   min-height: 38px;
   display: flex;
@@ -234,21 +230,19 @@
   font-weight: 600;
 }
 
-/* Selected seats */
-
-.selected-seats {
+/* Valgte pladser */
+.valgte-pladser {
   min-height: 85px;
 }
 
-.selected-seats p {
+.valgte-pladser p {
   margin: 5px 0;
   font-size: 18px;
   color: #23000c;
 }
 
-/* Theater seating */
-
-.theater-seating {
+/* Teatersalens pladser */
+.teatersal-pladser {
   text-align: center;
   min-width: 0;
   padding: 12px;
@@ -256,13 +250,14 @@
   border: 1px solid #d4ad69;
 }
 
-.theater-seating h3 {
+.teatersal-pladser h3 {
   font-size: 20px;
   margin: 0 0 12px;
   color: #23000c;
 }
 
-.stage {
+/* Teatersalens scene */
+.scene {
   width: 45%;
   height: 25px;
   margin: 0 auto 12px;
@@ -277,9 +272,8 @@
   border-radius: 3px;
 }
 
-/* Seating map */
-
-.seating-map {
+/* Pladskort */
+.pladskort {
   display: flex;
   flex-direction: column;
   gap: 5px;
@@ -289,7 +283,8 @@
   background: #f5e8d0;
 }
 
-.seat-row {
+/* Pladskortets rækker */
+.plads-raekke {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -297,7 +292,8 @@
   min-width: 480px;
 }
 
-.row-number {
+/* Rækkenumre */
+.raekke-nummer {
   width: 20px;
   font-size: 15px;
   color: #23000c;
@@ -306,7 +302,8 @@
   text-align: right;
 }
 
-.seat {
+/* Den enkelte plads */
+.plads {
   width: 25px;
   height: 25px;
   min-width: 20px;
@@ -319,45 +316,47 @@
   cursor: pointer;
 }
 
-.seat.category-a {
+/* Pladsernes farver efter priskategori */
+.plads.kategori-a {
   background: #ff1744;
 }
 
-.seat.category-b {
+.plads.kategori-b {
   background: #ffbf00;
   color: #222222;
 }
 
-.seat.category-c {
+.plads.kategori-c {
   background: #00bd70;
 }
 
-.seat.sold-seat {
+/* Solgte pladser på pladskortet */
+.plads.solgt-plads {
   background: #999999;
   cursor: not-allowed;
 }
 
-.seat.selected-seat {
+/* Valgte pladser på pladskortet */
+.plads.valgt-plads {
   background: #23000c;
   outline: 2px solid #c69b50;
 }
 
-.seat:disabled {
+/* Deaktiverede pladser */
+.plads:disabled {
   opacity: 1;
 }
 
-/* Balkon heading */
-
-.theater-seating .balcony-heading {
+/* Balkonens overskrift */
+.teatersal-pladser .balkon-overskrift {
   margin: 25px 0 12px;
   padding-top: 18px;
   border-top: 2px solid #d4ad69;
   color: #23000c;
 }
 
-/* Balkon seating map */
-
-.balcony-seating-map {
+/* Balkonens pladskort */
+.balkon-pladskort {
   min-height: auto;
   margin-top: 10px;
   padding: 15px 5px;
@@ -366,12 +365,12 @@
   background: #f5e8d0;
 }
 
-.balcony-seating-map .seat-row {
+.balkon-pladskort .plads-raekke {
   gap: 6px;
   min-width: 320px;
 }
 
-.balcony-seating-map .seat {
+.balkon-pladskort .plads {
   width: 25px;
   height: 25px;
   min-width: 20px;
@@ -379,16 +378,15 @@
   font-size: 15px;
 }
 
-/* Footer buttons */
-
-.booking-actions {
+/* Knapper nederst på siden */
+.bestilling-knapper {
   display: flex;
   justify-content: center;
   gap: 12px;
   margin-top: 20px;
 }
 
-.booking-actions button {
+.bestilling-knapper button {
   min-width: 100px;
   padding: 9px 18px;
   border: 1px solid #d4ad69;
@@ -401,23 +399,23 @@
   transition: 0.2s;
 }
 
-.booking-actions button:hover {
+.bestilling-knapper button:hover {
   background: #f1cf86;
 }
 
-.booking-actions .cancel-button {
+/* Annuller-knap */
+.bestilling-knapper .annuller-knap {
   background: transparent;
   color: #f1cf86;
 }
 
-.booking-actions .cancel-button:hover {
+.bestilling-knapper .annuller-knap:hover {
   background: #c69b50;
   color: #23000c;
 }
 
 /* Samlet pris */
-
-.total-price {
+.samlet-pris {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -427,18 +425,17 @@
   color: #23000c;
 }
 
-.total-price h3 {
+.samlet-pris h3 {
   margin: 0;
   font-size: 20px;
 }
 
-.total-price strong {
+.samlet-pris strong {
   font-size: 20px;
 }
 
 /* Reservationens udløbne tid */
-
-.reservation-timer.timer-expired {
+.reservation-timer.timer-udloebet {
   background: #8b0000;
   color: #ffffff;
   border: 1px solid #d4ad69;
@@ -446,17 +443,15 @@
 }
 
 /* Deaktiverede knapper */
-
-.booking-actions button:disabled {
+.bestilling-knapper button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
 
-/* Responsive */
-
+/* Tilpasning til mindre skærme */
 @media (max-width: 700px) {
 
-  .billetbestilling-page {
+  .billetbestilling-side {
     padding: 12px;
   }
 
@@ -464,46 +459,46 @@
     padding: 12px;
   }
 
-  .booking-header h1 {
+  .side-hoved h1 {
     font-size: 22px;
   }
 
-  .theater-logo {
+  .teater-logo {
     width: 110px;
     height: 75px;
   }
 
-  .booking-content {
+  .bestilling-indhold {
     grid-template-columns: 1fr;
   }
 
-  .seat-legend {
+  .plads-forklaring {
     flex-wrap: wrap;
     justify-content: flex-start;
   }
 
-  .booking-performance {
+  .opfoerelse-info {
     grid-template-columns: 20% 45% 35%;
   }
 
-  .booking-performance > div {
+  .opfoerelse-info > div {
     font-size: 11px;
   }
 
-  .seating-map {
+  .pladskort {
     overflow-x: auto;
     align-items: flex-start;
   }
 
-  .seat-row {
+  .plads-raekke {
     justify-content: flex-start;
   }
 
-  .balcony-seating-map {
+  .balkon-pladskort {
     overflow-x: auto;
   }
 
-  .balcony-seating-map .seat-row {
+  .balkon-pladskort .plads-raekke {
     min-width: 320px;
   }
 }

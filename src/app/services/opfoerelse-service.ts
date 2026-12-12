@@ -1,14 +1,13 @@
-import { inject, Injectable } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../environments/environment';
 import { OpretOpfoerelse } from '../models/opret-opfoerelse.model';
 import { OpfoerelseOversigt } from '../models/opfoerelse-oversigt.model';
 import { Forestilling } from '../models/forestilling.model';
 
-@Injectable({
-  providedIn: 'root',
-})
-export default class OpfoerelseService {
+@Service()
+export default class OpfoerelseService
+{
   private readonly apiUrl = `${environment.apiUrl}/Opfoerelser`;
 
   private http = inject(HttpClient);

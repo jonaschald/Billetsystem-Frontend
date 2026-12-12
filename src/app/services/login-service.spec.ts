@@ -9,7 +9,7 @@ describe('LoginService', () => {
     service = TestBed.inject(LoginService);
   });
 
-  it('should be created', () => {
+  it('skal kunne oprettes', () => {
     expect(service).toBeTruthy();
   });
 });

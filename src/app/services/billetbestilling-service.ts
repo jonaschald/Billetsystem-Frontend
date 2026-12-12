@@ -4,7 +4,8 @@ import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Billetbestilling } from '../models/billetbestilling.models';
 
 @Service()
-export class BilletbestillingService {
+export class BilletbestillingService
+{
   private readonly apiUrl = `${environment.apiUrl}/billetbestilling`;
 
   private http = inject(HttpClient);
@@ -18,7 +19,7 @@ export class BilletbestillingService {
   private readonly error = signal<string | null>(null);
   readonly readonlyError = this.error.asReadonly();
 
-  // Metode der henter oplysninger om den valgte opførelse
+  // Henter oplysninger om den valgte opførelse
   // samt de tilhørende pladser i teatersalen
   hentBilletbestilling(id: number): void {
     this.loading.set(true);
@@ -30,7 +31,6 @@ export class BilletbestillingService {
         this.billetbestilling.set(data);
         this.loading.set(false);
       },
-
       error: (err: HttpErrorResponse) => {
         this.error.set(this.toMessage(err));
         this.loading.set(false);
@@ -38,6 +38,7 @@ export class BilletbestillingService {
     });
   }
 
+  // Returnerer en fejlbesked ud fra serverens statuskode
   private toMessage(err: HttpErrorResponse): string {
     if (err.status === 0) {
       return 'Fejl: Kunne ikke forbinde til serveren.';

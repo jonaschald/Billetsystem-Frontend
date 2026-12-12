@@ -1,5 +1,4 @@
-
-<div class="admin-container">
+<div class="admin-side">
 
   <!-- Navigation -->
   <nav class="admin-nav">
@@ -10,17 +9,18 @@
     </div>
 
     <a routerLink="/admin">Opret forestilling</a>
-    <a class="active">Opret opførelse</a>
+    <a class="aktiv">Opret opførelse</a>
     <button type="button" (click)="logUd()">Log ud</button>
   </nav>
 
-  <main class="admin-content">
+  <main class="admin-indhold">
 
-    <!-- Opret ny opførelse -->
-    <section class="opfoerelse-form">
+    <!-- Formular til oprettelse af en ny opførelse -->
+    <section class="formular-sektion">
       <h2>Opret opførelse</h2>
 
-      <div class="form-group">
+      <!-- Valg af forestilling -->
+      <div class="formular-gruppe">
         <label for="forestilling">Vælg forestilling: *</label>
         <select id="forestilling" [(ngModel)]="valgtForestillingId">
           <option [ngValue]="null" disabled>Vælg en forestilling</option>
@@ -33,19 +33,24 @@
         </select>
       </div>
 
-      <div class="form-row">
-        <div class="form-group">
+      <!-- Valg af dato og tidspunkt -->
+      <div class="formular-raekke">
+
+        <!-- Valg af dato -->
+        <div class="formular-gruppe">
           <label for="dato">Dato: *</label>
           <input type="date" id="dato" [(ngModel)]="dato" required>
         </div>
 
-        <div class="form-group">
+        <!-- Valg af tidspunkt -->
+        <div class="formular-gruppe">
           <label for="tid">Tidspunkt: *</label>
           <input type="time" id="tid" [(ngModel)]="tid" required>
         </div>
       </div>
 
-      <div class="form-group">
+      <!-- Valg af opførelsens status -->
+      <div class="formular-gruppe">
         <label for="status">Status: *</label>
         <select id="status" [(ngModel)]="status">
           <option [ngValue]="0">Åben</option>
@@ -56,17 +61,17 @@
     </section>
 
     <!-- Knap til oprettelse af opførelse -->
-    <div class="create-action">
-      <button type="button" class="create-button" (click)="opretOpfoerelse()" [disabled]="opretter()">
+    <div class="opret-handling">
+      <button type="button" class="opret-knap" (click)="opretOpfoerelse()" [disabled]="opretter()">
         Opret opførelse
       </button>
     </div>
 
-    <!-- Eksisterende opførelser -->
-    <section class="opfoerelse-list">
+    <!-- Oversigt over eksisterende opførelser -->
+    <section class="opfoerelse-liste">
       <h2>Eksisterende opførelser</h2>
-
       <table>
+        <!-- Tabeloverskrifter -->
         <thead>
         <tr>
           <th>Forestilling</th>
@@ -76,6 +81,7 @@
         </tr>
         </thead>
 
+        <!-- Viser alle eksisterende opførelser -->
         <tbody>
           @for (opfoerelse of opfoerelser(); track opfoerelse.id) {
             <tr>
@@ -85,6 +91,7 @@
               <td>{{ opfoerelse.status }}</td>
             </tr>
           } @empty {
+            <!-- Vises, hvis der ikke findes nogen opførelser -->
             <tr>
               <td colspan="4">Ingen opførelser endnu</td>
             </tr>
@@ -92,6 +99,5 @@
         </tbody>
       </table>
     </section>
-
   </main>
 </div>

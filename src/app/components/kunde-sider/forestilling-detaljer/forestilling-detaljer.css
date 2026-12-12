@@ -1,12 +1,10 @@
-
 :host {
   display: block;
   min-height: 100vh;
 }
 
 /* Hovedside med teatrets baggrund */
-
-.detaljer-page {
+.detaljer-side {
   min-height: 100vh;
   padding: 30px 20px;
   box-sizing: border-box;
@@ -17,7 +15,6 @@
 }
 
 /* Hovedpanel med ramme og baggrundsfarve */
-
 .detaljer-panel {
   width: 100%;
   max-width: 1200px;
@@ -31,8 +28,7 @@
 }
 
 /* Sidehoved med tilbage-link og teatrets logo */
-
-.detaljer-header {
+.side-hoved {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
@@ -40,8 +36,7 @@
 }
 
 /* Link til den forrige side */
-
-.back-link {
+.tilbage-link {
   color: #f1cf86;
   text-decoration: none;
   font-size: 20px;
@@ -49,14 +44,12 @@
 }
 
 /* Ændrer linkets farve, når musen holdes over det */
-
-.back-link:hover {
+.tilbage-link:hover {
   color: #ffffff;
 }
 
 /* Teatrets logo i sidehovedet */
-
-.theater-logo {
+.teater-logo {
   width: 170px;
   height: 115px;
   object-fit: cover;
@@ -65,8 +58,7 @@
 }
 
 /* Forestillingens titel */
-
-.forestilling-title {
+.forestilling-titel {
   color: #f1cf86;
   font-size: 50px;
   font-weight: 600;
@@ -74,7 +66,6 @@
 }
 
 /* Information om forestillingen med billede og beskrivelse */
-
 .forestilling-info {
   display: grid;
   grid-template-columns: 200px 1fr;
@@ -84,8 +75,7 @@
 }
 
 /* Billede af forestillingen */
-
-.forestilling-image img {
+.forestilling-billede img {
   width: 200px;
   height: 140px;
   background: #f5e8d0;
@@ -99,8 +89,7 @@
 }
 
 /* Felt med forestillingens beskrivelse */
-
-.forestilling-description {
+.forestilling-beskrivelse {
   min-height: 140px;
   padding: 15px;
   box-sizing: border-box;
@@ -110,23 +99,20 @@
 }
 
 /* Tekst i forestillingens beskrivelse */
-
-.forestilling-description p {
+.forestilling-beskrivelse p {
   font-size: 20px;
   font-weight: 500;
   margin: 0;
 }
 
 /* Sektion med oversigt over forestillingens opførelser */
-
-.opfoerelser-section {
+.opfoerelser-sektion {
   width: 100%;
   overflow-x: auto;
 }
 
-/* Tabel med datoer, tidspunkter og bookingmuligheder */
-
-.opfoerelser-table {
+/* Tabel med datoer, tidspunkter og billetbestilling */
+.opfoerelser-tabel {
   width: 100%;
   border-collapse: collapse;
   background: #f5e8d0;
@@ -134,8 +120,7 @@
 }
 
 /* Tabeloverskrifter */
-
-.opfoerelser-table th {
+.opfoerelser-tabel th {
   background: #c69b50;
   color: #23000c;
   font-size: 25px;
@@ -146,47 +131,44 @@
 }
 
 /* Celler med oplysninger om opførelserne */
-
-.opfoerelser-table td {
+.opfoerelser-tabel td {
   height: 48px;
   padding: 5px 12px;
   border: 1px solid #d4ad69;
   font-size: 20px;
 }
 
-.opfoerelser-table tbody tr:nth-child(odd) {
+/* Baggrundsfarve på ulige rækker */
+.opfoerelser-tabel tbody tr:nth-child(odd) {
   background-color: #f5e8d0;
 }
 
-.opfoerelser-table tbody tr:nth-child(even) {
+/* Baggrundsfarve på lige rækker */
+.opfoerelser-tabel tbody tr:nth-child(even) {
   background-color: #e6d3b3;
 }
 
-/* Bredde og tekststørrelse for første tabelkolonne */
-
-.opfoerelser-table th:first-child,
-.opfoerelser-table td:first-child {
+/* Bredde på første tabelkolonne */
+.opfoerelser-tabel th:first-child,
+.opfoerelser-tabel td:first-child {
   width: 35%;
 }
 
-/* Bredde og tekststørrelse for anden tabelkolonne */
-
-.opfoerelser-table th:nth-child(2),
-.opfoerelser-table td:nth-child(2) {
+/* Bredde på anden tabelkolonne */
+.opfoerelser-tabel th:nth-child(2),
+.opfoerelser-tabel td:nth-child(2) {
   width: 35%;
 }
 
 /* Bredde og justering af sidste tabelkolonne */
-
-.opfoerelser-table th:last-child,
-.opfoerelser-table td:last-child {
+.opfoerelser-tabel th:last-child,
+.opfoerelser-tabel td:last-child {
   width: 30%;
   text-align: center;
 }
 
-/* Knap til at vælge en opførelse og fortsætte med booking */
-
-.opfoerelser-table button {
+/* Knap til at vælge en opførelse og fortsætte til billetbestilling */
+.opfoerelser-tabel button {
   background: #c69b50;
   color: #23000c;
   border: 1px solid #f1cf86;
@@ -197,14 +179,13 @@
   border-radius: 20px;
 }
 
-/* Ændrer knappens baggrundsfarve ved mouseover */
-
-.opfoerelser-table button:hover {
+/* Ændrer knappens baggrundsfarve, når musen holdes over den */
+.opfoerelser-tabel button:hover {
   background: #f1cf86;
 }
 
-/* Tydelig loading eller erroe besked */
-.loading-message {
+/* Indlæsningsbeskeder og fejlbeskeder */
+.loading-besked {
   color: #f5e8d0;
   font-size: 20px;
 }

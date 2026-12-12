@@ -1,5 +1,6 @@
 import { Plads } from './plads.model';
 
+// Beskriver oplysningerne om en opførelse og dens pladser til billetbestilling
 export interface Billetbestilling {
   opfoerelseId: number;
   forestillingId: number;

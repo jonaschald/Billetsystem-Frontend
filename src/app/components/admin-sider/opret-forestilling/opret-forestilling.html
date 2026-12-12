@@ -1,5 +1,4 @@
-
-<div class="admin-page">
+<div class="admin-side">
 
   <!-- Navigation -->
   <nav class="admin-nav">
@@ -9,39 +8,39 @@
       <img src="/theater-logo.png" alt="Det Kongelige Lille Teater">
     </div>
 
-    <a class="active">Opret forestilling</a>
+    <a class="aktiv">Opret forestilling</a>
     <a routerLink="/opret-opfoerelser">Opret opførelse</a>
     <button type="button" (click)="logUd()">Log ud</button>
   </nav>
 
-  <main class="admin-content">
+  <main class="admin-indhold">
 
-    <!-- Opret forestilling -->
-    <section class="form-section">
+    <!-- Formular til oprettelse af en forestilling -->
+    <section class="formular-sektion">
       <h1>Opret forestilling</h1>
 
-      <div class="form-grid">
+      <div class="formular-grid">
 
-        <!-- Titel felt -->
-        <div class="form-group full-width">
-          <label for="title">Titel: *</label>
-          <input id="title" type="text" placeholder="Titel..." [(ngModel)]="titel">
+        <!-- Felt til forestillingens titel -->
+        <div class="formular-gruppe fuld-bredde">
+          <label for="titel">Titel: *</label>
+          <input id="titel" type="text" placeholder="Titel..." [(ngModel)]="titel">
         </div>
 
         <!-- Valg af teatersal -->
-        <div class="form-group">
-          <label for="hall">Sal: *</label>
-          <select id="hall" [(ngModel)]="teatersalId" (change)="hentPladser()">
+        <div class="formular-gruppe">
+          <label for="sal">Sal: *</label>
+          <select id="sal" [(ngModel)]="teatersalId" (change)="hentPladser()">
             <option [ngValue]="0" disabled>Vælg sal...</option>
             <option [ngValue]="1">Store Sal</option>
             <option [ngValue]="2">Lille Sal</option>
           </select>
         </div>
 
-        <!-- Valg af salgstype-->
-        <div class="form-group">
-          <label for="type">Forestillingstype: *</label>
-          <select id="type" [(ngModel)]="salgsType">
+        <!-- Valg af forestillingstype -->
+        <div class="formular-gruppe">
+          <label for="forestillingstype">Forestillingstype: *</label>
+          <select id="forestillingstype" [(ngModel)]="salgsType">
             <option [ngValue]="-1" disabled>Vælg Forestillingstype...</option>
             <option [ngValue]="0">Offentligt</option>
             <option [ngValue]="1">Inviteret</option>
@@ -49,22 +48,23 @@
         </div>
 
         <!-- Valg af billede -->
-        <div class="form-group full-width">
-          <label for="image">Billede: *</label>
+        <div class="formular-gruppe fuld-bredde">
+          <label for="billede">Billede: *</label>
 
           <div class="billede-felt">
             <input
               #billedeInput
-              id="image"
+              id="billede"
               type="file"
               accept="image/*"
               (change)="vaelgBillede($event)"
             >
 
+            <!-- Knap til at fjerne det valgte billede -->
             @if (billedeUrl) {
               <button
                 type="button"
-                class="fjern-billede-button"
+                class="fjern-billede-knap"
                 (click)="fjernBillede(billedeInput)"
                 title="Fjern billede"
                 aria-label="Fjern billede"
@@ -75,92 +75,112 @@
           </div>
         </div>
 
-        <!-- Kort beskrivelse -->
-        <div class="form-group full-width">
-          <label for="shortDescription">Kort beskrivelse: *</label>
-          <input id="shortDescription" type="text" placeholder="Kort beskrivelse..." [(ngModel)]="kortBeskrivelse">
+        <!-- Felt til forestillingens korte beskrivelse -->
+        <div class="formular-gruppe fuld-bredde">
+          <label for="kort-beskrivelse">Kort beskrivelse: *</label>
+          <input
+            id="kort-beskrivelse"
+            type="text"
+            placeholder="Kort beskrivelse..."
+            [(ngModel)]="kortBeskrivelse"
+          >
         </div>
 
-        <!-- Beskrivelse -->
-        <div class="form-group full-width">
-          <label for="description">Beskrivelse: *</label>
-          <textarea id="description" rows="5" placeholder="Beskrivelse..." [(ngModel)]="beskrivelse"></textarea>
+        <!-- Felt til forestillingens beskrivelse -->
+        <div class="formular-gruppe fuld-bredde">
+          <label for="beskrivelse">Beskrivelse: *</label>
+          <textarea
+            id="beskrivelse"
+            rows="5"
+            placeholder="Beskrivelse..."
+            [(ngModel)]="beskrivelse"
+          ></textarea>
         </div>
 
       </div>
     </section>
 
-    <!-- Pladskort -->
+    <!-- Viser pladskortet for den valgte teatersal -->
     @if (teatersalId !== 0) {
-    <section class="seat-map-section">
-      <h2>Tilpas pladskort</h2>
+      <section class="pladskort-sektion">
+        <h2>Tilpas pladskort</h2>
+        <div class="teatersal-pladser">
 
-      <div class="theater-seat-map">
-        <h3>{{ teatersalId == 1 ? 'Store Sal' : 'Lille Sal' }} {{ antalPladser }} pladser </h3>
+          <!-- Teatersalens navn og samlede antal pladser -->
+          <h3>
+            {{ teatersalId == 1 ? 'Store Sal' : 'Lille Sal' }} {{ antalPladser }} pladser
+          </h3>
 
-        <div class="stage">SCENE</div>
+          <!-- Teatersalens scene -->
+          <div class="scene">SCENE</div>
 
-        <!-- Parket -->
-        <div class="seat-area">
+          <!-- Pladskort for parket -->
+          <div class="pladskort">
+            @for (raekke of parketRaekker; track raekke) {
+              <div class="plads-raekke">
 
-          @for (row of storeSalRows; track row) {
-            <div class="seat-row">
-              <span class="row-label">{{ row }}</span>
+                <!-- Viser rækkenummeret -->
+                <span class="raekke-nummer">{{ raekke }}</span>
 
-              @for (seat of parketSeats; track seat.id) {
-                @if (seat.row === row) {
-                  <button
-                    type="button"
-                    class="seat"
-                    [class.category-a]="seat.category === 'A'"
-                    [class.category-b]="seat.category === 'B'"
-                    [class.category-c]="seat.category === 'C'"
-                    [title]="'Række ' + seat.row + ', plads ' + seat.number"
-                  >
-                    {{ seat.category }}
-                </button>
+                <!-- Viser pladserne på den pågældende række -->
+                @for (plads of parketPladser; track plads.id) {
+                  @if (plads.raekke === raekke) {
+                    <button
+                      type="button"
+                      class="plads"
+                      [class.kategori-a]="plads.kategori === 'A'"
+                      [class.kategori-b]="plads.kategori === 'B'"
+                      [class.kategori-c]="plads.kategori === 'C'"
+                      [title]="'Række ' + plads.raekke + ', plads ' + plads.pladsNummer"
+                    >
+                      {{ plads.kategori }}
+                    </button>
+                  }
                 }
+              </div>
+            }
+          </div>
+
+          <!-- Viser kun balkonen, hvis teatersalen har balkonpladser -->
+          @if (balkonPladser.length > 0) {
+            <div class="balkon-overskrift">BALKON</div>
+            <div class="pladskort balkon-pladskort">
+              @for (raekke of balkonRaekker; track raekke) {
+                <div class="plads-raekke">
+                  <!-- Viser rækkenummeret på balkonen -->
+                  <span class="raekke-nummer">{{ raekke }}</span>
+
+                  <!-- Viser pladserne på den pågældende række -->
+                  @for (plads of balkonPladser; track plads.id) {
+                    @if (plads.raekke === raekke) {
+                      <button
+                        type="button"
+                        class="plads"
+                        [class.kategori-a]="plads.kategori === 'A'"
+                        [class.kategori-b]="plads.kategori === 'B'"
+                        [class.kategori-c]="plads.kategori === 'C'"
+                        [title]="'Række ' + plads.raekke + ', plads ' + plads.pladsNummer"
+                      >
+                        {{ plads.kategori }}
+                      </button>
+                    }
+                  }
+                </div>
               }
             </div>
           }
-
         </div>
-
-        <!-- Viser kun balkonen, hvis salen har en balkon -->
-        @if (balconySeats.length > 0) {
-        <div class="balcony-label">BALKON</div>
-
-        <div class="seat-area balcony-area">
-
-          @for (row of balconyRows; track row) {
-            <div class="seat-row">
-              <span class="row-label">{{ row }}</span>
-
-              @for (seat of balconySeats; track seat.id) {
-                @if (seat.row === row) {
-                  <button
-                    type="button"
-                    class="seat"
-                    [class.category-a]="seat.category === 'A'"
-                    [class.category-b]="seat.category === 'B'"
-                    [class.category-c]="seat.category === 'C'"
-                    [title]="'Række ' + seat.row + ', plads ' + seat.number"
-                  >
-                    {{ seat.category }}
-                  </button>
-                }
-              }
-            </div>
-          }
-        </div>
-        }
-      </div>
-    </section>
+      </section>
     }
 
-    <!-- Create button -->
-    <div class="create-action">
-      <button type="button" class="create-button" (click)="opretForestilling()" [disabled]="opretter">
+    <!-- Knap til at oprette forestillingen -->
+    <div class="opret-handling">
+      <button
+        type="button"
+        class="opret-knap"
+        (click)="opretForestilling()"
+        [disabled]="opretter"
+      >
         Opret forestilling
       </button>
     </div>

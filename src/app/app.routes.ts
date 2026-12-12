@@ -7,7 +7,7 @@ import { Opsummering } from './components/kunde-sider/opsummering/opsummering';
 import { Ordrebekraeftelse } from './components/kunde-sider/ordrebekraeftelse/ordrebekraeftelse';
 import { OpretForestilling } from './components/admin-sider/opret-forestilling/opret-forestilling';
 import { OpretOpfoerelser } from './components/admin-sider/opret-opfoerelser/opret-opfoerelser';
-import { Billetkontrollor } from './components/billetkontrollor-sider/billetkontrollor/billetkontrollor';
+import { ForestillingerBilletkontrollor } from './components/billetkontrollor-sider/forestillinger-billetkontrollor/forestillinger-billetkontrollor';
 
 // Definerer alle navigationsruter i applikationen
 export const routes: Routes = [
@@ -49,8 +49,8 @@ export const routes: Routes = [
     component: OpretOpfoerelser,
   },
   {
-    path: 'billetkontrollor',
-    component: Billetkontrollor,
+    path: 'forestillinger-billetkontrollor',
+    component: ForestillingerBilletkontrollor,
   },
   {
     path: '**',

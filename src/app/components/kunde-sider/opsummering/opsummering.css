@@ -1,6 +1,5 @@
-
 /* Sidens baggrund */
-.opsummering-page {
+.opsummering-side {
   min-height: 100vh;
   padding: 40px 20px;
   background: url('/theater-background.png') center / cover no-repeat;
@@ -10,7 +9,7 @@
   box-sizing: border-box;
 }
 
-/* Hovedpanel */
+/* Sidens hovedpanel */
 .opsummering-panel {
   width: 100%;
   max-width: 950px;
@@ -24,7 +23,7 @@
 }
 
 /* Sidehoved */
-.summary-header {
+.side-hoved {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -34,13 +33,15 @@
   border-bottom: 1px solid #d4ad69;
 }
 
-.summary-header h1 {
+/* Sidens overskrift */
+.side-hoved h1 {
   color: #f1cf86;
   font-size: 50px;
   margin: 0;
 }
 
-.theater-logo {
+/* Teatrets logo */
+.teater-logo {
   width: 110px;
   max-height: 90px;
   object-fit: contain;
@@ -48,8 +49,8 @@
   margin-bottom: 15px;
 }
 
-/* Sektioner */
-.summary-section {
+/* Opsummeringens sektioner */
+.opsummering-sektion {
   margin-bottom: 28px;
   padding: 22px;
   border: 1px solid rgba(212, 173, 105, 0.45);
@@ -57,7 +58,8 @@
   background: rgba(255, 255, 255, 0.04);
 }
 
-.summary-section h2 {
+/* Sektionernes overskrifter */
+.opsummering-sektion h2 {
   color: #f1cf86;
   font-size: 30px;
   margin: 0 0 20px;
@@ -65,46 +67,52 @@
   border-bottom: 1px solid rgba(212, 173, 105, 0.35);
 }
 
-/* Informationsoversigt */
-.summary-grid {
+/* Oversigt over forestillingens oplysninger */
+.opsummering-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
 }
 
-.ticket-grid {
+/* Oversigt over antal billetter */
+.billet-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-.summary-grid > div {
+/* Placering af oplysningerne i oversigten */
+.opsummering-grid > div {
   display: flex;
   flex-direction: column;
   gap: 6px;
 }
 
-.summary-grid strong {
+/* Overskrifter i informationsoversigten */
+.opsummering-grid strong {
   color: #f1cf86;
   font-size: 20px;
 }
 
-.summary-grid span {
+/* Tekst i informationsoversigten */
+.opsummering-grid span {
   color: #f5e8d0;
   font-size: 18px;
 }
 
-.selected-seats-summary{
+/* Oversigt over valgte pladser */
+.valgte-pladser {
   color: #f5e8d0;
   margin-top: 18px;
-  font-size: 15px;
+  font-size: 18px;
 }
 
-.selected-seats-summary strong {
+/* Overskrift til valgte pladser */
+.valgte-pladser strong {
   color: #f1cf86;
   font-size: 20px;
 }
 
 /* Prisoversigt */
-.price-summary {
+.prisoversigt {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -112,26 +120,29 @@
   font-size: 20px;
 }
 
-.price-summary strong {
+/* Viser den samlede pris */
+.prisoversigt strong {
   color: #f1cf86;
   font-size: 25px;
 }
 
-/* Kundeoplysninger */
-.customer-fields {
+/* Formular til kundeoplysninger */
+.kunde-felter {
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
-.customer-fields label {
+/* Etiketter til kundens inputfelter */
+.kunde-felter label {
   color: #f1cf86;
   font-weight: 600;
   margin-top: 8px;
   font-size: 18px;
 }
 
-.customer-fields input {
+/* Kundens inputfelter */
+.kunde-felter input {
   width: 100%;
   padding: 12px 14px;
   border: 1px solid #d4ad69;
@@ -143,17 +154,19 @@
   outline: none;
 }
 
-.customer-fields input:focus {
+/* Ændrer inputfeltets udseende, når det er aktivt */
+.kunde-felter input:focus {
   border-color: #f1cf86;
   box-shadow: 0 0 0 2px rgba(241, 207, 134, 0.2);
 }
 
 /* Handelsbetingelser */
-.terms-section {
+.handelsbetingelser {
   margin: 25px 0;
 }
 
-.terms-section label {
+/* Tekst til accept af handelsbetingelser */
+.handelsbetingelser label {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -162,15 +175,16 @@
   font-size: 18px;
 }
 
-.terms-section input {
+/* Afkrydsningsfelt til handelsbetingelser */
+.handelsbetingelser input {
   width: 17px;
   height: 17px;
   accent-color: #c69b50;
   cursor: pointer;
 }
 
-/* Knapper */
-.summary-actions {
+/* Placering af knapper nederst på siden */
+.bestilling-knapper {
   display: flex;
   justify-content: space-between;
   gap: 20px;
@@ -179,8 +193,9 @@
   border-top: 1px solid #d4ad69;
 }
 
-.cancel-button,
-.order-button {
+/* Knappernes fælles udseende */
+.annuller-knap,
+.bestillings-knap {
   min-width: 160px;
   padding: 13px 25px;
   border: none;
@@ -191,29 +206,33 @@
   transition: 0.2s ease;
 }
 
-.cancel-button {
+/* Annuller-knap */
+.annuller-knap {
   background: transparent;
   border: 1px solid #d4ad69;
   color: #f1cf86;
 }
 
-.cancel-button:hover {
+/* Ændrer annuller-knappens udseende, når musen holdes over den */
+.annuller-knap:hover {
   background: rgba(212, 173, 105, 0.15);
 }
 
-.order-button {
+/* Bestillingsknap */
+.bestillings-knap {
   background: #c69b50;
   color: #23000c;
 }
 
-.order-button:hover {
+/* Ændrer bestillingsknappens udseende, når musen holdes over den */
+.bestillings-knap:hover {
   background: #e0bb76;
   transform: translateY(-2px);
 }
 
-/* Responsivt design */
+/* Tilpasning til mindre skærme */
 @media (max-width: 650px) {
-  .opsummering-page {
+  .opsummering-side {
     padding: 15px 10px;
   }
 
@@ -221,29 +240,29 @@
     padding: 20px 15px;
   }
 
-  .summary-header {
+  .side-hoved {
     flex-direction: column-reverse;
     text-align: center;
   }
 
-  .summary-header h1 {
+  .side-hoved h1 {
     font-size: 50px;
   }
 
-  .summary-grid {
+  .opsummering-grid {
     grid-template-columns: 1fr;
   }
 
-  .summary-section {
+  .opsummering-sektion {
     padding: 16px;
   }
 
-  .summary-actions {
+  .bestilling-knapper {
     flex-direction: column-reverse;
   }
 
-  .cancel-button,
-  .order-button {
+  .annuller-knap,
+  .bestillings-knap {
     width: 100%;
   }
 }

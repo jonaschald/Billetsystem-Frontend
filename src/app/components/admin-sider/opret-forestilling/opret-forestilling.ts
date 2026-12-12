@@ -2,15 +2,15 @@ import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import ForestillingService from '../../../services/forestilling-service';
-import {OpretForestilling as OpretForestillingModel} from '../../../models/opret-forestilling.model';
+import { OpretForestilling as OpretForestillingModel } from '../../../models/opret-forestilling.model';
 
-// Beskriver en plads i teatersalen
-interface Seat {
+// Beskriver en plads på pladskortet
+interface PladsTilPladskort {
   id: number;
-  row: string;
-  number: number;
-  category: 'A' | 'B' | 'C';
-  area: 'store-sal' | 'balkon';
+  raekke: string;
+  pladsNummer: number;
+  kategori: 'A' | 'B' | 'C';
+  omraade: 'store-sal' | 'balkon';
   begraensetUdsigt: boolean;
 }
 
@@ -21,12 +21,14 @@ interface Seat {
   templateUrl: './opret-forestilling.html',
   styleUrl: './opret-forestilling.css',
 })
-export class OpretForestilling {
+
+export class OpretForestilling
+{
   private router = inject(Router);
   private forestillingService = inject(ForestillingService);
   private changeDetectorRef = inject(ChangeDetectorRef);
 
-  // Variabler til at indeholde de oplysninger admin indtaster
+  // Indeholder de oplysninger, administratoren indtaster
   teatersalId = 0;
   titel = '';
   salgsType = -1;
@@ -34,12 +36,12 @@ export class OpretForestilling {
   beskrivelse = '';
   billedeUrl = '';
 
-  // Boolean til at holde styr på oprettelse af ny forestilling
+  // Holder styr på, om en forestilling er ved at blive oprettet
   opretter = false;
 
-  // Array lister til at indeholde pladser i salene
-  parketSeats: Seat[] = [];
-  balconySeats: Seat[] = [];
+  // Lister med pladser i parket og på balkon
+  parketPladser: PladsTilPladskort[] = [];
+  balkonPladser: PladsTilPladskort[] = [];
 
   // Logger brugeren ud og navigerer til login-siden
   logUd(): void {
@@ -48,40 +50,42 @@ export class OpretForestilling {
 
   // Henter pladserne i den valgte teatersal
   hentPladser(): void {
-    this.parketSeats = [];
-    this.balconySeats = [];
+    this.parketPladser = [];
+    this.balkonPladser = [];
 
     if (this.teatersalId === 0) return;
 
     this.forestillingService.hentPladser(this.teatersalId).subscribe({
       next: (pladser) => {
         for (const plads of pladser) {
-          const seat: Seat = {
+          const pladsTilPladskort: PladsTilPladskort = {
             id: plads.id,
-            row: plads.raekke,
-            number: plads.pladsNummer,
-            category: plads.kategori as 'A' | 'B' | 'C',
-            area: plads.omraade === 'Parket' ? 'store-sal' : 'balkon',
+            raekke: plads.raekke,
+            pladsNummer: plads.pladsNummer,
+            kategori: plads.kategori as 'A' | 'B' | 'C',
+            omraade: plads.omraade === 'Parket' ? 'store-sal' : 'balkon',
             begraensetUdsigt: plads.begraensetUdsigt,
           };
 
           if (plads.omraade === 'Parket') {
-            this.parketSeats.push(seat);
+            this.parketPladser.push(pladsTilPladskort);
           } else if (plads.omraade === 'Balkon') {
-            this.balconySeats.push(seat);
+            this.balkonPladser.push(pladsTilPladskort);
           }
         }
 
         // Sorterer pladserne efter række og pladsnummer
-        this.parketSeats.sort(
-          (a, b) => Number(a.row.slice(1)) - Number(b.row.slice(1)) || a.number - b.number,
+        this.parketPladser.sort(
+          (a, b) =>
+            Number(a.raekke.slice(1)) - Number(b.raekke.slice(1)) || a.pladsNummer - b.pladsNummer,
         );
 
-        this.balconySeats.sort(
-          (a, b) => Number(a.row.slice(1)) - Number(b.row.slice(1)) || a.number - b.number,
+        this.balkonPladser.sort(
+          (a, b) =>
+            Number(a.raekke.slice(1)) - Number(b.raekke.slice(1)) || a.pladsNummer - b.pladsNummer,
         );
 
-        // Opdatere visningen, når pladserne er hentet
+        // Opdaterer visningen, når pladserne er hentet
         this.changeDetectorRef.detectChanges();
       },
       error: (error) => {
@@ -92,17 +96,17 @@ export class OpretForestilling {
 
   // Viser det samlede antal pladser i den valgte teatersal
   get antalPladser(): number {
-    return this.parketSeats.length + this.balconySeats.length;
+    return this.parketPladser.length + this.balkonPladser.length;
   }
 
-  // Viser hver række 1 gang
-  get storeSalRows(): string[] {
-    return [...new Set(this.parketSeats.map((seat) => seat.row))];
+  // Henter hvert rækkenummer i parket én gang
+  get parketRaekker(): string[] {
+    return [...new Set(this.parketPladser.map((plads) => plads.raekke))];
   }
 
-  // Viser hver balkonrække 1 gang
-  get balconyRows(): string[] {
-    return [...new Set(this.balconySeats.map((seat) => seat.row))];
+  // Henter hvert rækkenummer på balkonen én gang
+  get balkonRaekker(): string[] {
+    return [...new Set(this.balkonPladser.map((plads) => plads.raekke))];
   }
 
   // Gemmer billedets filnavn som en billedsti
@@ -125,7 +129,7 @@ export class OpretForestilling {
 
   // Opretter en ny forestilling
   opretForestilling(): void {
-    // Kontrollere at de obligatoriske felter er udfyldt
+    // Kontrollerer, at de obligatoriske felter er udfyldt
     if (
       !this.titel.trim() ||
       this.teatersalId === 0 ||
@@ -150,7 +154,7 @@ export class OpretForestilling {
 
     this.opretter = true;
 
-    // Sender forestilling til backenden
+    // Sender forestillingen til backenden
     this.forestillingService.opretForestilling(forestilling).subscribe({
       next: (id) => {
         alert('Forestillingen er blevet oprettet');

@@ -1,0 +1,49 @@
+<div class="forestillinger-side">
+  <main class="forestillinger-panel">
+
+    <!-- Sidehoved med logo, sidetitel og log ud-knap -->
+    <header class="side-hoved">
+
+      <div class="teater-logo">
+        <img src="/theater-logo.png" alt="Det Kongelige Lille Teater">
+      </div>
+
+      <h1>Forestillinger</h1>
+
+      <button type="button" class="log-ud-knap" (click)="logUd()">
+        Log ud
+      </button>
+    </header>
+
+    <!-- Oversigt over forestillinger -->
+    <section class="forestilling-liste">
+
+      <!-- Viser en besked, mens forestillingerne hentes -->
+      @if (loading()) {
+        <p class="loading-besked">Henter forestillinger...</p>
+      }
+
+      <!-- Viser en fejlbesked, hvis forestillingerne ikke kan hentes -->
+      @if (error()) {
+        <p class="loading-besked">{{ error() }}</p>
+      }
+
+      <!-- Viser både offentlige og inviterede forestillinger -->
+      @for (forestilling of forestillinger(); track forestilling.id) {
+        <article class="forestilling-kort">
+
+          <!-- Viser forestillingens billede -->
+          <img
+            class="forestilling-billede"
+            [src]="forestilling.billedeUrl"
+            [alt]="forestilling.titel"
+          >
+
+          <!-- Viser forestillingens titel og korte beskrivelse -->
+          <h3>{{ forestilling.titel }}</h3>
+          <p>{{ forestilling.kortBeskrivelse }}</p>
+        </article>
+      }
+    </section>
+  </main>
+</div>

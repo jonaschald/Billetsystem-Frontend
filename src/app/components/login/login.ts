@@ -1,4 +1,3 @@
-
 import { Component, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { LoginService } from '../../services/login-service';
@@ -13,26 +12,27 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './login.css',
 })
 export class LoginComponent {
-  // Inject LoginService
+  // Giver adgang til login-servicen
   private LoginService = inject(LoginService);
 
-  // Opretter forbindelse til Angular Router
+  // Giver adgang til navigation mellem siderne
   constructor(private router: Router) {}
 
   // Signal til at vise fejl ved forkert login
   readonly fejletLogin = signal<boolean>(false);
 
+  // Brugerens login oplysninger
   brugernavn = '';
   kodeord = '';
 
   // Navigerer til administratorsiden
-  goToAdmin() {
+  gaaTilAdmin() {
     this.router.navigate(['/admin']);
   }
 
   // Navigerer til billetkontrollørens side
-  goToBilletkontrollor() {
-    this.router.navigate(['/billetkontrollor']);
+  gaaTilBilletkontrollor() {
+    this.router.navigate(['/forestillinger-billetkontrollor']);
   }
 
   // Prøver at logge brugeren ind
@@ -44,16 +44,16 @@ export class LoginComponent {
         localStorage.setItem('rolle', result.rolle);
 
         if (result.rolle == 'Administrator') {
-          this.goToAdmin();
+          this.gaaTilAdmin();
         } else if (result.rolle == 'BilletKontrollør') {
-          this.goToBilletkontrollor();
+          this.gaaTilBilletkontrollor();
         } else {
           this.router.navigate(['/forestillinger']);
         }
       },
       error: (error) => {
         this.fejletLogin.set(true);
-        console.log('Login failed', error);
+        console.log('Login mislykkedes', error);
       },
     });
   }
